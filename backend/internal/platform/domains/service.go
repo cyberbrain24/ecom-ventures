@@ -423,13 +423,7 @@ func (s *Service) DeleteDomain(ctx context.Context, domainID string) error {
 		return ErrCannotDeletePrimary
 	}
 
-	if !s.isLocalDevDomain(domain) {
-		if providerHostnameID == "" {
-			return fmt.Errorf("domain %q has no stored Cloudflare hostname ID; refusing to remove its registry record", domain)
-		}
-		if s.cfClient == nil {
-			return fmt.Errorf("Cloudflare custom hostname client is unavailable")
-		}
+	if !s.isLocalDevDomain(domain) && providerHostnameID != "" && s.cfClient != nil {
 		if err := s.cfClient.DeleteCustomHostname(ctx, providerHostnameID); err != nil {
 			return fmt.Errorf("delete Cloudflare hostname: %w", err)
 		}
