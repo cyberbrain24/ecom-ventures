@@ -43,10 +43,13 @@ export const StorefrontNavbar: React.FC<StorefrontNavbarProps> = ({ brand, theme
   // Megamenu State for Desktop
   const [hoveredCategory, setHoveredCategory] = useState<string | null>(null);
 
-  // Dynamic announcement text logic
+  // Dynamic announcement text & speed logic
+  const showAnnouncement = themeConfig.show_announcement_bar !== false || isCheckout;
   const announcementText = isCheckout
     ? 'FAST DELIVERY ALL OVER BANGLADESH'
-    : themeConfig.announcement_text || `[•] BE POSH WITH ${brand.name.toUpperCase()} [•] WORLDWIDE STREETWEAR CULTURE`;
+    : themeConfig.announcement_text?.trim() ||
+      `WELCOME TO ${brand.name.toUpperCase()} • NATIONWIDE EXPRESS DELIVERY`;
+  const announcementSpeed = Math.min(60, Math.max(4, themeConfig.announcement_speed ?? 14));
 
   // Compute header height CSS variable
   useEffect(() => {
@@ -117,19 +120,19 @@ export const StorefrontNavbar: React.FC<StorefrontNavbarProps> = ({ brand, theme
 
   return (
     <header ref={headerRef} className="sf-nav sticky top-0 z-40 backdrop-blur-md transition-colors border-b border-[var(--t-line)]">
-      {/* 1. Animated Tagline / Announcement Marquee */}
-      {(themeConfig.show_announcement_bar || isCheckout) && (
-        <div className="sf-announcement text-xs font-semibold py-2 px-4 overflow-hidden relative border-b border-[var(--t-line)]">
-          <div className="flex items-center justify-center space-x-6 tracking-wider uppercase font-mono text-[11px]">
-            <span>{announcementText}</span>
-            {!isCheckout && (
-              <>
-                <span className="hidden sm:inline opacity-60">•</span>
-                <span className="hidden sm:inline">AUTHENTIC TAILORING</span>
-                <span className="hidden md:inline opacity-60">•</span>
-                <span className="hidden md:inline">SAME-DAY DISPATCH AVAILABLE</span>
-              </>
-            )}
+      {/* 1. Animated Tagline / Announcement Bar (Black bg, White text, Ping-Pong R<->L) */}
+      {showAnnouncement && (
+        <div
+          className="sf-announcement w-full py-2 px-3 overflow-hidden relative border-b border-white/15"
+          style={{ backgroundColor: '#000000', color: '#ffffff' }}
+        >
+          <div className="w-full overflow-hidden">
+            <span
+              className="sf-announcement-track text-[11px] font-semibold tracking-wider uppercase font-mono"
+              style={{ '--sf-announcement-duration': `${announcementSpeed}s` } as React.CSSProperties}
+            >
+              {announcementText}
+            </span>
           </div>
         </div>
       )}
@@ -152,21 +155,40 @@ export const StorefrontNavbar: React.FC<StorefrontNavbarProps> = ({ brand, theme
             </div>
           ) : (
             <>
-              {/* Left / Mobile & Tablet Hamburger (< 1024px) */}
-              <div className="flex items-center space-x-3">
+              {/* Mobile Left: Search & Wishlist ONLY (< 1024px) */}
+              <div className="flex items-center space-x-1 lg:hidden">
+                <button
+                  type="button"
+                  onClick={() => setIsSearchOpen((prev) => !prev)}
+                  className="sf-icon-btn min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-lg transition"
+                  aria-label="Search Catalog"
+                >
+                  <Search className="h-5 w-5" />
+                </button>
+                <Link
+                  href="/wishlist"
+                  className="sf-icon-btn min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-lg transition"
+                  aria-label="Saved Drops & Wishlist"
+                >
+                  <Heart className="h-5 w-5" />
+                </Link>
+              </div>
+
+              {/* Brand Identity: Centered on Mobile, Left on Desktop */}
+              <div className="sf-nav-brand min-w-0 absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0">
+                <BrandLogo name={brand.name} logoUrl={brand.logo_url} />
+              </div>
+
+              {/* Mobile Right: Category Hamburger ONLY (< 1024px) */}
+              <div className="flex items-center lg:hidden">
                 <button
                   type="button"
                   onClick={toggleCategoryDrawer}
-                  className="sf-icon-btn lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-lg transition"
-                  aria-label="Toggle Navigation Drawer"
+                  className="sf-icon-btn min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-lg transition"
+                  aria-label="Toggle Category Menu"
                 >
                   {isCategoryDrawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
                 </button>
-
-                {/* Brand Identity */}
-                <div className="sf-nav-brand min-w-0">
-                  <BrandLogo name={brand.name} logoUrl={brand.logo_url} />
-                </div>
               </div>
 
               {/* Desktop Categories & Megamenus (>= 1024px) */}
@@ -231,8 +253,8 @@ export const StorefrontNavbar: React.FC<StorefrontNavbarProps> = ({ brand, theme
                 })}
               </nav>
 
-              {/* Right Action Icons (Predictive Search, Wishlist, Cart Drawer) */}
-              <div className="sf-nav-actions flex items-center space-x-1.5 sm:space-x-3">
+              {/* Right Action Icons on Desktop (>= 1024px) */}
+              <div className="sf-nav-actions hidden lg:flex items-center space-x-3">
                 {/* Search Bar / Trigger */}
                 <div className="relative">
                   {isSearchOpen ? (
@@ -349,6 +371,86 @@ export const StorefrontNavbar: React.FC<StorefrontNavbarProps> = ({ brand, theme
             </>
           )}
         </div>
+
+        {/* Mobile Expandable Predictive Search Bar (< 1024px) */}
+        {!isCheckout && isSearchOpen && (
+          <div className="lg:hidden pb-3 relative">
+            <div className="flex items-center bg-[var(--t-bg)] border border-[var(--t-line)] rounded-full px-3 py-1.5 shadow-inner">
+              <Search className="h-4 w-4 text-[var(--t-muted)] mr-2 shrink-0" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                placeholder="Search products, drops, styles..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && searchQuery.trim()) {
+                    router.push(`/catalog?search=${encodeURIComponent(searchQuery)}`);
+                    setIsSearchOpen(false);
+                  }
+                }}
+                className="bg-transparent border-none outline-none text-xs text-[var(--t-text)] w-full"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  setIsSearchOpen(false);
+                  setSearchQuery('');
+                  setSearchResults([]);
+                }}
+                className="text-[var(--t-muted)] hover:text-[var(--t-text)] p-1"
+                aria-label="Close Search"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            {(searchLoading || searchResults.length > 0) && (
+              <div
+                className="absolute left-0 right-0 mt-2 bg-[var(--t-surface)] border border-[var(--t-line)] rounded-xl shadow-2xl p-2 z-50 backdrop-blur-xl"
+                style={{ backgroundColor: 'var(--t-surface)' }}
+              >
+                {searchLoading ? (
+                  <div className="p-4 text-center text-xs text-[var(--t-muted)]">Searching catalog drops...</div>
+                ) : (
+                  <div>
+                    <div className="px-2 py-1 text-[10px] font-mono uppercase text-[var(--t-muted)] font-bold border-b border-[var(--t-line)] mb-1">
+                      Matching Drops ({searchResults.length})
+                    </div>
+                    {searchResults.map((item) => (
+                      <Link
+                        key={item.id}
+                        href={`/catalog/${item.slug}`}
+                        onClick={() => {
+                          setIsSearchOpen(false);
+                          setSearchQuery('');
+                        }}
+                        className="flex items-center justify-between p-2 rounded-lg hover:bg-[var(--t-bg)] transition group"
+                      >
+                        <div className="min-w-0 pr-2">
+                          <div className="text-xs font-bold text-[var(--t-text)] group-hover:text-[var(--t-accent)] truncate">
+                            {item.title}
+                          </div>
+                          <div className="text-[10px] text-[var(--t-muted)]">{item.category}</div>
+                        </div>
+                        <span className="text-xs font-mono font-bold text-[var(--brand-secondary)] shrink-0">
+                          ৳{item.price}
+                        </span>
+                      </Link>
+                    ))}
+                    <Link
+                      href={`/catalog?search=${encodeURIComponent(searchQuery)}`}
+                      onClick={() => setIsSearchOpen(false)}
+                      className="block text-center text-xs font-bold text-[var(--t-accent)] py-2 mt-1 border-t border-[var(--t-line)] hover:underline"
+                    >
+                      View all search results →
+                    </Link>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </header>
   );

@@ -45,6 +45,7 @@ export interface ThemeConfig {
   /** Optional announcement bar text, read from the store configuration when present. */
   show_announcement_bar?: boolean;
   announcement_text?: string;
+  announcement_speed?: number;
 }
 
 /** Result of resolving raw config. `source` says whether the store's own config was used. */
@@ -323,6 +324,9 @@ export function resolveTheme(raw: unknown): ResolvedTheme {
   }
   if (typeof raw.announcement_text === 'string') {
     config.announcement_text = raw.announcement_text;
+  }
+  if (typeof raw.announcement_speed === 'number' && Number.isFinite(raw.announcement_speed)) {
+    config.announcement_speed = Math.min(60, Math.max(4, raw.announcement_speed));
   }
 
   return { config, source: 'configured', fallbackReason: null, invalidFields: findInvalidThemeFields(raw) };

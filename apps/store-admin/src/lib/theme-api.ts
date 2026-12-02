@@ -22,8 +22,9 @@ export async function fetchCurrentThemeConfig(): Promise<ThemeCustomizerConfig |
       bodyFont,
       borderRadius: data.border_radius || 'sm',
       headerLayout: data.header_layout || 'standard',
-      showAnnouncement: Boolean(data.show_announcement),
+      showAnnouncement: data.show_announcement !== false,
       announcementText: data.announcement_text || '',
+      announcementSpeed: Number(data.announcement_speed) || 14,
       colors: {
         primary: primaryColor,
         secondary: secondaryColor,
@@ -55,6 +56,7 @@ export async function updateThemeTokens(payload: {
   density?: 'compact' | 'airy';
   showAnnouncement?: boolean;
   announcementText?: string;
+  announcementSpeed?: number;
 }): Promise<void> {
   await authorizedRequest<void>('/theme/current', {
     method: 'PUT',
@@ -72,6 +74,7 @@ export async function updateThemeTokens(payload: {
       density: payload.density,
       show_announcement_bar: payload.showAnnouncement,
       announcement_text: payload.announcementText,
+      announcement_speed: payload.announcementSpeed ?? 14,
     }),
   });
 }

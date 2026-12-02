@@ -290,8 +290,9 @@ export const ThemeView: React.FC<ThemeViewProps> = ({ currentStore }) => {
   // Layout & Announcement Tokens
   const [borderRadius, setBorderRadius] = useState<'none' | 'sm' | 'md' | 'lg' | 'full'>('sm');
   const [density, setDensity] = useState<'compact' | 'airy'>('compact');
-  const [showAnnouncement, setShowAnnouncement] = useState(false);
+  const [showAnnouncement, setShowAnnouncement] = useState(true);
   const [announcementText, setAnnouncementText] = useState('Free shipping on all prepaid orders nationwide!');
+  const [announcementSpeed, setAnnouncementSpeed] = useState<number>(14);
 
   const loadTheme = async () => {
     setIsLoading(true);
@@ -304,6 +305,7 @@ export const ThemeView: React.FC<ThemeViewProps> = ({ currentStore }) => {
         setBorderRadius(cfg.borderRadius || 'sm');
         setShowAnnouncement(cfg.showAnnouncement);
         setAnnouncementText(cfg.announcementText || '');
+        setAnnouncementSpeed(cfg.announcementSpeed || 14);
       }
     } catch {
       // Fallback defaults apply
@@ -353,6 +355,7 @@ export const ThemeView: React.FC<ThemeViewProps> = ({ currentStore }) => {
         density,
         showAnnouncement,
         announcementText,
+        announcementSpeed,
       });
 
       setThemeConfig({
@@ -366,6 +369,7 @@ export const ThemeView: React.FC<ThemeViewProps> = ({ currentStore }) => {
         headerLayout: 'standard',
         showAnnouncement,
         announcementText,
+        announcementSpeed,
         colors,
         typography,
       });
@@ -1067,16 +1071,56 @@ export const ThemeView: React.FC<ThemeViewProps> = ({ currentStore }) => {
             </div>
 
             {showAnnouncement && (
-              <div className="form-group">
-                <label className="form-label">Announcement Message</label>
-                <input
-                  type="text"
-                  className="form-input"
-                  placeholder="e.g. Nationwide Fast Express Delivery across Bangladesh | Cash On Delivery Available"
-                  value={announcementText}
-                  onChange={(e) => setAnnouncementText(e.target.value)}
-                />
-              </div>
+              <>
+                <div className="form-group" style={{ marginBottom: '16px' }}>
+                  <label className="form-label">Announcement Message</label>
+                  <input
+                    type="text"
+                    className="form-input"
+                    placeholder="e.g. Nationwide Fast Express Delivery across Bangladesh | Cash On Delivery Available"
+                    value={announcementText}
+                    onChange={(e) => setAnnouncementText(e.target.value)}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                    <label className="form-label" style={{ margin: 0 }}>
+                      Animation Speed ({announcementSpeed}s per sweep)
+                    </label>
+                    <div style={{ display: 'flex', gap: '6px' }}>
+                      {[
+                        { label: 'Fast', val: 6 },
+                        { label: 'Normal', val: 14 },
+                        { label: 'Slow', val: 26 },
+                      ].map((preset) => (
+                        <button
+                          key={preset.label}
+                          type="button"
+                          onClick={() => setAnnouncementSpeed(preset.val)}
+                          className={`btn btn-sm ${announcementSpeed === preset.val ? 'btn-primary' : 'btn-secondary'}`}
+                          style={{ padding: '2px 8px', fontSize: '0.72rem' }}
+                        >
+                          {preset.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <input
+                    type="range"
+                    min={4}
+                    max={40}
+                    step={1}
+                    value={announcementSpeed}
+                    onChange={(e) => setAnnouncementSpeed(Number(e.target.value))}
+                    style={{ width: '100%' }}
+                  />
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                    <span>Faster (4s)</span>
+                    <span>Slower (40s)</span>
+                  </div>
+                </div>
+              </>
             )}
           </div>
         </div>
@@ -1103,7 +1147,7 @@ export const ThemeView: React.FC<ThemeViewProps> = ({ currentStore }) => {
             {showAnnouncement && (
               <div
                 style={{
-                  background: colors.primary,
+                  background: '#000000',
                   color: '#ffffff',
                   textAlign: 'center',
                   padding: '8px 12px',

@@ -173,6 +173,7 @@ export interface ThemeCustomizerConfig {
   headerLayout: 'standard' | 'centered' | 'minimal';
   showAnnouncement: boolean;
   announcementText: string;
+  announcementSpeed?: number;
   colors: ThemePaletteColors;
   typography: ThemeTypographyConfig;
 }

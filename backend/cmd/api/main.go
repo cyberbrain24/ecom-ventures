@@ -727,8 +727,9 @@ func buildRouter(
 						fontSizeScale := "standard"
 						radius := "sm"
 						density := "compact"
-						showAnnouncement := false
+						showAnnouncement := true
 						announcementText := ""
+						announcementSpeed := 14.0
 
 						if colors, ok := themeCfg["colors"].(map[string]interface{}); ok {
 							if p, ok := colors["primary"].(string); ok && p != "" {
@@ -785,6 +786,9 @@ func buildRouter(
 						if at, ok := themeCfg["announcement_text"].(string); ok {
 							announcementText = at
 						}
+						if as, ok := themeCfg["announcement_speed"].(float64); ok && as >= 4 && as <= 60 {
+							announcementSpeed = as
+						}
 
 						colorsMap := map[string]interface{}{
 							"primary":    primaryColor,
@@ -805,20 +809,21 @@ func buildRouter(
 						}
 
 						response.JSON(w, http.StatusOK, map[string]interface{}{
-							"theme_id":          th.ThemeID,
-							"theme_name":        th.ThemeName,
-							"theme_slug":        th.ThemeSlug,
-							"primary_color":     primaryColor,
-							"secondary_color":   secondaryColor,
-							"heading_font":      headingFont,
-							"body_font":         bodyFont,
-							"border_radius":     radius,
-							"density":           density,
-							"header_layout":     "standard",
-							"show_announcement": showAnnouncement,
-							"announcement_text": announcementText,
-							"colors":            colorsMap,
-							"fonts":             fontsMap,
+							"theme_id":           th.ThemeID,
+							"theme_name":         th.ThemeName,
+							"theme_slug":         th.ThemeSlug,
+							"primary_color":      primaryColor,
+							"secondary_color":    secondaryColor,
+							"heading_font":       headingFont,
+							"body_font":          bodyFont,
+							"border_radius":      radius,
+							"density":            density,
+							"header_layout":      "standard",
+							"show_announcement":  showAnnouncement,
+							"announcement_text":  announcementText,
+							"announcement_speed": announcementSpeed,
+							"colors":             colorsMap,
+							"fonts":              fontsMap,
 						})
 					})
 

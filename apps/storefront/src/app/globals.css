@@ -241,8 +241,27 @@
   border-bottom: 1px solid var(--t-line);
 }
 .sf-announcement {
-  background-color: var(--brand-primary);
-  color: var(--t-on-primary);
+  background-color: #000000;
+  color: #ffffff;
+}
+@keyframes sfAnnouncementPingPong {
+  0% {
+    left: 100%;
+    transform: translateX(-100%);
+  }
+  100% {
+    left: 0%;
+    transform: translateX(0%);
+  }
+}
+.sf-announcement-track {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  animation: sfAnnouncementPingPong var(--sf-announcement-duration, 14s) ease-in-out infinite alternate;
+}
+.sf-announcement:hover .sf-announcement-track {
+  animation-play-state: paused;
 }
 .sf-nav-link {
   color: var(--t-text);
