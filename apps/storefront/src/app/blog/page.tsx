@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import Link from 'next/link';
+import Image from 'next/image';
 import { getStorefrontConfig } from '../../lib/api';
 import { getStorefrontBlogCategories, getStorefrontBlogPosts } from '../../lib/blog-api';
 import {
@@ -208,10 +209,12 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
           <div className="mb-14">
             <article className="group relative rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 hover:shadow-md transition">
               <div className="lg:col-span-7 relative h-64 sm:h-80 lg:h-full min-h-[340px] overflow-hidden bg-slate-100">
-                <img
+                <Image
                   src={heroPost.featured_image_url}
                   alt={heroPost.featured_image_alt || heroPost.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-cover group-hover:scale-105 transition duration-500"
                 />
                 <div className="absolute top-4 left-4">
                   <span className="px-3 py-1 rounded-full text-xs font-semibold bg-white/95 backdrop-blur-xs text-slate-900 shadow-xs">
@@ -249,9 +252,11 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
 
                 <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <img
+                    <Image
                       src={heroPost.author_avatar_url}
                       alt={heroPost.author_name}
+                      width={32}
+                      height={32}
                       className="w-8 h-8 rounded-full object-cover border border-slate-200"
                     />
                     <div>
@@ -282,11 +287,12 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
                 className="group flex flex-col bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden hover:shadow-md hover:border-slate-300 transition"
               >
                 <Link href={`/blog/${post.slug}`} className="relative h-48 sm:h-52 overflow-hidden bg-slate-100">
-                  <img
+                  <Image
                     src={post.featured_image_url}
                     alt={post.featured_image_alt || post.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                    loading="lazy"
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover group-hover:scale-105 transition duration-300"
                   />
                   {post.category_name && (
                     <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/90 backdrop-blur-xs text-slate-900 shadow-2xs">
@@ -322,9 +328,11 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
 
                   <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <img
+                      <Image
                         src={post.author_avatar_url}
                         alt={post.author_name}
+                        width={24}
+                        height={24}
                         className="w-6 h-6 rounded-full object-cover border border-slate-200"
                       />
                       <span className="text-xs font-medium text-slate-700">{post.author_name}</span>

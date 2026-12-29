@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { getStorefrontConfig } from '../../../lib/api';
 import { getStorefrontBlogPostBySlug } from '../../../lib/blog-api';
 import {
@@ -244,9 +245,11 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
             {/* Author & Telemetry Meta Bar */}
             <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-slate-100">
               <div className="flex items-center gap-3">
-                <img
+                <Image
                   src={post.author_avatar_url}
                   alt={post.author_name}
+                  width={40}
+                  height={40}
                   className="w-10 h-10 rounded-full object-cover border border-slate-200"
                 />
                 <div>
@@ -318,12 +321,16 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
 
           {/* Featured Image with Semantic Figure & Figcaption */}
           <figure className="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
-            <img
-              src={post.featured_image_url}
-              alt={post.featured_image_alt || post.title}
-              itemProp="image"
-              className="w-full max-h-[480px] object-cover"
-            />
+            <div className="relative w-full aspect-[16/9] max-h-[480px]">
+              <Image
+                src={post.featured_image_url}
+                alt={post.featured_image_alt || post.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 896px"
+                itemProp="image"
+                className="object-cover"
+              />
+            </div>
             {post.featured_image_alt && (
               <figcaption className="p-3 text-[11px] text-slate-500 text-center italic bg-slate-50 border-t border-slate-100">
                 {post.featured_image_alt}
@@ -371,9 +378,11 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
                     href={`/product/${prod.slug}`}
                     className="group flex items-center gap-4 p-3 rounded-xl bg-white border border-slate-200 hover:border-[var(--brand-primary)] hover:shadow-xs transition"
                   >
-                    <img
+                    <Image
                       src={prod.featured_image_url}
                       alt={prod.title}
+                      width={64}
+                      height={64}
                       className="w-16 h-16 rounded-lg object-cover bg-slate-100 shrink-0"
                     />
                     <div className="flex-1 min-w-0">
@@ -420,11 +429,13 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
                   key={rel.id}
                   className="group flex flex-col bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-sm hover:border-slate-300 transition"
                 >
-                  <Link href={`/blog/${rel.slug}`} className="h-44 overflow-hidden bg-slate-100">
-                    <img
+                  <Link href={`/blog/${rel.slug}`} className="relative h-44 overflow-hidden bg-slate-100">
+                    <Image
                       src={rel.featured_image_url}
                       alt={rel.featured_image_alt || rel.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                      fill
+                      sizes="(max-width: 640px) 100vw, 50vw"
+                      className="object-cover group-hover:scale-105 transition duration-300"
                     />
                   </Link>
                   <div className="p-5 flex-1 flex flex-col justify-between">
