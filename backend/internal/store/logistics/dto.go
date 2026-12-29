@@ -51,6 +51,7 @@ type DispatchOrderRequest struct {
 	PackagingType     string      `json:"packaging_type,omitempty"` // BOX, BAG, FRAGILE
 	WeightInKg        float64     `json:"weight_in_kg"`
 	CollectableAmount float64     `json:"collectable_amount"` // COD amount; 0.00 if already paid online
+	IdempotencyKey    string      `json:"idempotency_key,omitempty"`
 }
 
 // ConsignmentResponse represents the carrier confirmation payload upon booking.

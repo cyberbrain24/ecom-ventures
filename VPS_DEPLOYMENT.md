@@ -22,7 +22,7 @@
 | **Host IP** | **`185.227.134.236`** | Dedicated production VPS IPv4 |
 | **SSH Port** | **`22`** | Standard SSH port |
 | **SSH User** | **`ecom`** | Dedicated unprivileged platform deployer user |
-| **SSH Password** | `EcomVenturesPass2026!` | SSH authentication credential |
+| **SSH Password** | `<ROTATE_AND_STORE_IN_PASSWORD_MANAGER>` | SSH authentication credential |
 | **Project Working Directory** | **`/home/ecom/ecom_ventures`** | Isolated Ecom Ventures root (Never touch `/root/poshplex_store`) |
 | **Git Remote Origin** | `https://github.com/cyberbrain24/ecom-ventures.git` | Canonical code origin |
 
@@ -67,7 +67,7 @@ PORT=5000
 DB_HOST=127.0.0.1
 DB_PORT=5432
 DB_USER=ecom_user
-DB_PASSWORD=Strong_Ecom_Pass_2026
+DB_PASSWORD=<ROTATE_AND_STORE_IN_ENV_PRODUCTION>
 DB_MAIN_NAME=ecom_platform_main
 DB_TEMPLATE_NAME=ecom_store_template
 DB_SSLMODE=disable
@@ -297,6 +297,6 @@ curl -f http://127.0.0.1:5100
 | **`v1.3.1`** | 2026-11-24 | Antigravity AI Agent | **Custom Apex Domain Live Routing (`miorbd.com`, `www.miorbd.com`)**: Integrated custom tenant domains into host Nginx reverse proxy configuration (`/etc/nginx/sites-available/dropiobd.conf`). Resolved Cloudflare Error 525 (SSL Handshake Failed) by binding apex and www custom domains to the Next.js multi-tenant storefront (`127.0.0.1:5100`) across Port 80 and Port 443 with SNI fallback. Synchronized canonical config to `infra/nginx/dropiobd.conf`. | **Verified Live**: `https://miorbd.com` and `https://www.miorbd.com` return HTTP 200 OK with `data-theme="jewelry"`. All Poshplex containers undisturbed. |
 | **`v1.3.0`** | 2026-11-24 | Antigravity AI Agent | **Editable Primary Domain & Active Theme with Cross-Database Sync**: Upgraded `EditStoreModal` in Master Admin to allow editing Primary Storefront Domain and Active Design Theme directly. Backend `PATCH /api/v1/platform/stores/{id}` now updates platform routing (`domains`), theme assignment (`store_themes`), and dynamically synchronizes directly into the tenant's dedicated database (`store_settings.primary_domain`, `store_settings.active_theme`, `store_metadata`). Purges Redis domain, slug, and theme caches. Added migration `000030_store_domain_and_theme_settings.up.sql` to golden template and active tenant databases. | **Verified Live**: Tested on `185.227.134.236` with active brand `mior`. Tenant database `store_mior_6389f9e8` updated synchronously with zero errors. All Poshplex containers unaffected. |
 | **`v1.2.0`** | 2026-11-24 | Antigravity AI Agent | **Production Live VPS Deployment**: Successfully deployed to `185.227.134.236`. Applied platform migrations `000001-000005` to `ecom_platform_main` and store migrations `000001-000029` + `seed_locations` to `ecom_store_template`. Seeded superadmin `superadmin@dropiobd.com`. Built and launched `ecom_api` (5000), `ecom_storefront` (5100), and `ecom_admin_server` (5200) via `docker-compose.ecom.yml`. Verified all 3 return HTTP 200 OK. | **Verified Live**: Total Ecom footprint ~46.3MB RAM (api 3.7M, storefront 30.3M, admin 12.4M). Zero interference with Poshplex (all 7 poshplex containers undisturbed). |
-| **`v1.1.1`** | 2026-11-24 | Antigravity AI Agent | Configured VPS Connection & Directory Scope: Set dedicated user `ecom`, directory `/home/ecom/ecom_ventures`, IP `185.227.134.236`, DB credentials (`ecom_user` / `Strong_Ecom_Pass_2026`), and Redis DB 0. Created `.env.production.example`. | Verified: zero collision with root directories or Poshplex containers. |
+| **`v1.1.1`** | 2026-11-24 | Antigravity AI Agent | Configured VPS Connection & Directory Scope: Set dedicated user `ecom`, directory `/home/ecom/ecom_ventures`, IP `185.227.134.236`, DB credentials (`ecom_user` / `<ROTATE_AND_STORE_IN_ENV_PRODUCTION>`), and Redis DB 0. Created `.env.production.example`. | Verified: zero collision with root directories or Poshplex containers. |
 | **`v1.1.0`** | 2026-11-24 | Antigravity AI Agent | Cloudflare R2 Object Storage Integration: Added pure Go SigV4 R2 driver, thread-safe DynamicStorageProvider for zero-downtime hot-swapping, Master Admin Cloudflare R2 credential management UI with live ping test, live upload test sandbox, and strict folder partitioning (`platform/` vs `stores/{store_slug}/{module}/`). Added migration `000005_platform_storage_settings`. | Verified: zero local disk bloat on VPS, zero conflict with Poshplex. |
 | **`v1.0.0`** | 2026-11-24 | Antigravity AI Agent | Baseline VPS coexistence configuration. Assigned Ports 5000 (Go API), 5100 (Storefront), 5200 (Admin SPAs). Shared PostgreSQL 16 on 5432 (`ecom_platform_main`, `ecom_store_template`), shared Redis 7 on 6379 (DB 0 for Ecom, DB 1 reserved for Poshplex). Added `docker-compose.ecom.yml`, `Dockerfile.api`, and `infra/nginx/ecom_ventures.conf`. | Verified: zero port conflict with Poshplex 8000/3000/3001/8080. |

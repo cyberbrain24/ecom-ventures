@@ -57,10 +57,11 @@ type PublicGatewayInfo struct {
 
 // InitiatePaymentRequest defines payload to start an online checkout transaction.
 type InitiatePaymentRequest struct {
-	OrderID   string      `json:"order_id"`
-	Gateway   GatewayType `json:"gateway"`
-	ReturnURL string      `json:"return_url"`
-	CancelURL string      `json:"cancel_url"`
+	OrderID        string      `json:"order_id"`
+	Gateway        GatewayType `json:"gateway"`
+	ReturnURL      string      `json:"return_url"`
+	CancelURL      string      `json:"cancel_url"`
+	IdempotencyKey string      `json:"idempotency_key,omitempty"`
 }
 
 // PaymentInitResponse provides customer redirect instructions returned by the gateway.

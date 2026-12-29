@@ -175,7 +175,32 @@ func (e *ConsumerEngine) processMessage(ctx context.Context, msg redis.XMessage)
 		return
 	}
 
-	// Exponential backoff retry
+	// Exponential backoff retry: re-enqueue updated envelope and ACK original so failed jobs
+	// are never stranded in the Redis Pending Entries List (PEL).
 	backoffSec := int(math.Pow(2, float64(envelope.Attempt))) * 5
-	time.Sleep(time.Duration(backoffSec) * time.Millisecond) // Short delay before next attempt
+	time.Sleep(time.Duration(backoffSec) * time.Millisecond)
+
+	envelope.LastError = err.Error()
+	retryBytes, marshalErr := json.Marshal(envelope)
+	if marshalErr != nil {
+		slog.Default().Error("Failed to marshal job envelope for retry, routing to DLQ",
+			slog.String("job_id", envelope.ID),
+			slog.String("error", marshalErr.Error()),
+		)
+		_ = e.producer.EnqueueDLQ(ctx, &envelope, err.Error())
+		_ = e.client.XAck(ctx, e.streamName, e.groupName, msg.ID)
+		return
+	}
+
+	if xErr := e.client.XAdd(ctx, &redis.XAddArgs{
+		Stream: e.streamName,
+		Values: map[string]interface{}{"data": string(retryBytes)},
+	}).Err(); xErr != nil {
+		slog.Default().Error("Failed to re-enqueue job for retry; leaving in PEL",
+			slog.String("job_id", envelope.ID),
+			slog.String("error", xErr.Error()),
+		)
+		return
+	}
+	_ = e.client.XAck(ctx, e.streamName, e.groupName, msg.ID)
 }

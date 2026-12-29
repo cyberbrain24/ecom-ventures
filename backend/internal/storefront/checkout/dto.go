@@ -20,6 +20,7 @@ type CheckoutRequest struct {
 	PaymentMethod   string                       `json:"payment_method"` // COD, BKASH, NAGAD, SSLCOMMERZ
 	CouponCode      *string                      `json:"coupon_code,omitempty"`
 	Notes           string                       `json:"notes,omitempty"`
+	IdempotencyKey  string                       `json:"idempotency_key,omitempty"`
 }
 
 // CheckoutReceiptItem represents a line item on the customer receipt.

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, X } from 'lucide-react';
@@ -110,11 +111,12 @@ export const MobileCategoryDrawer: React.FC<MobileCategoryDrawerProps> = ({ cate
                   >
                     <div className="w-[82px] h-[82px] rounded-xl overflow-hidden border border-white/15 bg-slate-900 group-active:scale-95 transition-transform duration-150 relative shadow-md flex items-center justify-center">
                       {cat.image_url ? (
-                        <img
+                        <Image
                           src={cat.image_url}
                           alt={cat.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          loading="lazy"
+                          fill
+                          sizes="82px"
+                          className="object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       ) : (
                         <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900 text-cyan-400 font-black text-xl">

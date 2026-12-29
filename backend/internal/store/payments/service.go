@@ -3,6 +3,7 @@ package payments
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"math"
@@ -102,9 +103,37 @@ func (s *Service) InitiatePayment(ctx context.Context, req *InitiatePaymentReque
 		return nil, errors.New("order is already paid")
 	}
 
+	idemKey := strings.TrimSpace(req.IdempotencyKey)
+	if idemKey != "" {
+		res, err := stCtx.TenantDB.ExecContext(ctx, `
+			INSERT INTO api_idempotency_keys (scope, idempotency_key, created_at)
+			VALUES ('PAYMENT_INIT', $1, NOW())
+			ON CONFLICT (scope, idempotency_key) DO NOTHING;
+		`, idemKey)
+		if err != nil {
+			return nil, fmt.Errorf("claiming payment idempotency key: %w", err)
+		}
+		if affected, err := res.RowsAffected(); err == nil && affected == 0 {
+			var raw []byte
+			if qErr := stCtx.TenantDB.QueryRowContext(ctx,
+				`SELECT response_json FROM api_idempotency_keys WHERE scope = 'PAYMENT_INIT' AND idempotency_key = $1;`,
+				idemKey,
+			).Scan(&raw); qErr == nil && len(raw) > 0 {
+				var cached PaymentInitResponse
+				if uErr := json.Unmarshal(raw, &cached); uErr == nil {
+					return &cached, nil
+				}
+			}
+			return nil, errors.New("duplicate payment initiation already in progress")
+		}
+	}
+
 	// Resolve provider driver
 	driver, err := s.registry.GetDriver(req.Gateway)
 	if err != nil {
+		if idemKey != "" {
+			_, _ = stCtx.TenantDB.ExecContext(ctx, `DELETE FROM api_idempotency_keys WHERE scope = 'PAYMENT_INIT' AND idempotency_key = $1;`, idemKey)
+		}
 		return nil, err
 	}
 
@@ -113,17 +142,41 @@ func (s *Service) InitiatePayment(ctx context.Context, req *InitiatePaymentReque
 	if req.Gateway != GatewayCOD {
 		config, err = s.repo.GetGatewayConfig(ctx, stCtx.TenantDB, req.Gateway)
 		if err != nil {
+			if idemKey != "" {
+				_, _ = stCtx.TenantDB.ExecContext(ctx, `DELETE FROM api_idempotency_keys WHERE scope = 'PAYMENT_INIT' AND idempotency_key = $1;`, idemKey)
+			}
 			return nil, fmt.Errorf("loading %s gateway configuration: %w", req.Gateway, err)
 		}
 		if !config.IsEnabled {
+			if idemKey != "" {
+				_, _ = stCtx.TenantDB.ExecContext(ctx, `DELETE FROM api_idempotency_keys WHERE scope = 'PAYMENT_INIT' AND idempotency_key = $1;`, idemKey)
+			}
 			return nil, ErrGatewayDisabled
 		}
 		if err := s.decryptClientSecret(config); err != nil {
+			if idemKey != "" {
+				_, _ = stCtx.TenantDB.ExecContext(ctx, `DELETE FROM api_idempotency_keys WHERE scope = 'PAYMENT_INIT' AND idempotency_key = $1;`, idemKey)
+			}
 			return nil, err
 		}
 	}
 
-	return driver.InitiatePayment(ctx, order, config, req.ReturnURL, req.CancelURL)
+	resp, err := driver.InitiatePayment(ctx, order, config, req.ReturnURL, req.CancelURL)
+	if err != nil {
+		if idemKey != "" {
+			_, _ = stCtx.TenantDB.ExecContext(ctx, `DELETE FROM api_idempotency_keys WHERE scope = 'PAYMENT_INIT' AND idempotency_key = $1;`, idemKey)
+		}
+		return nil, err
+	}
+	if idemKey != "" {
+		if raw, mErr := json.Marshal(resp); mErr == nil {
+			_, _ = stCtx.TenantDB.ExecContext(ctx,
+				`UPDATE api_idempotency_keys SET response_json = $1 WHERE scope = 'PAYMENT_INIT' AND idempotency_key = $2;`,
+				string(raw), idemKey,
+			)
+		}
+	}
+	return resp, nil
 }
 
 // ProcessCallback verifies return URL callbacks from client redirects.

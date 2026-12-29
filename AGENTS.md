@@ -53,7 +53,7 @@ d:/Ecom Ventures/
 | **Host IP** | **`185.227.134.236`** | Dedicated production VPS IPv4 |
 | **SSH Port** | **`22`** | Standard SSH port |
 | **SSH User** | **`ecom`** | Dedicated unprivileged platform deployer user |
-| **SSH Password** | `EcomVenturesPass2026!` | SSH authentication credential |
+| **SSH Password** | `<ROTATE_AND_STORE_IN_PASSWORD_MANAGER>` | SSH authentication credential |
 | **Project Working Directory** | **`/home/ecom/ecom_ventures`** | Isolated Ecom Ventures root (Never touch `/root/poshplex_store`) |
 | **Git Remote Origin** | `https://github.com/cyberbrain24/ecom-ventures.git` | Canonical code origin |
 
@@ -61,7 +61,7 @@ d:/Ecom Ventures/
 - **Host:** `127.0.0.1`
 - **Port:** `5432`
 - **User:** `ecom_user`
-- **Password:** `EcomVenturesPass2026!` / `Strong_Ecom_Pass_2026`
+- **Password:** `<ROTATE_AND_STORE_IN_PASSWORD_MANAGER>` / `<ROTATE_AND_STORE_IN_ENV_PRODUCTION>`
 - **Platform Main DB:** `ecom_platform_main`
 - **Store Template DB:** `ecom_store_template`
 - **Tenant DBs:** `store_<slug>_<id>` (provisioned dynamically)
@@ -183,7 +183,7 @@ Consult the canonical guide [VPS_DEPLOYMENT.md](file:///d:/Ecom%20Ventures/VPS_D
 > **CRITICAL DIRECTIVE FOR ALL AGENTS ON VPS TASKS:**
 > Whenever you receive a prompt regarding VPS deployment, upgrading features, running migrations, or modifying configurations:
 > 1. Always inspect [VPS_DEPLOYMENT.md](file:///d:/Ecom%20Ventures/VPS_DEPLOYMENT.md) before executing commands.
-> 2. Use user `ecom`, directory `/home/ecom/ecom_ventures`, host `185.227.134.236`, DB `ecom_user`/`Strong_Ecom_Pass_2026`, and assigned ports `5000, 5100, 5200`.
+> 2. Use user `ecom`, directory `/home/ecom/ecom_ventures`, host `185.227.134.236`, DB `ecom_user`/`<ROTATE_AND_STORE_IN_ENV_PRODUCTION>`, and assigned ports `5000, 5100, 5200`.
 > 3. Follow Semantic Versioning (`vMAJOR.MINOR.PATCH`).
 > 4. Increment the active version tag in [VPS_DEPLOYMENT.md](file:///d:/Ecom%20Ventures/VPS_DEPLOYMENT.md).
 > 5. Record the date, author/agent name, list of changes, and coexistence verification in **Section 9: Version Tracking & Upgrade Ledger** of [VPS_DEPLOYMENT.md](file:///d:/Ecom%20Ventures/VPS_DEPLOYMENT.md).

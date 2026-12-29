@@ -2,6 +2,7 @@ package logistics
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -86,8 +87,40 @@ func (s *Service) DispatchOrder(ctx context.Context, orderID string, req *Dispat
 		return nil, fmt.Errorf("order not found: %w", err)
 	}
 
+	idemKey := strings.TrimSpace(req.IdempotencyKey)
+	if idemKey != "" {
+		res, err := stCtx.TenantDB.ExecContext(ctx, `
+			INSERT INTO api_idempotency_keys (scope, idempotency_key, created_at)
+			VALUES ('COURIER_DISPATCH', $1, NOW())
+			ON CONFLICT (scope, idempotency_key) DO NOTHING;
+		`, idemKey)
+		if err != nil {
+			return nil, fmt.Errorf("claiming dispatch idempotency key: %w", err)
+		}
+		if affected, err := res.RowsAffected(); err == nil && affected == 0 {
+			var raw []byte
+			if qErr := stCtx.TenantDB.QueryRowContext(ctx,
+				`SELECT response_json FROM api_idempotency_keys WHERE scope = 'COURIER_DISPATCH' AND idempotency_key = $1;`,
+				idemKey,
+			).Scan(&raw); qErr == nil && len(raw) > 0 {
+				var cached storeModels.OrderShipment
+				if uErr := json.Unmarshal(raw, &cached); uErr == nil {
+					return &cached, nil
+				}
+			}
+			return nil, errors.New("duplicate courier dispatch already in progress")
+		}
+	}
+
+	releaseIdemKey := func() {
+		if idemKey != "" {
+			_, _ = stCtx.TenantDB.ExecContext(ctx, `DELETE FROM api_idempotency_keys WHERE scope = 'COURIER_DISPATCH' AND idempotency_key = $1;`, idemKey)
+		}
+	}
+
 	driver, err := s.registry.GetDriver(req.Carrier)
 	if err != nil {
+		releaseIdemKey()
 		return nil, err
 	}
 
@@ -95,12 +128,15 @@ func (s *Service) DispatchOrder(ctx context.Context, orderID string, req *Dispat
 	if req.Carrier != CarrierManual {
 		config, err = s.repo.GetCourierConfig(ctx, stCtx.TenantDB, req.Carrier)
 		if err != nil {
+			releaseIdemKey()
 			return nil, fmt.Errorf("loading %s courier configuration: %w", req.Carrier, err)
 		}
 		if !config.IsEnabled {
+			releaseIdemKey()
 			return nil, ErrCarrierDisabled
 		}
 		if err := s.decryptCarrierSecrets(config); err != nil {
+			releaseIdemKey()
 			return nil, err
 		}
 	}
@@ -108,6 +144,7 @@ func (s *Service) DispatchOrder(ctx context.Context, orderID string, req *Dispat
 	// 1. Book parcel consignment via external courier API
 	consignment, err := driver.CreateConsignment(ctx, &orderDetail.Order, config, req)
 	if err != nil {
+		releaseIdemKey()
 		return nil, fmt.Errorf("failed to dispatch with courier %s: %w", req.Carrier, err)
 	}
 
@@ -128,6 +165,15 @@ func (s *Service) DispatchOrder(ctx context.Context, orderID string, req *Dispat
 	if err := s.ordersSvc.UpdateCourierConsignment(ctx, orderID, consignment.ConsignmentID, consignment.TrackingNumber); err != nil {
 		return nil, fmt.Errorf("consignment booked and shipment recorded but linking consignment %s to the order failed: %w",
 			consignment.ConsignmentID, err)
+	}
+
+	if idemKey != "" {
+		if raw, mErr := json.Marshal(shipment); mErr == nil {
+			_, _ = stCtx.TenantDB.ExecContext(ctx,
+				`UPDATE api_idempotency_keys SET response_json = $1 WHERE scope = 'COURIER_DISPATCH' AND idempotency_key = $2;`,
+				string(raw), idemKey,
+			)
+		}
 	}
 
 	return shipment, nil

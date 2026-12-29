@@ -29,6 +29,9 @@ func (h *Handler) DispatchOrder(w http.ResponseWriter, r *http.Request) {
 		response.WriteBadRequest(w, r, "Invalid request payload: "+err.Error())
 		return
 	}
+	if req.IdempotencyKey == "" {
+		req.IdempotencyKey = r.Header.Get("Idempotency-Key")
+	}
 
 	if req.Carrier == "" {
 		response.WriteValidationError(w, r, []response.InvalidParam{

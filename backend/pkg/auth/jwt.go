@@ -3,12 +3,20 @@
 package auth
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
 )
+
+func generateJTI() string {
+	b := make([]byte, 16)
+	_, _ = rand.Read(b)
+	return hex.EncodeToString(b)
+}
 
 var (
 	ErrInvalidToken = errors.New("auth: token is invalid or corrupted")
@@ -69,6 +77,13 @@ func NewTokenManager(secretKey string, accessHours, refreshDays int) (*TokenMana
 	}, nil
 }
 
+// SetAccessTTL overrides the access token lifetime (e.g. 15m for short-lived access tokens).
+func (tm *TokenManager) SetAccessTTL(ttl time.Duration) {
+	if ttl > 0 {
+		tm.accessTTL = ttl
+	}
+}
+
 // GeneratePlatformTokenPair issues access and refresh tokens for platform users.
 func (tm *TokenManager) GeneratePlatformTokenPair(userID, email, role string) (*TokenPair, error) {
 	return tm.generatePair(userID, email, role, UserTypePlatform, "", "")
@@ -96,6 +111,7 @@ func (tm *TokenManager) generatePair(userID, email, role string, uType UserType,
 		StoreSlug: storeSlug,
 		TokenType: TokenTypeAccess,
 		RegisteredClaims: jwt.RegisteredClaims{
+			ID:        generateJTI(),
 			Subject:   userID,
 			IssuedAt:  jwt.NewNumericDate(now),
 			ExpiresAt: jwt.NewNumericDate(accessExpiry),
@@ -120,6 +136,7 @@ func (tm *TokenManager) generatePair(userID, email, role string, uType UserType,
 		StoreSlug: storeSlug,
 		TokenType: TokenTypeRefresh,
 		RegisteredClaims: jwt.RegisteredClaims{
+			ID:        generateJTI(),
 			Subject:   userID,
 			IssuedAt:  jwt.NewNumericDate(now),
 			ExpiresAt: jwt.NewNumericDate(refreshExpiry),

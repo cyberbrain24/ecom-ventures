@@ -5,6 +5,7 @@ package checkout
 import (
 	"context"
 	"crypto/rand"
+	"database/sql"
 	"encoding/hex"
 	"errors"
 	"fmt"
@@ -56,6 +57,37 @@ func (s *Service) ProcessCheckout(ctx context.Context, req *CheckoutRequest) (*C
 		return nil, errors.New("customer contact and recipient information are required")
 	}
 
+	idempotencyKey := strings.TrimSpace(req.IdempotencyKey)
+	if idempotencyKey != "" {
+		var existingOrderNumber string
+		err := stCtx.TenantDB.QueryRowContext(ctx,
+			`SELECT order_number FROM checkout_idempotency_keys WHERE idempotency_key = $1;`,
+			idempotencyKey,
+		).Scan(&existingOrderNumber)
+		if err == nil && existingOrderNumber != "" {
+			return s.repo.GetOrderByNumber(ctx, stCtx.TenantDB, existingOrderNumber)
+		}
+		if err != nil && !errors.Is(err, sql.ErrNoRows) {
+			return nil, fmt.Errorf("checking checkout idempotency key: %w", err)
+		}
+	}
+
+	paymentMethod := strings.ToUpper(strings.TrimSpace(req.PaymentMethod))
+	if paymentMethod == "" {
+		paymentMethod = "COD"
+	}
+
+	// Verify the chosen payment gateway is active for this store BEFORE opening the transaction.
+	// Fail closed on unexpected database errors; only allow missing row for unseeded COD setups.
+	var isGatewayEnabled bool
+	err = stCtx.TenantDB.QueryRowContext(ctx, "SELECT is_enabled FROM store_payment_gateways WHERE gateway = $1;", paymentMethod).Scan(&isGatewayEnabled)
+	if err != nil && !errors.Is(err, sql.ErrNoRows) {
+		return nil, fmt.Errorf("verifying payment method %s: %w", paymentMethod, err)
+	}
+	if err == nil && !isGatewayEnabled {
+		return nil, fmt.Errorf("payment method %s is currently deactivated for this store", paymentMethod)
+	}
+
 	// 1. Fetch cart items and calculate subtotal
 	items, subtotal, cartID, err := s.repo.GetCartItemsForCheckout(ctx, stCtx.TenantDB, req.SessionID)
 	if err != nil {
@@ -84,12 +116,35 @@ func (s *Service) ProcessCheckout(ctx context.Context, req *CheckoutRequest) (*C
 	}
 	defer tx.Rollback()
 
-	// 5. Concurrently lock and reserve inventory for all items
+	// 4b. Atomically claim idempotency key inside the transaction to prevent concurrent duplicates.
 	orderPrefix := "ORD"
 	if settingsData != nil && strings.TrimSpace(settingsData.OrderNumberPrefix) != "" {
 		orderPrefix = strings.TrimSpace(settingsData.OrderNumberPrefix)
 	}
 	orderNumber := generateOrderNumber(orderPrefix)
+	if idempotencyKey != "" {
+		res, err := tx.ExecContext(ctx, `
+			INSERT INTO checkout_idempotency_keys (idempotency_key, order_number, created_at)
+			VALUES ($1, $2, NOW())
+			ON CONFLICT (idempotency_key) DO NOTHING;
+		`, idempotencyKey, orderNumber)
+		if err != nil {
+			return nil, fmt.Errorf("claiming checkout idempotency key: %w", err)
+		}
+		if affected, err := res.RowsAffected(); err == nil && affected == 0 {
+			_ = tx.Rollback()
+			var existingOrderNumber string
+			if qErr := stCtx.TenantDB.QueryRowContext(ctx,
+				`SELECT order_number FROM checkout_idempotency_keys WHERE idempotency_key = $1;`,
+				idempotencyKey,
+			).Scan(&existingOrderNumber); qErr == nil && existingOrderNumber != "" {
+				return s.repo.GetOrderByNumber(ctx, stCtx.TenantDB, existingOrderNumber)
+			}
+			return nil, errors.New("duplicate checkout request in progress")
+		}
+	}
+
+	// 5. Concurrently lock and reserve inventory for all items
 	for _, it := range items {
 		if _, err := s.inventoryRepo.ReserveStockTx(ctx, tx, it.VariantID, it.Quantity, orderNumber, "STOREFRONT_CHECKOUT"); err != nil {
 			return nil, fmt.Errorf("stock reservation failed for SKU %s: %w", it.SKU, err)
@@ -134,19 +189,6 @@ func (s *Service) ProcessCheckout(ctx context.Context, req *CheckoutRequest) (*C
 	totalAmount := subtotal + shippingFee - discountAmount
 	if totalAmount < 0 {
 		totalAmount = 0
-	}
-
-	paymentMethod := strings.ToUpper(strings.TrimSpace(req.PaymentMethod))
-	if paymentMethod == "" {
-		paymentMethod = "COD"
-	}
-
-	// Verify the chosen payment gateway is active for this store.
-	// If deactivated in Store Admin, reject the order placement.
-	var isGatewayEnabled bool
-	err = stCtx.TenantDB.QueryRowContext(ctx, "SELECT is_enabled FROM store_payment_gateways WHERE gateway = $1;", paymentMethod).Scan(&isGatewayEnabled)
-	if err == nil && !isGatewayEnabled {
-		return nil, fmt.Errorf("payment method %s is currently deactivated for this store", paymentMethod)
 	}
 
 	order := &storeModels.Order{

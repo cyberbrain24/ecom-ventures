@@ -63,6 +63,7 @@ func (r *RedisConfig) Addr() string {
 type SecurityConfig struct {
 	JWTSecret                  string
 	JWTExpirationHours         int
+	JWTExpirationMinutes       int
 	RefreshTokenExpirationDays int
 }
 
@@ -137,6 +138,7 @@ func Load() (*Config, error) {
 		Security: SecurityConfig{
 			JWTSecret:                  p.getEnv("JWT_SECRET", devDefaultJWTSecret),
 			JWTExpirationHours:         p.getEnvAsInt("JWT_EXPIRATION_HOURS", 24),
+			JWTExpirationMinutes:       p.getEnvAsInt("JWT_EXPIRATION_MINUTES", 0),
 			RefreshTokenExpirationDays: p.getEnvAsInt("REFRESH_TOKEN_EXPIRATION_DAYS", 7),
 		},
 		Routing: RoutingConfig{

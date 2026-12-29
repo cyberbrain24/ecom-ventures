@@ -1,0 +1,35 @@
+# pgBackRest configuration for shared PostgreSQL 16 cluster (Poshplex + Ecom Ventures)
+# Install at: /etc/pgbackrest/pgbackrest.conf (chmod 640, owner postgres:postgres)
+# IMPORTANT: Coordinate Postgres restart for archive_mode=on with Poshplex maintenance window.
+
+[global]
+repo1-type=s3
+repo1-path=/pgbackrest
+repo1-s3-bucket=<YOUR_R2_BACKUP_BUCKET>
+repo1-s3-endpoint=<YOUR_ACCOUNT_ID>.r2.cloudflarestorage.com
+repo1-s3-region=auto
+repo1-s3-uri-style=path
+repo1-s3-key=<YOUR_R2_ACCESS_KEY_ID>
+repo1-s3-key-secret=<YOUR_R2_SECRET_ACCESS_KEY>
+
+# Client-side AES-256-CBC encryption (store passphrase securely off-VPS!)
+repo1-cipher-type=aes-256-cbc
+repo1-cipher-pass=<GENERATE_WITH_OPENSSL_RAND_BASE64_48>
+
+# Retention: 14 daily full backups + corresponding WAL for Point-In-Time Recovery (PITR)
+repo1-retention-full=14
+repo1-retention-full-type=count
+repo1-retention-archive-type=full
+repo1-retention-archive=14
+
+compress-type=zst
+compress-level=3
+start-fast=y
+process-max=2
+log-level-console=info
+log-level-file=detail
+
+[ecom-shared-pg16]
+pg1-path=/var/lib/postgresql/data
+pg1-port=5432
+pg1-user=postgres

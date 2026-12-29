@@ -1,23 +1,63 @@
 package catalog
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
+	"log/slog"
 	"net/http"
 	"strconv"
+	"strings"
+	"time"
 
+	storeCtx "ecom-ventures/backend/internal/store/context"
 	"ecom-ventures/backend/pkg/response"
+	"ecom-ventures/backend/pkg/revalidate"
 	"github.com/go-chi/chi/v5"
 )
 
 // Handler manages HTTP endpoints for store catalog operations.
 type Handler struct {
-	service *Service
+	service     *Service
+	revalidator *revalidate.Client
 }
 
 // NewHandler instantiates the catalog HTTP handler.
 func NewHandler(service *Service) *Handler {
 	return &Handler{service: service}
+}
+
+// WithRevalidator attaches an optional storefront cache revalidation client.
+func (h *Handler) WithRevalidator(client *revalidate.Client) *Handler {
+	h.revalidator = client
+	return h
+}
+
+func (h *Handler) revalidateCatalog(r *http.Request, kind string, slugs ...string) {
+	if h.revalidator == nil {
+		return
+	}
+	sc, err := storeCtx.GetStoreContext(r.Context())
+	if err != nil || sc == nil || sc.Domain == "" {
+		return
+	}
+	host := strings.ToLower(strings.TrimSpace(sc.Domain))
+	tags := []string{kind + "-" + host}
+	for _, slug := range slugs {
+		if slug != "" {
+			tags = append(tags, "product-"+slug+"-"+host)
+		}
+	}
+	go func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
+		defer cancel()
+		if rErr := h.revalidator.Revalidate(ctx, tags, nil); rErr != nil {
+			slog.Default().Warn("storefront revalidation failed",
+				slog.String("host", host),
+				slog.String("error", rErr.Error()),
+			)
+		}
+	}()
 }
 
 // --- CATEGORY HANDLERS ---
@@ -40,6 +80,7 @@ func (h *Handler) CreateCategory(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	h.revalidateCatalog(r, "categories")
 	response.JSON(w, http.StatusCreated, category)
 }
 
@@ -81,6 +122,7 @@ func (h *Handler) UpdateCategory(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	h.revalidateCatalog(r, "categories")
 	response.JSON(w, http.StatusOK, cat)
 }
 
@@ -101,6 +143,7 @@ func (h *Handler) DeleteCategory(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	h.revalidateCatalog(r, "categories")
 	response.JSON(w, http.StatusOK, map[string]string{"message": "Category deleted successfully."})
 }
 
@@ -124,6 +167,7 @@ func (h *Handler) CreateProduct(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	h.revalidateCatalog(r, "products", product.Slug)
 	response.JSON(w, http.StatusCreated, product)
 }
 
@@ -225,6 +269,7 @@ func (h *Handler) UpdateProduct(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	h.revalidateCatalog(r, "products", product.Slug)
 	response.JSON(w, http.StatusOK, product)
 }
 
@@ -245,6 +290,7 @@ func (h *Handler) DeleteProduct(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	h.revalidateCatalog(r, "products")
 	response.JSON(w, http.StatusOK, map[string]string{"message": "Product deleted successfully."})
 }
 
@@ -285,6 +331,7 @@ func (h *Handler) ReorderProducts(w http.ResponseWriter, r *http.Request) {
 		writeReorderError(w, r, err)
 		return
 	}
+	h.revalidateCatalog(r, "products")
 	response.JSON(w, http.StatusOK, map[string]string{"message": "Product order saved."})
 }
 
@@ -298,6 +345,7 @@ func (h *Handler) ReorderFeaturedProducts(w http.ResponseWriter, r *http.Request
 		writeReorderError(w, r, err)
 		return
 	}
+	h.revalidateCatalog(r, "products")
 	response.JSON(w, http.StatusOK, map[string]string{"message": "Featured order saved."})
 }
 
@@ -318,6 +366,7 @@ func (h *Handler) SetProductLinks(w http.ResponseWriter, r *http.Request) {
 		writeReorderError(w, r, err)
 		return
 	}
+	h.revalidateCatalog(r, "products", product.Slug)
 	response.JSON(w, http.StatusOK, product)
 }
 
@@ -333,6 +382,7 @@ func (h *Handler) SetProductFeatured(w http.ResponseWriter, r *http.Request) {
 		writeReorderError(w, r, err)
 		return
 	}
+	h.revalidateCatalog(r, "products", product.Slug)
 	response.JSON(w, http.StatusOK, product)
 }
 

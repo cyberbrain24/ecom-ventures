@@ -54,6 +54,7 @@ import (
 	pkgAuth "ecom-ventures/backend/pkg/auth"
 	"ecom-ventures/backend/pkg/hasher"
 	"ecom-ventures/backend/pkg/response"
+	"ecom-ventures/backend/pkg/revalidate"
 	"ecom-ventures/backend/pkg/storage"
 
 	"github.com/go-chi/chi/v5"
@@ -99,6 +100,9 @@ func buildRouter(
 	var reportsHandler *reports.Handler
 	var platformSessions middleware.PlatformSessionChecker
 	var storageHandler *platformStorage.Handler
+	var metricsRegistry *middleware.MetricsRegistry
+	var readinessFn func(context.Context) map[string]string
+	var extraMetricsFn func() string
 
 	for _, h := range extraHandlers {
 		if h == nil {
@@ -115,6 +119,12 @@ func buildRouter(
 			platformSessions = v
 		case *platformStorage.Handler:
 			storageHandler = v
+		case *middleware.MetricsRegistry:
+			metricsRegistry = v
+		case func(context.Context) map[string]string:
+			readinessFn = v
+		case func() string:
+			extraMetricsFn = v
 		}
 	}
 	r := chi.NewRouter()
@@ -122,6 +132,9 @@ func buildRouter(
 	// Global Core Middleware Chain
 	r.Use(middleware.RequestID)
 	r.Use(chiMiddleware.RealIP)
+	if metricsRegistry != nil {
+		r.Use(metricsRegistry.Middleware)
+	}
 	r.Use(middleware.StructuredLogger(logger))
 	r.Use(chiMiddleware.Compress(5))
 	r.Use(middleware.Recoverer(logger))
@@ -134,7 +147,7 @@ func buildRouter(
 	fileServer := http.FileServer(http.Dir(uploadsDir))
 	r.Handle("/uploads/*", http.StripPrefix("/uploads", fileServer))
 
-	// Base System Health Probes
+	// Base System Health Probes (liveness + dependency readiness)
 	r.Get("/healthz", func(w http.ResponseWriter, r *http.Request) {
 		response.JSON(w, http.StatusOK, map[string]interface{}{
 			"status":      "healthy",
@@ -145,6 +158,34 @@ func buildRouter(
 		})
 	})
 
+	readyHandler := func(w http.ResponseWriter, r *http.Request) {
+		checks := map[string]string{}
+		ready := true
+		if readinessFn != nil {
+			checks = readinessFn(r.Context())
+			for _, v := range checks {
+				if v != "ok" {
+					ready = false
+				}
+			}
+		}
+		statusCode := http.StatusOK
+		status := "ready"
+		if !ready {
+			statusCode = http.StatusServiceUnavailable
+			status = "degraded"
+		}
+		response.JSON(w, statusCode, map[string]interface{}{
+			"status":    status,
+			"checks":    checks,
+			"timestamp": time.Now().UTC(),
+		})
+	}
+	r.Get("/readyz", readyHandler)
+	if metricsRegistry != nil {
+		r.Get("/metrics", metricsRegistry.Handler(os.Getenv("METRICS_TOKEN"), extraMetricsFn))
+	}
+
 	r.Route("/api/v1", func(r chi.Router) {
 		r.Get("/healthz", func(w http.ResponseWriter, r *http.Request) {
 			response.JSON(w, http.StatusOK, map[string]interface{}{
@@ -152,6 +193,7 @@ func buildRouter(
 				"api_version": "v1",
 			})
 		})
+		r.Get("/readyz", readyHandler)
 
 		// 1. Platform Master Admin API Group
 		r.Route("/platform", func(r chi.Router) {
@@ -284,11 +326,16 @@ func buildRouter(
 			r.Route("/auth", func(r chi.Router) {
 				if sAuthHandler != nil {
 					r.Post("/login", sAuthHandler.Login)
+					r.Post("/refresh", sAuthHandler.Refresh)
 					if tm != nil {
 						r.With(
 							middleware.Authenticate(tm),
 							middleware.RequireStoreRole("STORE_OWNER", "STORE_ADMIN", "STORE_STAFF"),
 						).Get("/me", sAuthHandler.Me)
+						r.With(
+							middleware.Authenticate(tm),
+							middleware.RequireStoreRole("STORE_OWNER", "STORE_ADMIN", "STORE_STAFF"),
+						).Post("/logout", sAuthHandler.Logout)
 					}
 				}
 			})
@@ -1380,17 +1427,30 @@ Sitemap: %s/sitemap.xml
 	return r
 }
 
-func main() {
-	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
-		Level: slog.LevelDebug,
-	}))
-	slog.SetDefault(logger)
+func parseLogLevel(raw string) slog.Level {
+	switch strings.ToLower(strings.TrimSpace(raw)) {
+	case "debug":
+		return slog.LevelDebug
+	case "warn", "warning":
+		return slog.LevelWarn
+	case "error":
+		return slog.LevelError
+	default:
+		return slog.LevelInfo
+	}
+}
 
+func main() {
 	cfg, err := config.Load()
 	if err != nil {
-		logger.Error("FATAL: Failed to load system configuration", slog.String("error", err.Error()))
+		slog.New(slog.NewJSONHandler(os.Stdout, nil)).Error("FATAL: Failed to load system configuration", slog.String("error", err.Error()))
 		os.Exit(1)
 	}
+
+	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
+		Level: parseLogLevel(cfg.LogLevel),
+	}))
+	slog.SetDefault(logger)
 
 	platformDB, err := database.NewPlatformConnection(&cfg.PlatformDB)
 	if err != nil {
@@ -1417,17 +1477,57 @@ func main() {
 	)
 	defer tenantPool.CloseAll()
 
+	evictCtx, cancelEvict := context.WithCancel(context.Background())
+	defer cancelEvict()
+	tenantPool.StartEvictionLoop(evictCtx, 2*time.Minute, 15*time.Minute)
+
+	metricsRegistry := middleware.NewMetricsRegistry()
+	readinessFn := func(reqCtx context.Context) map[string]string {
+		checks := make(map[string]string, 2)
+		checkCtx, cancel := context.WithTimeout(reqCtx, 2*time.Second)
+		defer cancel()
+		if err := platformDB.Ping(checkCtx); err != nil {
+			checks["postgres"] = "error: " + err.Error()
+		} else {
+			checks["postgres"] = "ok"
+		}
+		if err := redisClient.Ping(checkCtx).Err(); err != nil {
+			checks["redis"] = "error: " + err.Error()
+		} else {
+			checks["redis"] = "ok"
+		}
+		return checks
+	}
+	extraMetricsFn := func() string {
+		stats := platformDB.DB.Stats()
+		return fmt.Sprintf(
+			"# HELP ecom_tenant_pools_active Open tenant DB pools cached in memory.\n"+
+				"# TYPE ecom_tenant_pools_active gauge\n"+
+				"ecom_tenant_pools_active %d\n"+
+				"# HELP ecom_platform_db_open_connections Open connections in platform DB pool.\n"+
+				"# TYPE ecom_platform_db_open_connections gauge\n"+
+				"ecom_platform_db_open_connections %d\n"+
+				"# HELP ecom_platform_db_in_use_connections In-use connections in platform DB pool.\n"+
+				"# TYPE ecom_platform_db_in_use_connections gauge\n"+
+				"ecom_platform_db_in_use_connections %d\n",
+			tenantPool.ActivePoolsCount(), stats.OpenConnections, stats.InUse,
+		)
+	}
+
 	tokenManager, err := pkgAuth.NewTokenManager(cfg.Security.JWTSecret, cfg.Security.JWTExpirationHours, cfg.Security.RefreshTokenExpirationDays)
 	if err != nil {
 		logger.Error("FATAL: Failed to initialize token manager", slog.String("error", err.Error()))
 		os.Exit(1)
+	}
+	if cfg.Security.JWTExpirationMinutes > 0 {
+		tokenManager.SetAccessTTL(time.Duration(cfg.Security.JWTExpirationMinutes) * time.Minute)
 	}
 	sessionManager := platformAuth.NewSessionManager(redisClient)
 
 	pAuthService := platformAuth.NewService(platformDB.DB, tokenManager, sessionManager)
 	pAuthHandler := platformAuth.NewHandler(pAuthService)
 
-	sAuthService := storeAuth.NewService(tokenManager, platformDB.DB)
+	sAuthService := storeAuth.NewService(tokenManager, platformDB.DB).WithSessionManager(sessionManager)
 	sAuthHandler := storeAuth.NewHandler(sAuthService)
 
 	// The encryption key is independent of JWT_SECRET and is validated to 32 bytes by config.Load.
@@ -1488,7 +1588,7 @@ func main() {
 
 	catalogRepo := catalog.NewRepository()
 	catalogService := catalog.NewService(catalogRepo, dynamicStorageProvider)
-	catalogHandler := catalog.NewHandler(catalogService)
+	catalogHandler := catalog.NewHandler(catalogService).WithRevalidator(revalidate.NewFromEnv())
 
 	// Phase 15: Variants & Matrix Subsystem
 	variantsRepo := catalog.NewSQLVariantsRepository()
@@ -1621,6 +1721,9 @@ func main() {
 		reportsHandler,
 		sessionManager,
 		storageHandler,
+		metricsRegistry,
+		readinessFn,
+		extraMetricsFn,
 	)
 
 	server := &http.Server{

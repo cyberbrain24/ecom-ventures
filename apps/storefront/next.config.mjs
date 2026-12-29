@@ -32,6 +32,8 @@ function buildRemotePatterns(raw) {
   });
 }
 
+const useCloudflareImages = process.env.NEXT_PUBLIC_CF_IMAGE_RESIZING === 'true';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -42,6 +44,12 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: buildRemotePatterns(process.env.NEXT_PUBLIC_IMAGE_HOSTS),
+    ...(useCloudflareImages
+      ? {
+          loader: 'custom',
+          loaderFile: './src/lib/cf-image-loader.ts',
+        }
+      : {}),
   },
 };
 

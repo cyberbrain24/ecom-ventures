@@ -15,6 +15,10 @@ type StoreLoginRequest struct {
 	Password string `json:"password"`
 }
 
+type StoreRefreshRequest struct {
+	RefreshToken string `json:"refresh_token"`
+}
+
 // Handler manages store staff auth endpoints.
 type Handler struct {
 	service *Service
@@ -66,6 +70,29 @@ func (h *Handler) Login(w http.ResponseWriter, r *http.Request) {
 		"staff":  staffPayload(staff),
 		"store":  store,
 	})
+}
+
+// Refresh handles POST /api/v1/store/{store_slug}/auth/refresh.
+func (h *Handler) Refresh(w http.ResponseWriter, r *http.Request) {
+	var req StoreRefreshRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil || req.RefreshToken == "" {
+		response.BadRequest(w, r, "Missing mandatory refresh_token parameter.")
+		return
+	}
+	tokens, err := h.service.Refresh(r.Context(), req.RefreshToken)
+	if err != nil {
+		response.Unauthorized(w, r, "The provided refresh token is expired, invalid, or revoked.")
+		return
+	}
+	response.JSON(w, http.StatusOK, map[string]interface{}{"tokens": tokens})
+}
+
+// Logout handles POST /api/v1/store/{store_slug}/auth/logout.
+func (h *Handler) Logout(w http.ResponseWriter, r *http.Request) {
+	if claims, ok := r.Context().Value(middleware.AuthClaimsKey).(*pkgAuth.Claims); ok && claims != nil {
+		_ = h.service.Logout(r.Context(), claims.UserID)
+	}
+	response.JSON(w, http.StatusOK, map[string]string{"message": "Successfully signed out."})
 }
 
 // Me handles GET /api/v1/store/{store_slug}/auth/me.

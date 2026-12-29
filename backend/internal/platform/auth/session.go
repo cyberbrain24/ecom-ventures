@@ -86,3 +86,43 @@ func (sm *SessionManager) SessionActive(ctx context.Context, userID string) (boo
 	}
 	return n > 0, nil
 }
+
+// StoreDeviceSession stores a refresh token scoped to a specific device/session JTI
+// so users can stay signed in across multiple devices with independent revocation.
+func (sm *SessionManager) StoreDeviceSession(ctx context.Context, userID, jti, refreshToken string, ttl time.Duration) error {
+	if sm == nil || sm.redisClient == nil {
+		return ErrSessionStoreUnavailable
+	}
+	key := fmt.Sprintf("%s%s:%s", redisPrefixSession, userID, jti)
+	if err := sm.redisClient.Set(ctx, key, refreshToken, ttl).Err(); err != nil {
+		return fmt.Errorf("auth: storing device session in redis: %w", err)
+	}
+	return nil
+}
+
+// ValidateDeviceSession verifies that a device-scoped refresh token matches the stored value.
+func (sm *SessionManager) ValidateDeviceSession(ctx context.Context, userID, jti, refreshToken string) (bool, error) {
+	if sm == nil || sm.redisClient == nil {
+		return false, ErrSessionStoreUnavailable
+	}
+	key := fmt.Sprintf("%s%s:%s", redisPrefixSession, userID, jti)
+	savedToken, err := sm.redisClient.Get(ctx, key).Result()
+	if errors.Is(err, redis.Nil) {
+		return false, nil
+	} else if err != nil {
+		return false, fmt.Errorf("auth: reading device session from redis: %w", err)
+	}
+	return savedToken == refreshToken, nil
+}
+
+// RevokeDeviceSession removes a single device session without signing out other devices.
+func (sm *SessionManager) RevokeDeviceSession(ctx context.Context, userID, jti string) error {
+	if sm == nil || sm.redisClient == nil {
+		return ErrSessionStoreUnavailable
+	}
+	key := fmt.Sprintf("%s%s:%s", redisPrefixSession, userID, jti)
+	if err := sm.redisClient.Del(ctx, key).Err(); err != nil {
+		return fmt.Errorf("auth: revoking device session in redis: %w", err)
+	}
+	return nil
+}

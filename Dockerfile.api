@@ -1,5 +1,5 @@
-# Stage 1: Build stage with Go 1.22 Alpine compiler
-FROM golang:1.22-alpine AS builder
+# Stage 1: Build stage with Go 1.25 Alpine compiler
+FROM golang:1.25-alpine AS builder
 
 WORKDIR /app
 

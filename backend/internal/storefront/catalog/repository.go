@@ -7,12 +7,33 @@ import (
 	"fmt"
 	"math"
 	"strings"
+	"sync"
 
 	"github.com/lib/pq"
 
 	storeCatalog "ecom-ventures/backend/internal/store/catalog"
 	storeModels "ecom-ventures/backend/internal/store/models"
 )
+
+var ftsSupportCache sync.Map // map[*sql.DB]bool
+
+func hasProductFTS(ctx context.Context, db *sql.DB) bool {
+	if cached, ok := ftsSupportCache.Load(db); ok {
+		return cached.(bool)
+	}
+	var exists bool
+	err := db.QueryRowContext(ctx, `
+		SELECT EXISTS (
+			SELECT 1 FROM information_schema.columns
+			WHERE table_name = 'products' AND column_name = 'search_vector'
+		);
+	`).Scan(&exists)
+	if err != nil {
+		return false
+	}
+	ftsSupportCache.Store(db, exists)
+	return exists
+}
 
 var (
 	ErrProductNotFound = errors.New("product not found or not active")
@@ -85,9 +106,16 @@ func (r *SQLRepository) ListPublicProducts(ctx context.Context, db *sql.DB, filt
 	}
 
 	if filter.Search != "" {
-		where = append(where, fmt.Sprintf("(p.title ILIKE $%d OR p.summary ILIKE $%d OR p.sku ILIKE $%d)", argIdx, argIdx, argIdx))
-		args = append(args, "%"+filter.Search+"%")
-		argIdx++
+		term := strings.TrimSpace(filter.Search)
+		if hasProductFTS(ctx, db) {
+			where = append(where, fmt.Sprintf("(p.search_vector @@ websearch_to_tsquery('simple', $%d) OR p.title %% $%d OR p.title ILIKE $%d OR p.sku ILIKE $%d)", argIdx, argIdx, argIdx+1, argIdx+1))
+			args = append(args, term, "%"+term+"%")
+			argIdx += 2
+		} else {
+			where = append(where, fmt.Sprintf("(p.title ILIKE $%d OR p.summary ILIKE $%d OR p.sku ILIKE $%d)", argIdx, argIdx, argIdx))
+			args = append(args, "%"+term+"%")
+			argIdx++
+		}
 	}
 
 	if filter.CategorySlug != "" {

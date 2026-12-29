@@ -33,6 +33,9 @@ func (h *Handler) Initiate(w http.ResponseWriter, r *http.Request) {
 		response.WriteBadRequest(w, r, "Invalid request payload: "+err.Error())
 		return
 	}
+	if req.IdempotencyKey == "" {
+		req.IdempotencyKey = r.Header.Get("Idempotency-Key")
+	}
 
 	var invalidParams []response.InvalidParam
 	if req.OrderID == "" {

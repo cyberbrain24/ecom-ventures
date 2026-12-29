@@ -3,8 +3,41 @@ package middleware
 import (
 	"log/slog"
 	"net/http"
+	"net/url"
+	"strings"
 	"time"
 )
+
+var sensitiveQueryParams = map[string]struct{}{
+	"verify":        {},
+	"token":         {},
+	"access_token":  {},
+	"refresh_token": {},
+	"password":      {},
+	"secret":        {},
+	"key":           {},
+	"api_key":       {},
+	"signature":     {},
+	"email":         {},
+	"phone":         {},
+	"code":          {},
+}
+
+func redactQueryString(raw string) string {
+	if raw == "" {
+		return ""
+	}
+	values, err := url.ParseQuery(raw)
+	if err != nil {
+		return "[UNPARSEABLE_QUERY]"
+	}
+	for k := range values {
+		if _, sensitive := sensitiveQueryParams[strings.ToLower(k)]; sensitive {
+			values.Set(k, "[REDACTED]")
+		}
+	}
+	return values.Encode()
+}
 
 // responseWriterInterceptor captures the HTTP status code and response size.
 type responseWriterInterceptor struct {
@@ -55,7 +88,7 @@ func StructuredLogger(logger *slog.Logger) func(http.Handler) http.Handler {
 				slog.String("request_id", reqID),
 				slog.String("method", r.Method),
 				slog.String("path", r.URL.Path),
-				slog.String("query", r.URL.RawQuery),
+				slog.String("query", redactQueryString(r.URL.RawQuery)),
 				slog.String("remote_ip", r.RemoteAddr),
 				slog.String("host", r.Host),
 				slog.Int("status", status),

@@ -2,11 +2,27 @@ import { CatalogSearchResponse, PublicCategory } from '../types/catalog';
 import { PublicProductDetail } from '../types/product';
 import { StorefrontApiError, fetchStorefrontData } from './api';
 
+type CatalogFetchOptions = { cache: 'no-store' } | { next: { revalidate: number; tags: string[] } };
+
+/**
+ * Returns fetch cache options for catalog endpoints.
+ * Defaults to `no-store` so admin updates appear immediately (v1.3.8 behavior).
+ * Set STOREFRONT_ENABLE_CATALOG_CACHE=true once REVALIDATE_SECRET invalidation is wired.
+ */
+function catalogFetchOptions(tags: string[], revalidateSeconds = 60): CatalogFetchOptions {
+  if (process.env.STOREFRONT_ENABLE_CATALOG_CACHE === 'true') {
+    return { next: { revalidate: revalidateSeconds, tags } };
+  }
+  return { cache: 'no-store' };
+}
+
 /** Fetches the categories that are active in the database for the resolved store. */
 export async function getStorefrontCategories(host: string): Promise<PublicCategory[]> {
-  const categories = await fetchStorefrontData<PublicCategory[]>(host, '/storefront/catalog/categories', {
-    cache: 'no-store',
-  });
+  const categories = await fetchStorefrontData<PublicCategory[]>(
+    host,
+    '/storefront/catalog/categories',
+    catalogFetchOptions([`categories-${host}`], 300)
+  );
   if (!Array.isArray(categories)) {
     throw new StorefrontApiError('The store API returned an invalid category list.', 502);
   }
@@ -41,10 +57,15 @@ export async function getStorefrontProducts(
   query.set('page', params.page || '1');
   query.set('limit', params.limit || '24');
 
+  // Never cache dynamic search queries.
+  const opts = params.search
+    ? { cache: 'no-store' as const }
+    : catalogFetchOptions([`products-${host}`], 60);
+
   const result = await fetchStorefrontData<CatalogSearchResponse>(
     host,
     `/storefront/catalog/products?${query.toString()}`,
-    { cache: 'no-store' }
+    opts
   );
   if (!result || !Array.isArray(result.products)) {
     throw new StorefrontApiError('The store API returned an invalid product list.', 502);
@@ -58,7 +79,7 @@ export async function getStorefrontProductBySlug(host: string, slug: string): Pr
     const product = await fetchStorefrontData<PublicProductDetail>(
       host,
       `/storefront/catalog/products/${encodeURIComponent(slug)}`,
-      { cache: 'no-store' }
+      catalogFetchOptions([`products-${host}`, `product-${slug}-${host}`], 60)
     );
     if (!product || !product.title) {
       throw new StorefrontApiError('The store API returned an invalid product.', 502);

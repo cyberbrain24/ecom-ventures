@@ -36,6 +36,9 @@ func (h *Handler) ProcessCheckout(w http.ResponseWriter, r *http.Request) {
 		// Fallback to headers
 		req.SessionID = r.Header.Get("X-Cart-Session")
 	}
+	if req.IdempotencyKey == "" {
+		req.IdempotencyKey = r.Header.Get("Idempotency-Key")
+	}
 
 	if req.CustomerEmail == "" || req.CustomerPhone == "" {
 		response.WriteValidationError(w, r, []response.InvalidParam{
