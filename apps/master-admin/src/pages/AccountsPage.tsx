@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertCircle, Download, RefreshCw } from 'lucide-react';
 import { api, apiErrorMessage } from '../lib/api';
 import {
@@ -83,21 +84,15 @@ const formatMoney = (value: number, currency: string | undefined) => {
 const csvCell = (value: string | number) => `"${String(value).replace(/"/g, '""')}"`;
 
 export const AccountsPage: React.FC = () => {
+  const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState<AccountsTab>('leaderboard');
   const [selectedPeriod, setSelectedPeriod] = useState(currentPeriod);
-  const [metrics, setMetrics] = useState<PortfolioFinancialMetrics | null>(null);
-  const [revenueByStore, setRevenueByStore] = useState<Record<string, number>>({});
-  const [leaderboard, setLeaderboard] = useState<BrandRevenueLeaderboardItem[]>([]);
-  const [billingRecords, setBillingRecords] = useState<BrandBillingRecord[]>([]);
-  const [gateways, setGateways] = useState<GatewayCostAllocation[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [isUpdatingBilling, setIsUpdatingBilling] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
 
-  const fetchAccounts = useCallback(async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
+  const accountsQuery = useQuery({
+    queryKey: ['platform', 'accounts', selectedPeriod],
+    queryFn: async () => {
       const periodQuery = new URLSearchParams({ period: selectedPeriod });
       const [overviewResponse, leaderboardResponse, billingResponse, gatewaysResponse] = await Promise.all([
         api.get<ApiEnvelope<PortfolioOverviewDto>>('/platform/accounts/overview'),
@@ -112,67 +107,69 @@ export const AccountsPage: React.FC = () => {
         throw new Error('The accounts API returned an invalid response.');
       }
 
-      setMetrics({
-        totalGMV: overview.total_gmv,
-        totalNetCashFlow: overview.total_net_cash_flow,
-        totalPlatformFeesEarned: overview.total_platform_fees_earned,
-        totalActiveStores: overview.total_active_stores,
-        totalOrdersProcessed: overview.total_orders_processed,
-        averageOrderValue: overview.average_order_value,
-        currency: overview.currency,
-      });
-      setRevenueByStore(overview.revenue_by_store || {});
-      setLeaderboard(leaderboardResponse.data.data.map((item) => ({
-        rank: item.rank,
-        storeId: item.store_id,
-        storeName: item.store_name,
-        storeSlug: item.store_slug,
-        grossSales: item.gross_sales,
-        netRevenue: item.net_revenue,
-        orderCount: item.order_count,
-        aov: item.aov,
-        cogs: item.cogs,
-        totalExpenses: item.total_expenses,
-        netProfit: item.net_profit,
-        operatingMarginPct: item.operating_margin_pct,
-        platformFeePaid: item.platform_fee_paid,
-        growthPct: item.growth_pct,
-        status: item.status,
-      })));
-      setBillingRecords(billingResponse.data.data.map((item) => ({
-        id: item.id,
-        storeId: item.store_id,
-        storeName: item.store_name,
-        storeSlug: item.store_slug,
-        invoiceNumber: item.invoice_number,
-        billingCycle: item.billing_cycle,
-        baseFee: item.base_fee,
-        revenueSharePercentage: item.revenue_share_percentage,
-        revenueShareAmount: item.revenue_share_amount,
-        hostingAllocation: item.hosting_allocation,
-        totalDue: item.total_due,
-        currency: item.currency,
-        status: item.status,
-        dueDate: item.due_date,
-        paidAt: item.paid_at,
-        createdAt: item.created_at,
-      })));
-      setGateways(gatewaysResponse.data.data);
-    } catch (loadError) {
-      setMetrics(null);
-      setRevenueByStore({});
-      setLeaderboard([]);
-      setBillingRecords([]);
-      setGateways([]);
-      setError(apiErrorMessage(loadError, 'Could not load portfolio accounts.'));
-    } finally {
-      setIsLoading(false);
-    }
-  }, [selectedPeriod]);
+      return {
+        metrics: {
+          totalGMV: overview.total_gmv,
+          totalNetCashFlow: overview.total_net_cash_flow,
+          totalPlatformFeesEarned: overview.total_platform_fees_earned,
+          totalActiveStores: overview.total_active_stores,
+          totalOrdersProcessed: overview.total_orders_processed,
+          averageOrderValue: overview.average_order_value,
+          currency: overview.currency,
+        } as PortfolioFinancialMetrics,
+        revenueByStore: (overview.revenue_by_store || {}) as Record<string, number>,
+        leaderboard: leaderboardResponse.data.data.map((item) => ({
+          rank: item.rank,
+          storeId: item.store_id,
+          storeName: item.store_name,
+          storeSlug: item.store_slug,
+          grossSales: item.gross_sales,
+          netRevenue: item.net_revenue,
+          orderCount: item.order_count,
+          aov: item.aov,
+          cogs: item.cogs,
+          totalExpenses: item.total_expenses,
+          netProfit: item.net_profit,
+          operatingMarginPct: item.operating_margin_pct,
+          platformFeePaid: item.platform_fee_paid,
+          growthPct: item.growth_pct,
+          status: item.status,
+        })) as BrandRevenueLeaderboardItem[],
+        billingRecords: billingResponse.data.data.map((item) => ({
+          id: item.id,
+          storeId: item.store_id,
+          storeName: item.store_name,
+          storeSlug: item.store_slug,
+          invoiceNumber: item.invoice_number,
+          billingCycle: item.billing_cycle,
+          baseFee: item.base_fee,
+          revenueSharePercentage: item.revenue_share_percentage,
+          revenueShareAmount: item.revenue_share_amount,
+          hostingAllocation: item.hosting_allocation,
+          totalDue: item.total_due,
+          currency: item.currency,
+          status: item.status,
+          dueDate: item.due_date,
+          paidAt: item.paid_at,
+          createdAt: item.created_at,
+        })) as BrandBillingRecord[],
+        gateways: gatewaysResponse.data.data,
+      };
+    },
+  });
 
-  useEffect(() => {
-    void fetchAccounts();
-  }, [fetchAccounts]);
+  const metrics = accountsQuery.data?.metrics ?? null;
+  const revenueByStore = accountsQuery.data?.revenueByStore ?? {};
+  const leaderboard = accountsQuery.data?.leaderboard ?? [];
+  const billingRecords = accountsQuery.data?.billingRecords ?? [];
+  const gateways = accountsQuery.data?.gateways ?? [];
+  const isLoading = accountsQuery.isLoading || accountsQuery.isFetching;
+  const error = actionError ?? (accountsQuery.error ? apiErrorMessage(accountsQuery.error, 'Could not load portfolio accounts.') : null);
+
+  const fetchAccounts = async () => {
+    setActionError(null);
+    await queryClient.invalidateQueries({ queryKey: ['platform', 'accounts'] });
+  };
 
   const periods = useMemo(() => {
     const now = new Date();
@@ -185,12 +182,12 @@ export const AccountsPage: React.FC = () => {
   const handleToggleBillingStatus = async (record: BrandBillingRecord) => {
     const nextStatus = record.status === 'PAID' ? 'INVOICED' : 'PAID';
     setIsUpdatingBilling(record.id);
-    setError(null);
+    setActionError(null);
     try {
       await api.patch(`/platform/accounts/billing/${encodeURIComponent(record.id)}/status`, { status: nextStatus });
       await fetchAccounts();
     } catch (updateError) {
-      setError(apiErrorMessage(updateError, 'Could not update billing status.'));
+      setActionError(apiErrorMessage(updateError, 'Could not update billing status.'));
     } finally {
       setIsUpdatingBilling(null);
     }
