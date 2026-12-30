@@ -2,7 +2,8 @@
  * DashboardPage provides portfolio totals from the platform API and a recent store listings table.
  */
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Store, CheckCircle2, Layers, PlusCircle, ExternalLink } from 'lucide-react';
 import { MetricCard } from '../components/ui/MetricCard';
 import { StatusBadge } from '../components/ui/StatusBadge';
@@ -21,6 +22,24 @@ interface PortfolioTotals {
   provisioning: number;
 }
 
+interface DashboardData {
+  stores: StoreSummary[];
+  totals: PortfolioTotals;
+}
+
+async function loadDashboardData(): Promise<DashboardData> {
+  const [listRes, total, active, provisioning] = await Promise.all([
+    api.get<PaginatedStoresResponse>('/platform/stores?page=1&limit=5'),
+    fetchStoreTotal(),
+    fetchStoreTotal('ACTIVE'),
+    fetchStoreTotal('PROVISIONING'),
+  ]);
+  return {
+    stores: listRes.data.data || [],
+    totals: { total, active, provisioning },
+  };
+}
+
 /**
  * Renders the portfolio overview: API-reported totals and the five most recent stores.
  *
@@ -28,42 +47,14 @@ interface PortfolioTotals {
  * @returns The dashboard page
  */
 export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigateToCreateStore }) => {
-  const [stores, setStores] = useState<StoreSummary[]>([]);
-  const [totals, setTotals] = useState<PortfolioTotals | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['platform', 'dashboard'],
+    queryFn: loadDashboardData,
+  });
 
-  useEffect(() => {
-    let cancelled = false;
-
-    const fetchDashboardData = async () => {
-      setIsLoading(true);
-      setLoadError(null);
-      try {
-        const [listRes, total, active, provisioning] = await Promise.all([
-          api.get<PaginatedStoresResponse>('/platform/stores?page=1&limit=5'),
-          fetchStoreTotal(),
-          fetchStoreTotal('ACTIVE'),
-          fetchStoreTotal('PROVISIONING'),
-        ]);
-        if (cancelled) return;
-        setStores(listRes.data.data || []);
-        setTotals({ total, active, provisioning });
-      } catch (error) {
-        if (cancelled) return;
-        setStores([]);
-        setTotals(null);
-        setLoadError(apiErrorMessage(error, 'Could not load portfolio data.'));
-      } finally {
-        if (!cancelled) setIsLoading(false);
-      }
-    };
-
-    fetchDashboardData();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const stores = data?.stores ?? [];
+  const totals = data?.totals ?? null;
+  const loadError = error ? apiErrorMessage(error, 'Could not load portfolio data.') : null;
 
   const formatTotal = (value: number | undefined) => {
     if (isLoading) return 'Loading';
