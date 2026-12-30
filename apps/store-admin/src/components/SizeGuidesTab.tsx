@@ -164,7 +164,7 @@ export const SizeGuidesTab: React.FC<SizeGuidesTabProps> = ({ items, busy, onSav
         <div>
           <h2 style={{ fontSize: '0.98rem', fontWeight: 800, margin: 0, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Ruler size={18} style={{ color: '#2dd4bf' }} />
-            <span>Size Guide Templates Architecture</span>
+            <span>Size / Dimensions Templates Architecture</span>
           </h2>
           <p style={{ fontSize: '0.76rem', color: '#cbd5e1', margin: '4px 0 0 0', lineHeight: 1.4 }}>
             Reusable dimensional matrices with CSV fast-entry and multi-table support (Inches & CM, Sets & Co-ords).
@@ -179,14 +179,14 @@ export const SizeGuidesTab: React.FC<SizeGuidesTabProps> = ({ items, busy, onSav
           className="btn btn-primary btn-sm"
           style={{ display: 'flex', alignItems: 'center', gap: '6px', backgroundColor: '#0d9488', borderColor: '#14b8a6' }}
         >
-          <Plus size={14} /> Create Size Guide
+          <Plus size={14} /> Create Size / Dimensions
         </button>
       </div>
 
       {/* Main Overview Table */}
       <div className="card" style={{ padding: '0', overflow: 'hidden' }}>
         {items.length === 0 ? (
-          <EmptyState message="No size guide templates defined yet. Click 'Create Size Guide' above to add your first fit matrix." />
+          <EmptyState message="No size / dimensions templates defined yet. Click 'Create Size / Dimensions' above to add your first measurement matrix." />
         ) : (
           <div style={{ overflowX: 'auto' }}>
             <table className="table" style={{ margin: 0, width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
@@ -250,7 +250,7 @@ export const SizeGuidesTab: React.FC<SizeGuidesTabProps> = ({ items, busy, onSav
                             type="button"
                             className="btn btn-sm btn-secondary"
                             onClick={() => openEdit(item)}
-                            title="Edit Size Guide Template"
+                            title="Edit Size / Dimensions Template"
                           >
                             <Pencil size={13} />
                           </button>
@@ -307,7 +307,7 @@ export const SizeGuidesTab: React.FC<SizeGuidesTabProps> = ({ items, busy, onSav
             >
               <div>
                 <h2 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0, color: 'var(--text-main)' }}>
-                  {editingId ? 'Edit Size Guide Template' : 'Create Size Guide Template'}
+                  {editingId ? 'Edit Size / Dimensions Template' : 'Create Size / Dimensions Template'}
                 </h2>
                 <p style={{ fontSize: '0.76rem', color: 'var(--text-muted)', margin: '2px 0 0 0' }}>
                   Define dimensional matrices with fast CSV multiline entry and multi-table support
@@ -457,7 +457,7 @@ export const SizeGuidesTab: React.FC<SizeGuidesTabProps> = ({ items, busy, onSav
                   className="btn btn-secondary btn-sm"
                   style={{ marginTop: '12px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
                 >
-                  <Plus size={13} /> Add Another Size Guide Table (e.g. Centimeters / Coordinates)
+                  <Plus size={13} /> Add Another Size / Dimensions Table (e.g. Centimeters / Dimensions)
                 </button>
               </div>
 
@@ -506,7 +506,7 @@ export const SizeGuidesTab: React.FC<SizeGuidesTabProps> = ({ items, busy, onSav
         <ConfirmDeleteModal
           isOpen={true}
           itemName={deleteTarget.name}
-          itemType="Size Guide Template"
+          itemType="Size / Dimensions Template"
           warningMessage={`Deleting this template will unbind it from any linked drops (${deleteTarget.linkedItems || 0} active).`}
           onClose={() => setDeleteTarget(null)}
           onConfirm={async () => {

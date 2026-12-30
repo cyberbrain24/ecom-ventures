@@ -430,10 +430,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ currentStore }) => {
       setData((d) =>
         d
           ? {
-              ...d,
-              products: d.products.map((item) => (item.id === updated.id ? updated : item)),
-              featured: d.featured.map((item) => (item.id === updated.id ? updated : item)),
-            }
+            ...d,
+            products: d.products.map((item) => (item.id === updated.id ? updated : item)),
+            featured: d.featured.map((item) => (item.id === updated.id ? updated : item)),
+          }
           : d
       );
     } catch (err) {
@@ -472,10 +472,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ currentStore }) => {
       setData((d) =>
         d
           ? {
-              ...d,
-              products: d.products.filter((p) => !selectedProductIds.has(p.id)),
-              featured: d.featured.filter((p) => !selectedProductIds.has(p.id)),
-            }
+            ...d,
+            products: d.products.filter((p) => !selectedProductIds.has(p.id)),
+            featured: d.featured.filter((p) => !selectedProductIds.has(p.id)),
+          }
           : d
       );
       setSelectedProductIds(new Set());
@@ -498,10 +498,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ currentStore }) => {
       setData((d) =>
         d
           ? {
-              ...d,
-              products: d.products.map((p) => (p.id === updated.id ? updated : p)),
-              featured: d.featured.map((p) => (p.id === updated.id ? updated : p)),
-            }
+            ...d,
+            products: d.products.map((p) => (p.id === updated.id ? updated : p)),
+            featured: d.featured.map((p) => (p.id === updated.id ? updated : p)),
+          }
           : d
       );
     }
@@ -564,7 +564,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ currentStore }) => {
     { id: 'attributes', label: 'Attributes', count: data?.attributes.length ?? null },
     { id: 'brands', label: 'Brands', count: data?.brands.length ?? null },
     { id: 'care', label: 'Care instructions', count: data?.careInstructions.length ?? null },
-    { id: 'sizeguides', label: 'Size Guides', count: data?.sizeGuides.length ?? null },
+    { id: 'sizeguides', label: 'Size / Dimensions', count: data?.sizeGuides.length ?? null },
   ];
 
   return (
@@ -1298,10 +1298,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ currentStore }) => {
               setData((d) =>
                 d
                   ? {
-                      ...d,
-                      products: d.products.map((p) => (p.id === updated.id ? updated : p)),
-                      featured: d.featured.map((p) => (p.id === updated.id ? updated : p)),
-                    }
+                    ...d,
+                    products: d.products.map((p) => (p.id === updated.id ? updated : p)),
+                    featured: d.featured.map((p) => (p.id === updated.id ? updated : p)),
+                  }
                   : d
               );
               return updated;
@@ -1324,10 +1324,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ currentStore }) => {
             setData((d) =>
               d
                 ? {
-                    ...d,
-                    products: d.products.filter((p) => p.id !== deleteProductTarget.id),
-                    featured: d.featured.filter((p) => p.id !== deleteProductTarget.id),
-                  }
+                  ...d,
+                  products: d.products.filter((p) => p.id !== deleteProductTarget.id),
+                  featured: d.featured.filter((p) => p.id !== deleteProductTarget.id),
+                }
                 : d
             );
             setDeleteProductTarget(null);

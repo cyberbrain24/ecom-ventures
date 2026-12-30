@@ -1428,7 +1428,7 @@ export const ProductUploadModal: React.FC<ProductUploadModalProps> = ({
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 <div className="form-group">
                   <label className="form-label" style={{ fontWeight: 700 }}>
-                    Size Guide Template Block
+                    Size / Dimensions Template Block
                   </label>
                   <select
                     value={sizeGuideTemplate}
@@ -1444,7 +1444,7 @@ export const ProductUploadModal: React.FC<ProductUploadModalProps> = ({
                   </select>
                   {sizeGuides.length === 0 && (
                     <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '4px', display: 'block' }}>
-                      No size guide templates uploaded yet. Create one in the Size Guides tab.
+                      No size / dimensions templates uploaded yet. Create one in the Size / Dimensions tab.
                     </span>
                   )}
                 </div>
