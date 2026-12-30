@@ -48,7 +48,7 @@ async function resolveStore(host: string): Promise<StoreResolution> {
  * tags from the store's own configuration.
  */
 export async function generateMetadata(): Promise<Metadata> {
-  const headersList = headers();
+  const headersList = await headers();
   const host = headersList.get('x-storefront-host') || '';
   const { config } = await resolveStore(host);
 
@@ -119,7 +119,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const headersList = headers();
+  const headersList = await headers();
   const host = headersList.get('x-storefront-host') || '';
   const { config, unavailableReason } = await resolveStore(host);
 

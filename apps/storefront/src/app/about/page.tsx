@@ -6,7 +6,7 @@ import { Sparkles, ArrowRight, Mail, Phone } from 'lucide-react';
 import { notFound } from 'next/navigation';
 
 export default async function AboutPage() {
-  const headersList = headers();
+  const headersList = await headers();
   const host = headersList.get('x-storefront-host') || '';
   const config = host ? await getStorefrontConfig(host) : null;
 

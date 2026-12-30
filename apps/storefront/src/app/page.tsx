@@ -11,7 +11,7 @@ import { resolveTheme } from '../lib/theme';
 import { ArrowRight, ShieldCheck, Truck, RefreshCw, ShoppingBag, Layers, Sparkles, CheckCircle2 } from 'lucide-react';
 
 export default async function HomePage() {
-  const headersList = headers();
+  const headersList = await headers();
   const host = headersList.get('x-storefront-host') || '';
 
   if (!host) {

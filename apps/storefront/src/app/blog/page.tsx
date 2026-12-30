@@ -19,21 +19,21 @@ import {
 } from 'lucide-react';
 
 interface BlogPageProps {
-  searchParams: {
+  searchParams: Promise<{
     category?: string;
     search?: string;
     page?: string;
-  };
+  }>;
 }
 
 export async function generateMetadata({ searchParams }: BlogPageProps): Promise<Metadata> {
-  const headersList = headers();
+  const [resolvedSearchParams, headersList] = await Promise.all([searchParams, headers()]);
   const host = headersList.get('x-storefront-host') || '';
   const config = await getStorefrontConfig(host);
   const brandName = config?.store.name || 'Store';
 
-  const title = searchParams.category
-    ? `${searchParams.category.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())} | ${brandName} Journal`
+  const title = resolvedSearchParams.category
+    ? `${resolvedSearchParams.category.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())} | ${brandName} Journal`
     : `Editorial & Guides | ${brandName} Journal`;
 
   const description = `Read insightful guides, styling advice, and artisan craftsmanship stories from ${brandName}. Curated for modern refinement.`;
@@ -67,13 +67,13 @@ export async function generateMetadata({ searchParams }: BlogPageProps): Promise
 }
 
 export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
-  const headersList = headers();
+  const [resolvedSearchParams, headersList] = await Promise.all([searchParams, headers()]);
   const host = headersList.get('x-storefront-host') || '';
 
   const [config, categories, blogData] = await Promise.all([
     getStorefrontConfig(host),
     getStorefrontBlogCategories(host),
-    getStorefrontBlogPosts(host, searchParams),
+    getStorefrontBlogPosts(host, resolvedSearchParams),
   ]);
 
   if (!config) {
@@ -81,7 +81,7 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
   }
 
   const posts = blogData.posts || [];
-  const heroPost = !searchParams.category && !searchParams.search && posts.length > 0 ? posts[0] : null;
+  const heroPost = !resolvedSearchParams.category && !resolvedSearchParams.search && posts.length > 0 ? posts[0] : null;
   const gridPosts = heroPost ? posts.slice(1) : posts;
 
   // Schema.org Blog/CollectionPage JSON-LD
@@ -127,11 +127,11 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
           <span className="font-semibold text-slate-900">Journal & Guides</span>
-          {searchParams.category && (
+          {resolvedSearchParams.category && (
             <>
               <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
               <span className="text-[var(--brand-primary)] capitalize">
-                {searchParams.category.replace(/-/g, ' ')}
+                {resolvedSearchParams.category.replace(/-/g, ' ')}
               </span>
             </>
           )}
@@ -159,13 +159,13 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
               <input
                 type="text"
                 name="search"
-                defaultValue={searchParams.search || ''}
+                defaultValue={resolvedSearchParams.search || ''}
                 placeholder="Search articles..."
                 className="w-full pl-9 pr-4 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)] focus:bg-white transition"
               />
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              {searchParams.category && (
-                <input type="hidden" name="category" value={searchParams.category} />
+              {resolvedSearchParams.category && (
+                <input type="hidden" name="category" value={resolvedSearchParams.category} />
               )}
             </form>
           </div>
@@ -175,7 +175,7 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
             <Link
               href="/blog"
               className={`px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${
-                !searchParams.category
+                !resolvedSearchParams.category
                   ? 'bg-slate-950 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
@@ -183,7 +183,7 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
               All Articles
             </Link>
             {categories.map((cat) => {
-              const isActive = searchParams.category === cat.slug;
+              const isActive = resolvedSearchParams.category === cat.slug;
               return (
                 <Link
                   key={cat.id}
@@ -355,11 +355,11 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
             <FolderOpen className="w-12 h-12 text-slate-400 mx-auto mb-3" />
             <h3 className="text-base font-bold text-slate-900">No articles found</h3>
             <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-              {searchParams.search
-                ? `No articles matched your query "${searchParams.search}". Try different search terms or clear filters.`
+              {resolvedSearchParams.search
+                ? `No articles matched your query "${resolvedSearchParams.search}". Try different search terms or clear filters.`
                 : 'Check back soon for freshly published guides and stories.'}
             </p>
-            {(searchParams.search || searchParams.category) && (
+            {(resolvedSearchParams.search || resolvedSearchParams.category) && (
               <div className="mt-4">
                 <Link
                   href="/blog"

@@ -42,7 +42,7 @@ function parseCustomRobots(text: string): { allow: string[]; disallow: string[] 
  * instead of serving generic rules.
  */
 export default async function robots(): Promise<MetadataRoute.Robots> {
-  const headersList = headers();
+  const headersList = await headers();
   const host = headersList.get('x-storefront-host') || '';
   if (!host) {
     notFound();

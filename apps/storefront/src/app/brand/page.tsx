@@ -7,7 +7,7 @@ import { ShieldCheck, Truck, Clock, Sparkles } from 'lucide-react';
 import { notFound } from 'next/navigation';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const headersList = headers();
+  const headersList = await headers();
   const host = headersList.get('x-storefront-host') || '';
   const config = await getStorefrontConfig(host);
   const storeName = config?.store.name || 'Store';
@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BrandStoryPage() {
-  const headersList = headers();
+  const headersList = await headers();
   const host = headersList.get('x-storefront-host') || '';
   const config = await getStorefrontConfig(host);
 

@@ -21,13 +21,13 @@ import {
 } from 'lucide-react';
 
 interface BlogPostPageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
-  const headersList = headers();
+  const [{ slug }, headersList] = await Promise.all([params, headers()]);
   const host = headersList.get('x-storefront-host') || '';
-  const post = await getStorefrontBlogPostBySlug(host, params.slug);
+  const post = await getStorefrontBlogPostBySlug(host, slug);
 
   if (!post) {
     return { title: 'Article Not Found | Journal' };
@@ -80,12 +80,12 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 }
 
 export default async function BlogPostDetailPage({ params }: BlogPostPageProps) {
-  const headersList = headers();
+  const [{ slug }, headersList] = await Promise.all([params, headers()]);
   const host = headersList.get('x-storefront-host') || '';
 
   const [config, post] = await Promise.all([
     getStorefrontConfig(host),
-    getStorefrontBlogPostBySlug(host, params.slug),
+    getStorefrontBlogPostBySlug(host, slug),
   ]);
 
   if (!config || !post) {

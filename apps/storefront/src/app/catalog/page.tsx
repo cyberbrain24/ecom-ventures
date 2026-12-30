@@ -10,7 +10,7 @@ import { CatalogToolbar } from '../../components/catalog/CatalogToolbar';
 import { ShoppingBag } from 'lucide-react';
 
 interface CatalogPageProps {
-  searchParams: {
+  searchParams: Promise<{
     search?: string;
     category?: string;
     min_price?: string;
@@ -18,7 +18,7 @@ interface CatalogPageProps {
     in_stock?: string;
     sort?: string;
     page?: string;
-  };
+  }>;
 }
 
 function findCategory(cats: PublicCategory[], slug: string): PublicCategory | null {
@@ -33,7 +33,7 @@ function findCategory(cats: PublicCategory[], slug: string): PublicCategory | nu
 }
 
 export async function generateMetadata({ searchParams }: CatalogPageProps): Promise<Metadata> {
-  const headersList = headers();
+  const [resolvedSearchParams, headersList] = await Promise.all([searchParams, headers()]);
   const host = headersList.get('x-storefront-host') || '';
   const [config, categories] = await Promise.all([
     getStorefrontConfig(host),
@@ -41,8 +41,8 @@ export async function generateMetadata({ searchParams }: CatalogPageProps): Prom
   ]);
 
   const storeName = config?.store.name || 'Store';
-  const selectedCat = searchParams.category
-    ? findCategory(categories, searchParams.category)
+  const selectedCat = resolvedSearchParams.category
+    ? findCategory(categories, resolvedSearchParams.category)
     : null;
 
   let title = `Catalog & All Products | ${storeName}`;
@@ -67,12 +67,12 @@ export async function generateMetadata({ searchParams }: CatalogPageProps): Prom
     if (selectedCat.meta_robots) {
       robots = selectedCat.meta_robots;
     }
-  } else if (searchParams.search) {
-    title = `Search results for "${searchParams.search}" | ${storeName}`;
+  } else if (resolvedSearchParams.search) {
+    title = `Search results for "${resolvedSearchParams.search}" | ${storeName}`;
   }
 
   // Prevent duplicate content penalty when multiple transient facet parameters are applied
-  const hasFilterParams = Boolean(searchParams.min_price || searchParams.max_price || searchParams.sort);
+  const hasFilterParams = Boolean(resolvedSearchParams.min_price || resolvedSearchParams.max_price || resolvedSearchParams.sort);
   if (hasFilterParams) {
     robots = 'noindex, follow';
   }
@@ -102,25 +102,25 @@ export async function generateMetadata({ searchParams }: CatalogPageProps): Prom
 }
 
 export default async function CatalogPage({ searchParams }: CatalogPageProps) {
-  const headersList = headers();
+  const [resolvedSearchParams, headersList] = await Promise.all([searchParams, headers()]);
   const host = headersList.get('x-storefront-host') || '';
 
   // Parallel server-side data fetching
   const [config, categories, catalogData] = await Promise.all([
     getStorefrontConfig(host),
     getStorefrontCategories(host),
-    getStorefrontProducts(host, searchParams),
+    getStorefrontProducts(host, resolvedSearchParams),
   ]);
 
   if (!config) {
     return null;
   }
 
-  const selectedCat = searchParams.category
-    ? findCategory(categories, searchParams.category)
+  const selectedCat = resolvedSearchParams.category
+    ? findCategory(categories, resolvedSearchParams.category)
     : null;
 
-  const currentUrl = `https://${host}/catalog${searchParams.category ? `?category=${searchParams.category}` : ''}`;
+  const currentUrl = `https://${host}/catalog${resolvedSearchParams.category ? `?category=${resolvedSearchParams.category}` : ''}`;
 
   // Schema.org CollectionPage & BreadcrumbList structured data
   const collectionSchema = {

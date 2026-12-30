@@ -7,17 +7,17 @@ import { fetchOrderReceipt } from '../../../lib/checkout-api';
 import { CheckCircle2, ArrowRight, Home } from 'lucide-react';
 
 interface OrderConfirmationProps {
-  params: { orderNumber: string };
-  searchParams: { verify?: string };
+  params: Promise<{ orderNumber: string }>;
+  searchParams: Promise<{ verify?: string }>;
 }
 
 export default async function OrderConfirmedPage({ params, searchParams }: OrderConfirmationProps) {
-  const headersList = headers();
+  const [{ orderNumber }, { verify }, headersList] = await Promise.all([params, searchParams, headers()]);
   const host = headersList.get('x-storefront-host') || '';
 
   const [config, receipt] = await Promise.all([
     getStorefrontConfig(host),
-    fetchOrderReceipt(host, params.orderNumber, searchParams.verify || ''),
+    fetchOrderReceipt(host, orderNumber, verify || ''),
   ]);
 
   if (!config) notFound();
@@ -44,7 +44,7 @@ export default async function OrderConfirmedPage({ params, searchParams }: Order
         )}
         <div className="pt-2">
           <span className="inline-block px-4 py-1.5 bg-white border border-emerald-300 rounded-full text-xs font-mono font-bold text-emerald-800 shadow-sm">
-            Order Reference: {params.orderNumber}
+            Order Reference: {orderNumber}
           </span>
         </div>
       </div>

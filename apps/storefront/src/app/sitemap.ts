@@ -6,7 +6,7 @@ import { getStorefrontCategories, getStorefrontProducts } from '../lib/catalog-a
 import { getStorefrontBlogPosts } from '../lib/blog-api';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const headersList = headers();
+  const headersList = await headers();
   const host = headersList.get('x-storefront-host') || '';
   if (!host) {
     notFound();

@@ -7,14 +7,15 @@ import { getStorefrontProductBySlug } from '../../../lib/catalog-api';
 import { ProductDetailView } from '../../../components/product/ProductDetailView';
 
 interface ProductPageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
-  const host = headers().get('x-storefront-host') || '';
+  const [{ slug }, headersList] = await Promise.all([params, headers()]);
+  const host = headersList.get('x-storefront-host') || '';
   const [config, product] = await Promise.all([
     getStorefrontConfig(host),
-    getStorefrontProductBySlug(host, params.slug),
+    getStorefrontProductBySlug(host, slug),
   ]);
   if (!product) return { title: 'Product Not Found' };
 
@@ -55,10 +56,11 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
-  const host = headers().get('x-storefront-host') || '';
+  const [{ slug }, headersList] = await Promise.all([params, headers()]);
+  const host = headersList.get('x-storefront-host') || '';
   const [config, product] = await Promise.all([
     getStorefrontConfig(host),
-    getStorefrontProductBySlug(host, params.slug),
+    getStorefrontProductBySlug(host, slug),
   ]);
   if (!config || !product) notFound();
 

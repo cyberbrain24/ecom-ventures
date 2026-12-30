@@ -6,7 +6,7 @@ import { RefreshCw, CheckCircle2, ShieldCheck, Mail, ArrowLeft } from 'lucide-re
 import { notFound } from 'next/navigation';
 
 export default async function ReturnsPolicyPage() {
-  const headersList = headers();
+  const headersList = await headers();
   const host = headersList.get('x-storefront-host') || '';
   const config = host ? await getStorefrontConfig(host) : null;
 

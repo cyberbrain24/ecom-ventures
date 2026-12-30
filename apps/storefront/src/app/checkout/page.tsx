@@ -10,7 +10,7 @@ import type { ShippingZone } from '../../types/shipping';
 import type { StorePaymentGateway } from '../../types/checkout';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const headersList = headers();
+  const headersList = await headers();
   const host = headersList.get('x-storefront-host') || '';
   const config = host ? await getStorefrontConfig(host) : null;
 
@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Checkout page. Delivery zones come from the store API; a failed load is shown and blocks ordering. */
 export default async function CheckoutPage() {
-  const headersList = headers();
+  const headersList = await headers();
   const host = headersList.get('x-storefront-host') || '';
   const config = host ? await getStorefrontConfig(host) : null;
 
