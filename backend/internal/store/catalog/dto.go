@@ -44,74 +44,74 @@ type UpdateCategoryRequest struct {
 
 // CreateProductRequest defines payload to create a new base product.
 type CreateProductRequest struct {
-	CategoryID        *string  `json:"category_id,omitempty"`
-	Title             string   `json:"title"`
-	Slug              string   `json:"slug"`
-	Summary           string   `json:"summary,omitempty"`
-	Description       string   `json:"description,omitempty"`
-	Status            string   `json:"status"` // DRAFT, ACTIVE, ARCHIVED
-	FeaturedImageURL  string   `json:"featured_image_url,omitempty"`
-	BasePrice         float64  `json:"base_price"`
-	CompareAtPrice    *float64 `json:"compare_at_price,omitempty"`
-	CostPrice         *float64 `json:"cost_price,omitempty"`
+	CategoryID        *string         `json:"category_id,omitempty"`
+	Title             string          `json:"title"`
+	Slug              string          `json:"slug"`
+	Summary           string          `json:"summary,omitempty"`
+	Description       string          `json:"description,omitempty"`
+	Status            string          `json:"status"` // DRAFT, ACTIVE, ARCHIVED
+	FeaturedImageURL  string          `json:"featured_image_url,omitempty"`
+	BasePrice         float64         `json:"base_price"`
+	CompareAtPrice    *float64        `json:"compare_at_price,omitempty"`
+	CostPrice         *float64        `json:"cost_price,omitempty"`
 	SKU               string          `json:"sku,omitempty"`
-	ProductType       string          `json:"product_type,omitempty"`       // PHYSICAL, DIGITAL, SERVICE, BUNDLE
-	InventoryMode     string          `json:"inventory_mode,omitempty"`     // TRACK_QTY, UNLIMITED, SERIAL_TRACKED, CAPACITY_SLOT
+	ProductType       string          `json:"product_type,omitempty"`   // PHYSICAL, DIGITAL, SERVICE, BUNDLE
+	InventoryMode     string          `json:"inventory_mode,omitempty"` // TRACK_QTY, UNLIMITED, SERIAL_TRACKED, CAPACITY_SLOT
 	RequiresShipping  *bool           `json:"requires_shipping,omitempty"`
 	Specs             json.RawMessage `json:"specs,omitempty"`
 	FulfillmentConfig json.RawMessage `json:"fulfillment_config,omitempty"`
 	IsFeatured        bool            `json:"is_featured"`
-	BrandID           *string  `json:"brand_id,omitempty"`
-	CareInstructionID *string  `json:"care_instruction_id,omitempty"`
-	CategoryIDs       []string `json:"category_ids,omitempty"`
-	VideoURL          string   `json:"video_url,omitempty"`
-	VideoAutoplay     bool     `json:"video_autoplay"`
-	VideoMuted        bool     `json:"video_muted"`
-	OptionLayout      string   `json:"product_option_layout,omitempty"`
-	SizeGuideTemplate string   `json:"size_guide_template,omitempty"`
-	GalleryFilenames  string   `json:"gallery_filenames,omitempty"`
-	MetaTitle         string   `json:"meta_title,omitempty"`
-	MetaDescription   string   `json:"meta_description,omitempty"`
-	FocusKeyword      string   `json:"focus_keyword,omitempty"`
-	CanonicalURL      string   `json:"canonical_url,omitempty"`
-	MetaRobots        string   `json:"meta_robots,omitempty"`
-	OGImageURL        string   `json:"og_image_url,omitempty"`
+	BrandID           *string         `json:"brand_id,omitempty"`
+	CareInstructionID *string         `json:"care_instruction_id,omitempty"`
+	CategoryIDs       []string        `json:"category_ids,omitempty"`
+	VideoURL          string          `json:"video_url,omitempty"`
+	VideoAutoplay     bool            `json:"video_autoplay"`
+	VideoMuted        bool            `json:"video_muted"`
+	OptionLayout      string          `json:"product_option_layout,omitempty"`
+	SizeGuideTemplate string          `json:"size_guide_template,omitempty"`
+	GalleryFilenames  string          `json:"gallery_filenames,omitempty"`
+	MetaTitle         string          `json:"meta_title,omitempty"`
+	MetaDescription   string          `json:"meta_description,omitempty"`
+	FocusKeyword      string          `json:"focus_keyword,omitempty"`
+	CanonicalURL      string          `json:"canonical_url,omitempty"`
+	MetaRobots        string          `json:"meta_robots,omitempty"`
+	OGImageURL        string          `json:"og_image_url,omitempty"`
 }
 
 // UpdateProductRequest defines payload to modify base product properties.
 type UpdateProductRequest struct {
-	CategoryID        *string  `json:"category_id,omitempty"`
-	Title             string   `json:"title"`
-	Slug              string   `json:"slug"`
-	Summary           string   `json:"summary,omitempty"`
-	Description       string   `json:"description,omitempty"`
-	Status            string   `json:"status"`
-	FeaturedImageURL  string   `json:"featured_image_url,omitempty"`
-	BasePrice         float64  `json:"base_price"`
-	CompareAtPrice    *float64 `json:"compare_at_price,omitempty"`
-	CostPrice         *float64 `json:"cost_price,omitempty"`
+	CategoryID        *string         `json:"category_id,omitempty"`
+	Title             string          `json:"title"`
+	Slug              string          `json:"slug"`
+	Summary           string          `json:"summary,omitempty"`
+	Description       string          `json:"description,omitempty"`
+	Status            string          `json:"status"`
+	FeaturedImageURL  string          `json:"featured_image_url,omitempty"`
+	BasePrice         float64         `json:"base_price"`
+	CompareAtPrice    *float64        `json:"compare_at_price,omitempty"`
+	CostPrice         *float64        `json:"cost_price,omitempty"`
 	SKU               string          `json:"sku,omitempty"`
-	ProductType       string          `json:"product_type,omitempty"`       // PHYSICAL, DIGITAL, SERVICE, BUNDLE
-	InventoryMode     string          `json:"inventory_mode,omitempty"`     // TRACK_QTY, UNLIMITED, SERIAL_TRACKED, CAPACITY_SLOT
+	ProductType       string          `json:"product_type,omitempty"`   // PHYSICAL, DIGITAL, SERVICE, BUNDLE
+	InventoryMode     string          `json:"inventory_mode,omitempty"` // TRACK_QTY, UNLIMITED, SERIAL_TRACKED, CAPACITY_SLOT
 	RequiresShipping  *bool           `json:"requires_shipping,omitempty"`
 	Specs             json.RawMessage `json:"specs,omitempty"`
 	FulfillmentConfig json.RawMessage `json:"fulfillment_config,omitempty"`
 	IsFeatured        bool            `json:"is_featured"`
-	BrandID           *string  `json:"brand_id,omitempty"`
-	CareInstructionID *string  `json:"care_instruction_id,omitempty"`
-	CategoryIDs       []string `json:"category_ids,omitempty"`
-	VideoURL          string   `json:"video_url,omitempty"`
-	VideoAutoplay     bool     `json:"video_autoplay"`
-	VideoMuted        bool     `json:"video_muted"`
-	OptionLayout      string   `json:"product_option_layout,omitempty"`
-	SizeGuideTemplate string   `json:"size_guide_template,omitempty"`
-	GalleryFilenames  string   `json:"gallery_filenames,omitempty"`
-	MetaTitle         string   `json:"meta_title,omitempty"`
-	MetaDescription   string   `json:"meta_description,omitempty"`
-	FocusKeyword      string   `json:"focus_keyword,omitempty"`
-	CanonicalURL      string   `json:"canonical_url,omitempty"`
-	MetaRobots        string   `json:"meta_robots,omitempty"`
-	OGImageURL        string   `json:"og_image_url,omitempty"`
+	BrandID           *string         `json:"brand_id,omitempty"`
+	CareInstructionID *string         `json:"care_instruction_id,omitempty"`
+	CategoryIDs       []string        `json:"category_ids,omitempty"`
+	VideoURL          string          `json:"video_url,omitempty"`
+	VideoAutoplay     bool            `json:"video_autoplay"`
+	VideoMuted        bool            `json:"video_muted"`
+	OptionLayout      string          `json:"product_option_layout,omitempty"`
+	SizeGuideTemplate string          `json:"size_guide_template,omitempty"`
+	GalleryFilenames  string          `json:"gallery_filenames,omitempty"`
+	MetaTitle         string          `json:"meta_title,omitempty"`
+	MetaDescription   string          `json:"meta_description,omitempty"`
+	FocusKeyword      string          `json:"focus_keyword,omitempty"`
+	CanonicalURL      string          `json:"canonical_url,omitempty"`
+	MetaRobots        string          `json:"meta_robots,omitempty"`
+	OGImageURL        string          `json:"og_image_url,omitempty"`
 }
 
 // ProductFilterParams defines query parameters for searching and paginating catalog items.
