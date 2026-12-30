@@ -2,8 +2,77 @@
 package models
 
 import (
+	"encoding/json"
+	"fmt"
+	"strings"
 	"time"
 )
+
+// ProductType identifies the commercial nature of a catalog item.
+type ProductType string
+
+const (
+	ProductTypePhysical ProductType = "PHYSICAL"
+	ProductTypeDigital  ProductType = "DIGITAL"
+	ProductTypeService  ProductType = "SERVICE"
+	ProductTypeBundle   ProductType = "BUNDLE"
+)
+
+// InventoryMode controls how availability is tracked during checkout and fulfillment.
+type InventoryMode string
+
+const (
+	InventoryModeTrackQty      InventoryMode = "TRACK_QTY"
+	InventoryModeUnlimited     InventoryMode = "UNLIMITED"
+	InventoryModeSerialTracked InventoryMode = "SERIAL_TRACKED"
+	InventoryModeCapacitySlot  InventoryMode = "CAPACITY_SLOT"
+)
+
+// StoreVertical defines the primary business preset for Store Admin UI customization.
+type StoreVertical string
+
+const (
+	StoreVerticalFashion     StoreVertical = "FASHION"
+	StoreVerticalDecor       StoreVertical = "DECOR"
+	StoreVerticalElectronics StoreVertical = "ELECTRONICS"
+	StoreVerticalDigital     StoreVertical = "DIGITAL"
+	StoreVerticalServices    StoreVertical = "SERVICES"
+	StoreVerticalUniversal   StoreVertical = "UNIVERSAL"
+)
+
+// NormalizeProductCapabilities validates product_type / inventory_mode and applies safe defaults
+// so physical, digital, service, and hybrid items all behave correctly.
+func NormalizeProductCapabilities(ptRaw, imRaw string, reqShipping *bool) (ProductType, InventoryMode, bool, error) {
+	pt := ProductType(strings.ToUpper(strings.TrimSpace(ptRaw)))
+	if pt == "" {
+		pt = ProductTypePhysical
+	}
+	switch pt {
+	case ProductTypePhysical, ProductTypeDigital, ProductTypeService, ProductTypeBundle:
+	default:
+		return "", "", false, fmt.Errorf("invalid product_type %q", ptRaw)
+	}
+
+	im := InventoryMode(strings.ToUpper(strings.TrimSpace(imRaw)))
+	if im == "" {
+		if pt == ProductTypeDigital || pt == ProductTypeService {
+			im = InventoryModeUnlimited
+		} else {
+			im = InventoryModeTrackQty
+		}
+	}
+	switch im {
+	case InventoryModeTrackQty, InventoryModeUnlimited, InventoryModeSerialTracked, InventoryModeCapacitySlot:
+	default:
+		return "", "", false, fmt.Errorf("invalid inventory_mode %q", imRaw)
+	}
+
+	shipping := pt == ProductTypePhysical || pt == ProductTypeBundle
+	if reqShipping != nil {
+		shipping = *reqShipping
+	}
+	return pt, im, shipping, nil
+}
 
 // ProductStatus defines lifecycle state in catalog management.
 type ProductStatus string
@@ -86,6 +155,11 @@ type Product struct {
 	BasePrice         float64          `json:"base_price"`
 	CompareAtPrice    *float64         `json:"compare_at_price,omitempty"`
 	SKU               string           `json:"sku,omitempty"`
+	ProductType       ProductType      `json:"product_type,omitempty"`
+	InventoryMode     InventoryMode    `json:"inventory_mode,omitempty"`
+	RequiresShipping  *bool            `json:"requires_shipping,omitempty"`
+	Specs             json.RawMessage  `json:"specs,omitempty"`
+	FulfillmentConfig json.RawMessage  `json:"fulfillment_config,omitempty"`
 	IsFeatured        bool             `json:"is_featured"`
 	SortOrder         int              `json:"sort_order"`
 	FeaturedOrder     int              `json:"featured_order"`

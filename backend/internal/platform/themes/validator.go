@@ -73,6 +73,7 @@ var themeVariants = map[string]bool{
 	"gadget":              true,
 	"inner-fashion":       true,
 	"traditional-fashion": true,
+	"it-retail":           true,
 }
 
 // themeColorKeys are the colour tokens every platform theme must define.
@@ -90,6 +91,7 @@ var (
 		"tech-matrix":     true,
 		"sensual-couture": true,
 		"royal-heritage":  true,
+		"it-retail-grid":  true,
 	}
 )
 
@@ -118,7 +120,7 @@ func (v *ThemeConfigValidator) ValidateThemeSchema(rawConfig json.RawMessage) er
 func validateThemeContract(doc map[string]interface{}) error {
 	variant, ok := doc["variant"].(string)
 	if !ok || !themeVariants[variant] {
-		return errors.New("themes: 'variant' must be one of fashion, streetculture, innerwear, jewelry")
+		return errors.New("themes: 'variant' must be one of fashion, streetculture, innerwear, jewelry, gadget, inner-fashion, traditional-fashion, it-retail")
 	}
 
 	colors, ok := doc["colors"].(map[string]interface{})

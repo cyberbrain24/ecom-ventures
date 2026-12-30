@@ -5,10 +5,10 @@
  * builds the CSS custom properties. Business logic never reads these values.
  */
 
-export const THEME_VARIANTS = ['fashion', 'streetculture', 'innerwear', 'jewelry', 'gadget', 'inner-fashion', 'traditional-fashion'] as const;
+export const THEME_VARIANTS = ['fashion', 'streetculture', 'innerwear', 'jewelry', 'gadget', 'inner-fashion', 'traditional-fashion', 'it-retail'] as const;
 export type ThemeVariant = (typeof THEME_VARIANTS)[number];
 
-export const THEME_HEROES = ['editorial', 'bold-streetwear', 'soft-minimal', 'luxe-showcase', 'tech-matrix', 'sensual-couture', 'royal-heritage'] as const;
+export const THEME_HEROES = ['editorial', 'bold-streetwear', 'soft-minimal', 'luxe-showcase', 'tech-matrix', 'sensual-couture', 'royal-heritage', 'it-retail-grid'] as const;
 export type ThemeHero = (typeof THEME_HEROES)[number];
 
 export const THEME_RADII = ['none', 'sm', 'md', 'lg', 'xl', 'full'] as const;
@@ -208,6 +208,22 @@ const VARIANT_DEFAULTS: Record<ThemeVariant, ThemeConfig> = {
     radius: 'sm',
     density: 'airy',
     hero: 'royal-heritage',
+  },
+  'it-retail': {
+    variant: 'it-retail',
+    colors: {
+      primary: '#0f172a', // Corporate Slate Navy
+      secondary: '#00a651', // Retail Green Action
+      accent: '#ef4a23', // Deal / Promo Orange
+      background: '#f2f4f8', // Clean Cool Retail Canvas
+      surface: '#ffffff', // Crisp White Card Surface
+      text: '#111827', // High-Contrast Ink
+      muted: '#64748b', // Spec & Meta Slate
+    },
+    fonts: { heading: 'Inter', body: 'Inter' },
+    radius: 'sm',
+    density: 'compact',
+    hero: 'it-retail-grid',
   },
 };
 

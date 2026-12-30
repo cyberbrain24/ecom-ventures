@@ -3,6 +3,8 @@
 package catalog
 
 import (
+	"encoding/json"
+
 	storeModels "ecom-ventures/backend/internal/store/models"
 )
 
@@ -52,8 +54,13 @@ type CreateProductRequest struct {
 	BasePrice         float64  `json:"base_price"`
 	CompareAtPrice    *float64 `json:"compare_at_price,omitempty"`
 	CostPrice         *float64 `json:"cost_price,omitempty"`
-	SKU               string   `json:"sku,omitempty"`
-	IsFeatured        bool     `json:"is_featured"`
+	SKU               string          `json:"sku,omitempty"`
+	ProductType       string          `json:"product_type,omitempty"`       // PHYSICAL, DIGITAL, SERVICE, BUNDLE
+	InventoryMode     string          `json:"inventory_mode,omitempty"`     // TRACK_QTY, UNLIMITED, SERIAL_TRACKED, CAPACITY_SLOT
+	RequiresShipping  *bool           `json:"requires_shipping,omitempty"`
+	Specs             json.RawMessage `json:"specs,omitempty"`
+	FulfillmentConfig json.RawMessage `json:"fulfillment_config,omitempty"`
+	IsFeatured        bool            `json:"is_featured"`
 	BrandID           *string  `json:"brand_id,omitempty"`
 	CareInstructionID *string  `json:"care_instruction_id,omitempty"`
 	CategoryIDs       []string `json:"category_ids,omitempty"`
@@ -83,8 +90,13 @@ type UpdateProductRequest struct {
 	BasePrice         float64  `json:"base_price"`
 	CompareAtPrice    *float64 `json:"compare_at_price,omitempty"`
 	CostPrice         *float64 `json:"cost_price,omitempty"`
-	SKU               string   `json:"sku,omitempty"`
-	IsFeatured        bool     `json:"is_featured"`
+	SKU               string          `json:"sku,omitempty"`
+	ProductType       string          `json:"product_type,omitempty"`       // PHYSICAL, DIGITAL, SERVICE, BUNDLE
+	InventoryMode     string          `json:"inventory_mode,omitempty"`     // TRACK_QTY, UNLIMITED, SERIAL_TRACKED, CAPACITY_SLOT
+	RequiresShipping  *bool           `json:"requires_shipping,omitempty"`
+	Specs             json.RawMessage `json:"specs,omitempty"`
+	FulfillmentConfig json.RawMessage `json:"fulfillment_config,omitempty"`
+	IsFeatured        bool            `json:"is_featured"`
 	BrandID           *string  `json:"brand_id,omitempty"`
 	CareInstructionID *string  `json:"care_instruction_id,omitempty"`
 	CategoryIDs       []string `json:"category_ids,omitempty"`

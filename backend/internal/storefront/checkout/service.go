@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
 	"time"
 
 	storeCtx "ecom-ventures/backend/internal/store/context"
@@ -44,6 +45,74 @@ func NewService(
 		settingsRepo:  setRepo,
 		shippingSvc:   shipSvc,
 	}
+}
+
+var universalColsCache sync.Map // map[*sql.DB]bool
+
+func hasUniversalProductCols(ctx context.Context, db *sql.DB) bool {
+	if cached, ok := universalColsCache.Load(db); ok {
+		return cached.(bool)
+	}
+	var exists bool
+	err := db.QueryRowContext(ctx, `
+		SELECT EXISTS (
+			SELECT 1 FROM information_schema.columns
+			WHERE table_name = 'products' AND column_name = 'requires_shipping'
+		);
+	`).Scan(&exists)
+	if err != nil {
+		return false
+	}
+	universalColsCache.Store(db, exists)
+	return exists
+}
+
+// itemFulfillmentFlags holds per-line-item universal flags read from products.
+type itemFulfillmentFlags struct {
+	inventoryMode    storeModels.InventoryMode
+	requiresShipping bool
+}
+
+func loadItemFulfillmentFlags(ctx context.Context, db *sql.DB, items []CheckoutReceiptItem) (map[string]itemFulfillmentFlags, bool) {
+	flags := make(map[string]itemFulfillmentFlags, len(items))
+	if !hasUniversalProductCols(ctx, db) {
+		return flags, true
+	}
+	needsShipping := false
+	for _, it := range items {
+		if it.ProductID == "" {
+			needsShipping = true
+			continue
+		}
+		if f, seen := flags[it.ProductID]; seen {
+			if f.requiresShipping {
+				needsShipping = true
+			}
+			continue
+		}
+		var im string
+		var reqShip bool
+		err := db.QueryRowContext(ctx,
+			`SELECT inventory_mode, requires_shipping FROM products WHERE id = $1;`,
+			it.ProductID,
+		).Scan(&im, &reqShip)
+		if err != nil {
+			flags[it.ProductID] = itemFulfillmentFlags{
+				inventoryMode:    storeModels.InventoryModeTrackQty,
+				requiresShipping: true,
+			}
+			needsShipping = true
+			continue
+		}
+		flags[it.ProductID] = itemFulfillmentFlags{
+			inventoryMode:    storeModels.InventoryMode(im),
+			requiresShipping: reqShip,
+		}
+		if reqShip {
+			needsShipping = true
+		}
+	}
+	return flags, needsShipping
 }
 
 // ProcessCheckout validates cart items, evaluates coupons, reserves inventory, and persists order atomically.
@@ -94,10 +163,15 @@ func (s *Service) ProcessCheckout(ctx context.Context, req *CheckoutRequest) (*C
 		return nil, err
 	}
 
-	// 2. Resolve the shipping fee from the delivery zone that covers the address
-	shippingFee, err := s.resolveShippingFee(ctx, req.ShippingAddress)
-	if err != nil {
-		return nil, err
+	// 2. Resolve the shipping fee only when at least one cart item requires physical shipping.
+	// Digital-only and Service-only orders (e.g. software licenses, IT services) skip shipping fees.
+	itemFlags, needsShipping := loadItemFulfillmentFlags(ctx, stCtx.TenantDB, items)
+	var shippingFee float64
+	if needsShipping {
+		shippingFee, err = s.resolveShippingFee(ctx, req.ShippingAddress)
+		if err != nil {
+			return nil, err
+		}
 	}
 
 	// 3. Read store settings (order number prefix)
@@ -144,8 +218,13 @@ func (s *Service) ProcessCheckout(ctx context.Context, req *CheckoutRequest) (*C
 		}
 	}
 
-	// 5. Concurrently lock and reserve inventory for all items
+	// 5. Lock and reserve inventory for tracked physical/serial items only.
+	// UNLIMITED and CAPACITY_SLOT items (e.g. services, digital downloads, made-to-order decor) skip reservation.
 	for _, it := range items {
+		if f, ok := itemFlags[it.ProductID]; ok &&
+			(f.inventoryMode == storeModels.InventoryModeUnlimited || f.inventoryMode == storeModels.InventoryModeCapacitySlot) {
+			continue
+		}
 		if _, err := s.inventoryRepo.ReserveStockTx(ctx, tx, it.VariantID, it.Quantity, orderNumber, "STOREFRONT_CHECKOUT"); err != nil {
 			return nil, fmt.Errorf("stock reservation failed for SKU %s: %w", it.SKU, err)
 		}

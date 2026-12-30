@@ -47,6 +47,13 @@ export default async function BrandStoryPage() {
       philosophyP2:
         'Every device and accessory is vetted for performance benchmarks: high-efficiency chipsets, premium thermal dissipation, military-grade enclosure materials, and seamless device interoperability.',
     },
+    'it-retail': {
+      headline: 'Authorized IT Products, Hardware & Enterprise Services',
+      philosophyTitle: 'Reliability, Serial Traceability & SLA Support',
+      philosophyP1: `${storeName} supplies laptops, desktops, components, networking hardware, and certified IT services for home users, creators, and businesses. Every product is backed by verifiable distributor warranty and transparent pricing.`,
+      philosophyP2:
+        'Beyond retail hardware, our technical team delivers custom PC assembly, office networking, CCTV deployment, diagnostics, and ongoing IT maintenance contracts.',
+    },
     innerwear: {
       headline: 'Intimate Architecture & Second-Skin Luxury',
       philosophyTitle: 'The Fit, Comfort & Fabric Ethos',

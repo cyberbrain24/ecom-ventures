@@ -90,6 +90,33 @@ export const ThemeStrip: React.FC<ThemeStripProps> = ({ variant, storeName }) =>
     );
   }
 
+  if (variant === 'it-retail') {
+    const items = [
+      { title: 'Official Warranty', sub: '100% authentic & serial-verified' },
+      { title: 'Express Delivery', sub: 'Same-day Dhaka & nationwide courier' },
+      { title: 'IT Services & AMC', sub: 'Networking, CCTV & hardware support' },
+      { title: 'Corporate Quotes', sub: 'Bulk B2B pricing & VAT invoicing' },
+    ];
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          {items.map((item) => (
+            <div
+              key={item.title}
+              className="bg-white border border-slate-200 rounded-md px-3.5 py-2.5 flex items-center gap-2.5 shadow-xs"
+            >
+              <span className="h-2.5 w-2.5 rounded-full bg-[#00a651] shrink-0" aria-hidden="true" />
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-slate-900 truncate">{item.title}</div>
+                <div className="text-[10.5px] text-slate-500 truncate">{item.sub}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   if (variant === 'inner-fashion') {
     return (
       <nav className="sf-container sf-reassure-couture py-4" aria-label="Inner Fashion Guarantees">

@@ -447,6 +447,107 @@ export const ThemeHero: React.FC<ThemeHeroProps> = ({ hero, storeName, imageUrl 
     );
   }
 
+  if (hero === 'it-retail-grid') {
+    return (
+      <section className="bg-[#f2f4f8] pt-4 sm:pt-6 pb-4" aria-labelledby="hero-title">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
+            {/* Main Showcase Banner (Ryans-style 8-col hero) */}
+            <div className="lg:col-span-8 relative overflow-hidden rounded-lg bg-[#0f172a] border border-slate-200/80 shadow-xs min-h-[280px] sm:min-h-[340px] flex items-center">
+              {imageUrl && (
+                <Image
+                  src={imageUrl}
+                  alt=""
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                  priority
+                  className="object-cover object-center opacity-25"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/92 to-[#0f172a]/50" aria-hidden="true" />
+              <div className="relative z-10 p-6 sm:p-10 max-w-xl space-y-4">
+                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#ef4a23] text-white text-[10px] font-bold uppercase tracking-wider">
+                  <span>IT Superstore &amp; Services</span>
+                </div>
+                <h1 id="hero-title" className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                  {storeName} — Genuine Tech &amp; Enterprise IT Solutions
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Laptops, desktops, components, networking gear, and certified IT deployment with official brand warranty.
+                </p>
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                  <Link
+                    href="/catalog"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#00a651] hover:bg-[#008f45] text-white text-xs sm:text-sm font-bold transition shadow-xs"
+                  >
+                    <span>Browse IT Catalog</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/about"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-semibold transition"
+                  >
+                    <span>IT Services &amp; Quotes</span>
+                  </Link>
+                </div>
+                <div className="flex flex-wrap gap-x-4 gap-y-1.5 pt-2 text-[11px] text-slate-300 font-medium">
+                  <span>✓ Official Brand Warranty</span>
+                  <span>✓ Same-Day Dhaka Dispatch</span>
+                  <span>✓ Corporate Bulk Pricing</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Stacked Promo & Service Tiles (4-col) */}
+            <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4">
+              <Link
+                href="/catalog"
+                className="group rounded-lg bg-white border border-slate-200 hover:border-[#00a651] p-5 flex flex-col justify-between shadow-xs transition"
+              >
+                <div className="space-y-1.5">
+                  <span className="inline-block px-2 py-0.5 rounded bg-[#ef4a23]/10 text-[#ef4a23] text-[10px] font-bold uppercase tracking-wider">
+                    Custom Build
+                  </span>
+                  <h2 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#00a651] transition">
+                    PC &amp; Workstation Builder
+                  </h2>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Select compatible CPUs, GPUs, RAM, and SSDs with free bench assembly and testing.
+                  </p>
+                </div>
+                <div className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#00a651]">
+                  <span>Shop Components</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </div>
+              </Link>
+
+              <Link
+                href="/about"
+                className="group rounded-lg bg-white border border-slate-200 hover:border-[#0f172a] p-5 flex flex-col justify-between shadow-xs transition"
+              >
+                <div className="space-y-1.5">
+                  <span className="inline-block px-2 py-0.5 rounded bg-slate-900/10 text-slate-900 text-[10px] font-bold uppercase tracking-wider">
+                    B2B &amp; Managed IT
+                  </span>
+                  <h2 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-[#ef4a23] transition">
+                    IT Services &amp; Corporate Support
+                  </h2>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Office networking, CCTV setup, server maintenance, AMC contracts, and warranty claims.
+                  </p>
+                </div>
+                <div className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#0f172a]">
+                  <span>Request Service / Quote</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </div>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   // Editorial: split layout with a thin rule and an image-led panel.
   return (
     <section className="sf-hero sf-hero--editorial" aria-labelledby="hero-title">

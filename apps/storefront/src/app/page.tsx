@@ -32,10 +32,15 @@ export default async function HomePage() {
   const { store } = config;
   const { config: theme } = resolveTheme(config.theme.config);
   const isStreetwear = theme.variant === 'streetculture';
-  const displayedProducts = isStreetwear ? catalogData.products : catalogData.products.slice(0, 8);
+  const isITRetail = theme.variant === 'it-retail';
+  const displayedProducts = isStreetwear
+    ? catalogData.products
+    : isITRetail
+    ? catalogData.products.slice(0, 15)
+    : catalogData.products.slice(0, 8);
 
   return (
-    <div className="sf-page space-y-12 sm:space-y-16 lg:space-y-20 bg-white">
+    <div className={`sf-page ${isITRetail ? 'space-y-8 sm:space-y-10 bg-[#f2f4f8] pb-12' : 'space-y-12 sm:space-y-16 lg:space-y-20 bg-white'}`}>
       {/* Hero Presentation Section */}
       <ThemeHero
         hero={theme.hero}
@@ -82,22 +87,56 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* Ryans-style Quick Category Index for IT Retail */}
+      {isITRetail && categories.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-lg border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <h2 className="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <Layers className="h-4 w-4 text-[#00a651]" />
+                <span>Featured Categories</span>
+              </h2>
+              <Link href="/catalog" className="text-xs font-bold text-[#00a651] hover:underline">
+                View All ({catalogData.total}) →
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5">
+              {categories.slice(0, 16).map((cat) => (
+                <Link
+                  key={cat.id}
+                  href={`/catalog?category=${cat.slug}`}
+                  className="rounded-md border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#00a651] px-3 py-3 text-center transition flex items-center justify-center min-h-[54px]"
+                >
+                  <span className="text-xs font-semibold text-slate-800 line-clamp-2">{cat.name}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Main Catalog Products Grid: Small-Text Dense Layout */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-6 sm:mb-8 gap-3 sm:gap-4 border-b border-black/10 pb-4">
           <div>
             <div className="inline-flex items-center space-x-1.5 text-[11px] font-mono font-bold text-black uppercase tracking-widest mb-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-rose-600" />
-              <span>// MERCHANDISE DISPATCH // {catalogData.total} ITEMS</span>
+              <span className={`h-1.5 w-1.5 rounded-full ${isITRetail ? 'bg-[#ef4a23]' : 'bg-rose-600'}`} />
+              <span>{isITRetail ? `FEATURED HARDWARE & SERVICES // ${catalogData.total} ITEMS` : `// MERCHANDISE DISPATCH // ${catalogData.total} ITEMS`}</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-black font-[var(--brand-font-heading)] tracking-tight">
-              {isStreetwear ? `Live Archive Drops from ${store.name}` : `Products from ${store.name}`}
+              {isStreetwear
+                ? `Live Archive Drops from ${store.name}`
+                : isITRetail
+                ? 'Featured Products'
+                : `Products from ${store.name}`}
             </h2>
           </div>
 
           <Link
             href="/catalog"
-            className="inline-flex items-center text-xs sm:text-sm font-mono font-bold text-black hover:underline space-x-1 self-start sm:self-auto py-2 sm:py-0 uppercase tracking-wider"
+            className={`inline-flex items-center text-xs sm:text-sm font-bold hover:underline space-x-1 self-start sm:self-auto py-2 sm:py-0 uppercase tracking-wider ${
+              isITRetail ? 'text-[#00a651]' : 'font-mono text-black'
+            }`}
           >
             <span>Explore Entire Catalog ({catalogData.total}) →</span>
           </Link>
@@ -108,13 +147,51 @@ export default async function HomePage() {
             [ NO CURRENT CATALOG ITEMS AVAILABLE ]
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
+          <div
+            className={`grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 ${
+              isITRetail ? 'lg:grid-cols-5 gap-3' : 'lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5'
+            }`}
+          >
             {displayedProducts.map((product) => (
               <ProductCard key={product.id} product={product} currency={store.currency} />
             ))}
           </div>
         )}
       </section>
+
+      {/* IT Services & Solutions 4-Card Section (IT Retail Theme) */}
+      {isITRetail && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-lg border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <span className="inline-block px-2 py-0.5 rounded bg-[#ef4a23]/10 text-[#ef4a23] text-[10px] font-bold uppercase tracking-wider mb-1">
+                  Managed IT &amp; Deployment
+                </span>
+                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                  IT Services &amp; Corporate Solutions
+                </h3>
+              </div>
+              <Link href="/about" className="text-xs font-bold text-[#00a651] hover:underline">
+                Contact IT Team →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {[
+                { title: 'Custom PC Assembly', desc: 'Compatibility checks, thermal paste, cable management & burn-in stress testing.' },
+                { title: 'Networking & CCTV', desc: 'Office LAN/Wi-Fi design, router configuration, IP camera & NVR installation.' },
+                { title: 'Diagnostics & Warranty', desc: 'Serial-verified RMA handling, hardware repairs, and OS/driver setup.' },
+                { title: 'Corporate B2B & AMC', desc: 'Bulk quotes, VAT invoices, SLA maintenance contracts, and on-site support.' },
+              ].map((svc) => (
+                <div key={svc.title} className="rounded-md border border-slate-200 bg-slate-50/60 p-4 space-y-1.5">
+                  <h4 className="text-sm font-bold text-slate-900">{svc.title}</h4>
+                  <p className="text-xs text-slate-600 leading-relaxed">{svc.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Streetwear Editorial Content Grid (Sells Story & Technical Specs) */}
       {isStreetwear && (
@@ -173,8 +250,8 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Standard Categories Showcase Bar for Non-Streetwear Themes */}
-      {!isStreetwear && categories.length > 0 && (
+      {/* Standard Categories Showcase Bar for Non-Streetwear / Non-IT-Retail Themes */}
+      {!isStreetwear && !isITRetail && categories.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-slate-50 rounded-2xl p-5 sm:p-8 border border-slate-100">
             <div className="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 sm:mb-4">

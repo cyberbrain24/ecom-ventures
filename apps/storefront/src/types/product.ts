@@ -52,11 +52,20 @@ export interface PublicVariantDetail {
   imageUrl?: string;
 }
 
+export type ProductType = 'PHYSICAL' | 'DIGITAL' | 'SERVICE' | 'BUNDLE';
+export type InventoryMode = 'TRACK_QTY' | 'UNLIMITED' | 'SERIAL_TRACKED' | 'CAPACITY_SLOT';
+export type StoreVertical = 'FASHION' | 'DECOR' | 'ELECTRONICS' | 'DIGITAL' | 'SERVICES' | 'UNIVERSAL';
+
 export interface PublicProductDetail {
   id: string;
   title: string;
   slug: string;
   sku?: string;
+  product_type?: ProductType;
+  inventory_mode?: InventoryMode;
+  requires_shipping?: boolean;
+  specs?: Record<string, unknown>;
+  fulfillment_config?: Record<string, unknown>;
   summary?: string;
   description?: string;
   base_price: number;

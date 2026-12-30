@@ -1,3 +1,7 @@
+export type ProductType = 'PHYSICAL' | 'DIGITAL' | 'SERVICE' | 'BUNDLE';
+export type InventoryMode = 'TRACK_QTY' | 'UNLIMITED' | 'SERIAL_TRACKED' | 'CAPACITY_SLOT';
+export type StoreVertical = 'FASHION' | 'DECOR' | 'ELECTRONICS' | 'DIGITAL' | 'SERVICES' | 'UNIVERSAL';
+
 export interface StoreStaff {
   id: string;
   name: string;
