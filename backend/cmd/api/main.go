@@ -45,6 +45,7 @@ import (
 	"ecom-ventures/backend/internal/store/reports"
 	"ecom-ventures/backend/internal/store/resolver"
 	"ecom-ventures/backend/internal/store/reviews"
+	"ecom-ventures/backend/internal/store/services"
 	"ecom-ventures/backend/internal/store/settings"
 	"ecom-ventures/backend/internal/store/shipping"
 	"ecom-ventures/backend/internal/store/tasks"
@@ -100,6 +101,7 @@ func buildRouter(
 	var tasksHandler *tasks.Handler
 	var reportsHandler *reports.Handler
 	var projectsHandler *projects.Handler
+	var servicesHandler *services.Handler
 	var platformSessions middleware.PlatformSessionChecker
 	var storageHandler *platformStorage.Handler
 	var metricsRegistry *middleware.MetricsRegistry
@@ -119,6 +121,8 @@ func buildRouter(
 			reportsHandler = v
 		case *projects.Handler:
 			projectsHandler = v
+		case *services.Handler:
+			servicesHandler = v
 		case middleware.PlatformSessionChecker:
 			platformSessions = v
 		case *platformStorage.Handler:
@@ -969,6 +973,26 @@ func buildRouter(
 					})
 				}
 
+				// Enterprise Services, 6-Month SLA/AMC, Unified Site Visits & Support Tickets
+				if servicesHandler != nil {
+					r.Route("/services", func(svcR chi.Router) {
+						svcR.Get("/contracts", servicesHandler.ListContracts)
+						svcR.Post("/contracts", servicesHandler.CreateContract)
+						svcR.Get("/contracts/{id}", servicesHandler.GetContract)
+						svcR.Post("/projects/{projectId}/handover-sla", servicesHandler.CreateHandoverSLA)
+						svcR.Get("/visits", servicesHandler.ListVisits)
+						svcR.Post("/visits", servicesHandler.CreateVisit)
+						svcR.Get("/visits/{id}", servicesHandler.GetVisit)
+						svcR.Post("/visits/{id}/complete", servicesHandler.CompleteVisit)
+						svcR.Post("/visits/{id}/parts", servicesHandler.AddVisitPart)
+						svcR.Post("/visits/{id}/expenses", servicesHandler.AddVisitExpense)
+						svcR.Post("/visits/{id}/expenses/{expenseId}/reverse", servicesHandler.ReverseVisitExpense)
+						svcR.Get("/tickets", servicesHandler.ListTickets)
+						svcR.Post("/tickets", servicesHandler.CreateTicket)
+						svcR.Patch("/tickets/{id}", servicesHandler.UpdateTicket)
+					})
+				}
+
 				// Task Management Workstation Subsystem
 				if tasksHandler != nil {
 					r.Route("/tasks", func(taskR chi.Router) {
@@ -1734,10 +1758,15 @@ func main() {
 	reportsService := reports.NewService(reportsRepo)
 	reportsHandler := reports.NewHandler(reportsService)
 
-	// Enterprise Projects Module (M1 Core)
+	// Enterprise Projects Module (M1 Core + M2 Execution)
 	projectsRepo := projects.NewRepository()
 	projectsService := projects.NewService(projectsRepo)
 	projectsHandler := projects.NewHandler(projectsService)
+
+	// Enterprise Services Module (M3 AMC/SLA, Unified Site Visits, Support Tickets)
+	servicesRepo := services.NewRepository()
+	servicesService := services.NewService(servicesRepo)
+	servicesHandler := services.NewHandler(servicesService)
 
 	router := buildRouter(
 		cfg, logger, storeResolver, tokenManager,
@@ -1761,6 +1790,7 @@ func main() {
 		tasksHandler,
 		reportsHandler,
 		projectsHandler,
+		servicesHandler,
 		sessionManager,
 		storageHandler,
 		metricsRegistry,

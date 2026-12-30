@@ -10,11 +10,12 @@ import (
 type JobType string
 
 const (
-	JobSendEmail      JobType = "JOB_SEND_EMAIL"
-	JobMetaCAPIRetry  JobType = "JOB_META_CAPI_RETRY"
-	JobExpireCarts    JobType = "JOB_EXPIRE_CARTS"
-	JobAuditLowStock  JobType = "JOB_AUDIT_LOW_STOCK"
-	JobTenantDBBackup JobType = "JOB_TENANT_DB_BACKUP"
+	JobSendEmail          JobType = "JOB_SEND_EMAIL"
+	JobMetaCAPIRetry      JobType = "JOB_META_CAPI_RETRY"
+	JobExpireCarts        JobType = "JOB_EXPIRE_CARTS"
+	JobAuditLowStock      JobType = "JOB_AUDIT_LOW_STOCK"
+	JobTenantDBBackup     JobType = "JOB_TENANT_DB_BACKUP"
+	JobDailyServicesSweep JobType = "JOB_DAILY_SERVICES_SWEEP"
 )
 
 // JobEnvelope represents the serialized message persisted into Redis Streams.

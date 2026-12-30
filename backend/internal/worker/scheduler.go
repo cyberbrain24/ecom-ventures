@@ -29,6 +29,8 @@ func (s *CronScheduler) Start(ctx context.Context) {
 	cartTicker := time.NewTicker(1 * time.Hour)
 	auditTicker := time.NewTicker(6 * time.Hour)
 	backupTicker := time.NewTicker(24 * time.Hour)
+	dhakaTicker := time.NewTicker(15 * time.Minute)
+	lastDhakaSweepDate := ""
 
 	go func() {
 		for {
@@ -37,6 +39,7 @@ func (s *CronScheduler) Start(ctx context.Context) {
 				cartTicker.Stop()
 				auditTicker.Stop()
 				backupTicker.Stop()
+				dhakaTicker.Stop()
 				return
 			case <-ctx.Done():
 				return
@@ -54,6 +57,15 @@ func (s *CronScheduler) Start(ctx context.Context) {
 			case <-backupTicker.C:
 				if s.acquireLock(ctx, "lock:cron:db_backup", 2*time.Hour) {
 					_, _ = s.producer.Enqueue(ctx, JobTenantDBBackup, "", "platform", map[string]string{}, 3)
+				}
+
+			case now := <-dhakaTicker.C:
+				if due, today := ShouldRunDailyDhakaSweep(now, lastDhakaSweepDate); due {
+					lockKey := "lock:cron:services_sweep:" + today
+					if s.acquireLock(ctx, lockKey, 20*time.Hour) {
+						_, _ = s.producer.Enqueue(ctx, JobDailyServicesSweep, "", "platform", map[string]string{"dhaka_date": today}, 3)
+						lastDhakaSweepDate = today
+					}
 				}
 			}
 		}

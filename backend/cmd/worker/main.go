@@ -60,6 +60,7 @@ func main() {
 	consumer.RegisterHandler(worker.JobExpireCarts, worker.BuildExpireCartsHandler(platformPool.DB, tenantPool, []byte(cfg.DatabaseEncryptionKey)))
 	consumer.RegisterHandler(worker.JobAuditLowStock, worker.BuildAuditLowStockHandler(platformPool.DB, tenantPool, []byte(cfg.DatabaseEncryptionKey)))
 	consumer.RegisterHandler(worker.JobTenantDBBackup, worker.BuildTenantBackupHandler(platformPool.DB, "./backups", []byte(cfg.DatabaseEncryptionKey)))
+	consumer.RegisterHandler(worker.JobDailyServicesSweep, worker.BuildDailyServicesSweepHandler(platformPool.DB, tenantPool, []byte(cfg.DatabaseEncryptionKey)))
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()

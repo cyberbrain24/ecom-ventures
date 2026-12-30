@@ -19,6 +19,7 @@ export type StoreTab =
   | 'inventory'
   | 'orders'
   | 'projects'
+  | 'services'
   | 'tasks'
   | 'sales-reports'
   | 'analytics'
