@@ -150,7 +150,7 @@ func (r *SQLRepository) AggregateOrdersByStatus(ctx context.Context, db *sql.DB,
 	}
 	defer rows.Close()
 
-	var result []StatusAggregateRow
+	result := make([]StatusAggregateRow, 0)
 	for rows.Next() {
 		var row StatusAggregateRow
 		if err := rows.Scan(&row.StatusKey, &row.Orders, &row.Products, &row.Value, &row.Costing); err != nil {

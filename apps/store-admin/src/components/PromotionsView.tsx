@@ -10,6 +10,7 @@ import {
   updateCoupon,
 } from '../lib/promotions-api';
 import { CatalogCategory, CatalogProduct, fetchCategories, fetchProducts } from '../lib/catalog-api';
+import { ConfirmDeleteModal } from './ConfirmDeleteModal';
 
 interface PromotionsViewProps {
   currentStore: StoreBrand;
@@ -23,6 +24,7 @@ export const PromotionsView: React.FC<PromotionsViewProps> = ({ currentStore }) 
   const [total, setTotal] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<CouponItem | null>(null);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'ALL' | 'ACTIVE' | 'INACTIVE'>('ALL');
 
@@ -132,27 +134,32 @@ export const PromotionsView: React.FC<PromotionsViewProps> = ({ currentStore }) 
         prev.map((item) => (item.id === c.id ? { ...item, is_active: !item.is_active } : item))
       );
     } catch (err: any) {
-      alert(err?.message || 'Failed to toggle status');
+      setError(err?.message || 'Failed to toggle status');
     }
   };
 
-  const handleDelete = async (c: CouponItem) => {
-    if (!confirm(`Are you sure you want to permanently delete coupon "${c.code}"?`)) {
-      return;
-    }
+  const handleDelete = (c: CouponItem) => {
+    setDeleteTarget(c);
+  };
+
+  const executeDelete = async () => {
+    const c = deleteTarget;
+    if (!c) return;
+    setDeleteTarget(null);
+    setError(null);
     try {
       await deleteCoupon(currentStore.slug, c.id);
       setCoupons((prev) => prev.filter((item) => item.id !== c.id));
       setTotal((prev) => prev - 1);
     } catch (err: any) {
-      alert(err?.message || 'Failed to delete coupon');
+      setError(err?.message || 'Failed to delete coupon');
     }
   };
 
   const handleSaveCoupon = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formCode.trim()) {
-      alert('Coupon code is required');
+      setError('Coupon code is required');
       return;
     }
 
@@ -199,7 +206,7 @@ export const PromotionsView: React.FC<PromotionsViewProps> = ({ currentStore }) 
       }
       setModalMode(null);
     } catch (err: any) {
-      alert(err?.message || 'Failed to save coupon');
+      setError(err?.message || 'Failed to save coupon');
     } finally {
       setIsSubmitting(false);
     }
@@ -677,6 +684,15 @@ export const PromotionsView: React.FC<PromotionsViewProps> = ({ currentStore }) 
           </div>
         </div>
       )}
+
+      <ConfirmDeleteModal
+        isOpen={deleteTarget !== null}
+        itemType="Coupon"
+        itemName={deleteTarget?.code ?? ''}
+        warningMessage="Are you sure you want to permanently delete this coupon code? Customers will no longer be able to apply it at checkout."
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={() => void executeDelete()}
+      />
     </div>
   );
 };

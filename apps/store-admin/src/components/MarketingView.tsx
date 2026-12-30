@@ -149,7 +149,7 @@ export const MarketingView: React.FC<MarketingViewProps> = ({ currentStore }) =>
 
         <div className="card" style={{ marginBottom: '20px' }}>
           <div className="card-header">
-            <div className="card-title">Telemetry Events & Tracking Signals</div>
+            <div className="card-title">Tracking Channels Enabled</div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', fontSize: '0.85rem' }}>
@@ -158,7 +158,7 @@ export const MarketingView: React.FC<MarketingViewProps> = ({ currentStore }) =>
                 checked={trackPageView}
                 onChange={(e) => setTrackPageView(e.target.checked)}
               />
-              <span style={{ fontWeight: 600 }}>Track Page Views (Automatic on storefront route changes)</span>
+              <span style={{ fontWeight: 600 }}>Enable Meta Browser Pixel (<code>is_pixel_enabled</code>)</span>
             </label>
 
             <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', fontSize: '0.85rem' }}>
@@ -167,7 +167,7 @@ export const MarketingView: React.FC<MarketingViewProps> = ({ currentStore }) =>
                 checked={trackAddToCart}
                 onChange={(e) => setTrackAddToCart(e.target.checked)}
               />
-              <span style={{ fontWeight: 600 }}>Track AddToCart & ViewContent</span>
+              <span style={{ fontWeight: 600 }}>Enable Meta Conversions API / CAPI (<code>is_capi_enabled</code>)</span>
             </label>
 
             <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', fontSize: '0.85rem' }}>
@@ -176,7 +176,7 @@ export const MarketingView: React.FC<MarketingViewProps> = ({ currentStore }) =>
                 checked={trackPurchase}
                 onChange={(e) => setTrackPurchase(e.target.checked)}
               />
-              <span style={{ fontWeight: 600 }}>Track Purchase with Revenue & Items Payload</span>
+              <span style={{ fontWeight: 600 }}>Enable Google Analytics 4 / GA4 (<code>is_ga4_enabled</code>)</span>
             </label>
           </div>
         </div>

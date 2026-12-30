@@ -17,6 +17,7 @@ import {
   deleteCustomer,
   CreateCustomerPayload,
 } from '../lib/customers-api';
+import { ConfirmDeleteModal } from './ConfirmDeleteModal';
 import {
   Search,
   UserCheck,
@@ -98,6 +99,7 @@ export const CustomersView: React.FC<CustomersViewProps> = ({ currentStore, revi
   // Delete Guardrail state
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteGuardrailAlert, setDeleteGuardrailAlert] = useState<string | null>(null);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState<boolean>(false);
 
   const loadCustomers = useCallback(async () => {
     setIsLoading(true);
@@ -201,6 +203,7 @@ export const CustomersView: React.FC<CustomersViewProps> = ({ currentStore, revi
 
   const handleDeleteWithGuardrail = async () => {
     if (!customerDetail) return;
+    setShowDeleteConfirm(false);
     setIsDeleting(true);
     setDeleteGuardrailAlert(null);
     try {
@@ -889,7 +892,8 @@ export const CustomersView: React.FC<CustomersViewProps> = ({ currentStore, revi
 
                     {/* Safe Delete Guardrail Button */}
                     <button
-                      onClick={handleDeleteWithGuardrail}
+                      type="button"
+                      onClick={() => setShowDeleteConfirm(true)}
                       disabled={isDeleting}
                       className="btn btn-sm btn-secondary"
                       style={{ color: '#b91c1c', display: 'flex', alignItems: 'center', gap: '6px', marginLeft: 'auto' }}
@@ -1079,6 +1083,15 @@ export const CustomersView: React.FC<CustomersViewProps> = ({ currentStore, revi
           </div>
         </div>
       )}
+
+      <ConfirmDeleteModal
+        isOpen={showDeleteConfirm && customerDetail !== null}
+        itemType="Customer Profile"
+        itemName={customerDetail ? `${customerDetail.first_name} ${customerDetail.last_name}`.trim() || customerDetail.phone || customerDetail.email || 'Customer' : ''}
+        warningMessage="Deletes this customer profile if no orders exist. Profiles with financial order history are blocked automatically."
+        onClose={() => setShowDeleteConfirm(false)}
+        onConfirm={() => void handleDeleteWithGuardrail()}
+      />
     </div>
   );
 };

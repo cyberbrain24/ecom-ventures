@@ -150,7 +150,7 @@ func (s *Service) ListTransactions(ctx context.Context, status, gateway string) 
 	}
 	defer rows.Close()
 
-	var result []AccountTransaction
+	result := make([]AccountTransaction, 0)
 	for rows.Next() {
 		var tx AccountTransaction
 		var orderID sql.NullString
@@ -202,7 +202,7 @@ func (s *Service) ListExpenses(ctx context.Context, category string) ([]AccountE
 	}
 	defer rows.Close()
 
-	var expenses []AccountExpense
+	expenses := make([]AccountExpense, 0)
 	for rows.Next() {
 		var exp AccountExpense
 		err := rows.Scan(
@@ -298,7 +298,7 @@ func (s *Service) ListPayouts(ctx context.Context) ([]AccountPayout, error) {
 	}
 	defer rows.Close()
 
-	var payouts []AccountPayout
+	payouts := make([]AccountPayout, 0)
 	for rows.Next() {
 		var p AccountPayout
 		err := rows.Scan(
@@ -349,7 +349,7 @@ func (s *Service) GetReconciliationSummary(ctx context.Context) ([]PaymentReconc
 	}
 	defer rows.Close()
 
-	var items []PaymentReconciliationItem
+	items := make([]PaymentReconciliationItem, 0)
 	for rows.Next() {
 		var item PaymentReconciliationItem
 		err := rows.Scan(

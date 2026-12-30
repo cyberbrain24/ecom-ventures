@@ -29,7 +29,7 @@ func (r *Repository) ListCategories(ctx context.Context, db *sql.DB) ([]TaskCate
 	}
 	defer rows.Close()
 
-	var categories []TaskCategoryDTO
+	categories := make([]TaskCategoryDTO, 0)
 	for rows.Next() {
 		var cat TaskCategoryDTO
 		if err := rows.Scan(&cat.ID, &cat.Name, &cat.Color, &cat.CreatedAt, &cat.TaskCount); err != nil {
@@ -103,7 +103,7 @@ func (r *Repository) ListTasks(ctx context.Context, db *sql.DB, assigneeID, stat
 	}
 	defer rows.Close()
 
-	var tasks []TaskDTO
+	tasks := make([]TaskDTO, 0)
 	for rows.Next() {
 		var t TaskDTO
 		var desc, compComment sql.NullString

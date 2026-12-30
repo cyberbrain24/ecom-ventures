@@ -30,6 +30,7 @@ import {
   reorderMusicTracks,
   uploadTrackAudio,
 } from '../lib/music-api';
+import { ConfirmDeleteModal } from './ConfirmDeleteModal';
 
 interface MusicModuleProps {
   currentStore: StoreBrand;
@@ -57,6 +58,7 @@ export const MusicModule: React.FC<MusicModuleProps> = ({ currentStore }) => {
   const [formSortOrder, setFormSortOrder] = useState<number>(0);
   const [uploadingFile, setUploadingFile] = useState<boolean>(false);
   const [submittingForm, setSubmittingForm] = useState<boolean>(false);
+  const [deletingTrack, setDeletingTrack] = useState<MusicTrack | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const loadData = async () => {
@@ -164,7 +166,7 @@ export const MusicModule: React.FC<MusicModuleProps> = ({ currentStore }) => {
     if (!file) return;
 
     if (file.size > 10 * 1024 * 1024) {
-      alert('File exceeds 10MB limit. Please upload an MP3 or OGG under 10MB.');
+      setFeedback({ type: 'error', message: 'File exceeds 10MB limit. Please upload an MP3 or OGG under 10MB.' });
       return;
     }
 
@@ -179,7 +181,7 @@ export const MusicModule: React.FC<MusicModuleProps> = ({ currentStore }) => {
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      alert('Upload failed: ' + msg);
+      setFeedback({ type: 'error', message: 'Upload failed: ' + msg });
     } finally {
       setUploadingFile(false);
     }
@@ -188,11 +190,11 @@ export const MusicModule: React.FC<MusicModuleProps> = ({ currentStore }) => {
   const handleSaveTrack = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formTitle.trim()) {
-      alert('Track title is required.');
+      setFeedback({ type: 'error', message: 'Track title is required.' });
       return;
     }
     if (!formAudioFileUrl.trim() && !formAudioUrl.trim()) {
-      alert('Please upload an audio file or provide an external audio stream URL.');
+      setFeedback({ type: 'error', message: 'Please upload an audio file or provide an external audio stream URL.' });
       return;
     }
 
@@ -221,17 +223,18 @@ export const MusicModule: React.FC<MusicModuleProps> = ({ currentStore }) => {
       await loadData();
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      alert('Error saving track: ' + msg);
+      setFeedback({ type: 'error', message: 'Error saving track: ' + msg });
     } finally {
       setSubmittingForm(false);
     }
   };
 
-  const handleDelete = async (track: MusicTrack) => {
-    if (!confirm(`Are you sure you want to delete "${track.title}"?`)) return;
+  const handleConfirmDelete = async () => {
+    if (!deletingTrack) return;
     try {
-      await deleteMusicTrack(track.id);
-      setFeedback({ type: 'success', message: `Track "${track.title}" was removed.` });
+      await deleteMusicTrack(deletingTrack.id);
+      setFeedback({ type: 'success', message: `Track "${deletingTrack.title}" was removed.` });
+      setDeletingTrack(null);
       await loadData();
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -715,7 +718,7 @@ export const MusicModule: React.FC<MusicModuleProps> = ({ currentStore }) => {
                           </button>
 
                           <button
-                            onClick={() => handleDelete(track)}
+                            onClick={() => setDeletingTrack(track)}
                             style={{
                               padding: '5px 8px',
                               borderRadius: '6px',
@@ -974,6 +977,16 @@ export const MusicModule: React.FC<MusicModuleProps> = ({ currentStore }) => {
           </div>
         </div>
       )}
+
+      <ConfirmDeleteModal
+        isOpen={Boolean(deletingTrack)}
+        title="Delete Audio Track"
+        itemType="Music Track"
+        itemName={deletingTrack?.title || ''}
+        warningMessage="This permanently removes the track from your storefront ambient playlist."
+        onClose={() => setDeletingTrack(null)}
+        onConfirm={handleConfirmDelete}
+      />
     </div>
   );
 };

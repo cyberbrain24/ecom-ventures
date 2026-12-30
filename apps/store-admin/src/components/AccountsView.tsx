@@ -8,6 +8,7 @@ import {
   StorePayoutRecord,
 } from '../types/store';
 import { EmptyState } from './StoreStatusNotices';
+import { ConfirmDeleteModal } from './ConfirmDeleteModal';
 import {
   AccountsOverviewData,
   ProfitLossData,
@@ -51,6 +52,7 @@ export const AccountsView: React.FC<AccountsViewProps> = ({ currentStore }) => {
   const [expenseDate, setExpenseDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [expenseNotes, setExpenseNotes] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [deleteExpenseId, setDeleteExpenseId] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const loadData = async () => {
@@ -109,8 +111,14 @@ export const AccountsView: React.FC<AccountsViewProps> = ({ currentStore }) => {
     }
   };
 
-  const handleDeleteExpense = async (id: string) => {
-    if (!confirm('Are you sure you want to remove this expense record?')) return;
+  const handleDeleteExpense = (id: string) => {
+    setDeleteExpenseId(id);
+  };
+
+  const executeDeleteExpense = async () => {
+    const id = deleteExpenseId;
+    if (!id) return;
+    setDeleteExpenseId(null);
     try {
       await deleteExpense(id);
       setNotice({ type: 'success', text: 'Expense record deleted.' });
@@ -514,6 +522,15 @@ export const AccountsView: React.FC<AccountsViewProps> = ({ currentStore }) => {
           </div>
         </div>
       )}
+
+      <ConfirmDeleteModal
+        isOpen={deleteExpenseId !== null}
+        itemType="Expense Record"
+        itemName={deleteExpenseId ? `#${deleteExpenseId.slice(0, 8)}` : ''}
+        warningMessage="Are you sure you want to remove this expense record from the ledger?"
+        onClose={() => setDeleteExpenseId(null)}
+        onConfirm={() => void executeDeleteExpense()}
+      />
     </div>
   );
 };

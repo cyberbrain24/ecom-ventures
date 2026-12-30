@@ -121,139 +121,31 @@ export const MetaAdsModule: React.FC<MetaAdsModuleProps> = ({ currentStore }) =>
     loadAccounts();
   }, [loadDashboard, loadAccounts]);
 
-  // Fallback defaults matching wireframe
   const scorecard = dashboard?.scorecard || {
-    status: 'HEALTHY',
-    discrepancy_rate: 1.4,
-    storefront_orders: 1420,
-    tracked_touchpoints: 1402,
-    meta_capi_received: 1398,
-    intake_events: 48200,
+    status: 'UNKNOWN',
+    discrepancy_rate: 0,
+    storefront_orders: 0,
+    tracked_touchpoints: 0,
+    meta_capi_received: 0,
+    intake_events: 0,
     quarantined_events: 0,
   };
 
   const financials = dashboard?.financials || {
-    delivered_roas: 2.84,
-    net_contribution_bdt: 142650.00,
-    delivered_revenue_bdt: 384200.00,
-    delivered_orders_count: 268,
-    ad_spend_bdt: 135200.00,
-    ad_spend_usd: 1108.20,
-    cogs_bdt: 115260.00,
-    shipping_fees_bdt: 26800.00,
-    return_penalties_bdt: 8500.00,
+    delivered_roas: 0,
+    net_contribution_bdt: 0,
+    delivered_revenue_bdt: 0,
+    delivered_orders_count: 0,
+    ad_spend_bdt: 0,
+    ad_spend_usd: 0,
+    cogs_bdt: 0,
+    shipping_fees_bdt: 0,
+    return_penalties_bdt: 0,
   };
 
-  const campaigns: CampaignAttributionRow[] = dashboard?.campaigns && dashboard.campaigns.length > 0
-    ? dashboard.campaigns
-    : [
-        {
-          campaign_id: 'cmp_aw26_hero_01',
-          campaign_name: 'Acid-Wash Oversized Heavyweight Tee - Lookbook CBO',
-          ad_spend_usd: 480.00,
-          ad_spend_bdt: 58560.00,
-          attributed_placed_orders: 142,
-          placed_revenue_bdt: 245000.00,
-          delivered_orders: 128,
-          delivered_revenue_bdt: 218400.00,
-          delivery_rate: 90.1,
-          cogs_bdt: 65000.00,
-          courier_cost_bdt: 12000.00,
-          return_penalty_bdt: 2500.00,
-          net_ad_profit_bdt: 80340.00,
-          real_roas: 3.73,
-          is_unprofitable: false,
-        },
-        {
-          campaign_id: 'cmp_cargo_drop_02',
-          campaign_name: 'Multi-Pocket Technical Cargo Pants Drop ABO',
-          ad_spend_usd: 350.00,
-          ad_spend_bdt: 42700.00,
-          attributed_placed_orders: 86,
-          placed_revenue_bdt: 138000.00,
-          delivered_orders: 72,
-          delivered_revenue_bdt: 115200.00,
-          delivery_rate: 83.7,
-          cogs_bdt: 34000.00,
-          courier_cost_bdt: 7000.00,
-          return_penalty_bdt: 1800.00,
-          net_ad_profit_bdt: 29700.00,
-          real_roas: 2.70,
-          is_unprofitable: false,
-        },
-        {
-          campaign_id: 'cmp_retargeting_03',
-          campaign_name: 'Storefront DPA - Dynamic Product Catalog Retargeting',
-          ad_spend_usd: 278.20,
-          ad_spend_bdt: 33940.00,
-          attributed_placed_orders: 64,
-          placed_revenue_bdt: 58000.00,
-          delivered_orders: 68,
-          delivered_revenue_bdt: 50600.00,
-          delivery_rate: 94.4,
-          cogs_bdt: 15000.00,
-          courier_cost_bdt: 6000.00,
-          return_penalty_bdt: 1200.00,
-          net_ad_profit_bdt: -5540.00,
-          real_roas: 1.49,
-          is_unprofitable: true,
-        },
-        {
-          campaign_id: 'cmp_hoodie_test_04',
-          campaign_name: 'Thermal Fleece Boxy Hoodie Experimental Test ABO',
-          ad_spend_usd: 120.00,
-          ad_spend_bdt: 14640.00,
-          attributed_placed_orders: 12,
-          placed_revenue_bdt: 14000.00,
-          delivered_orders: 8,
-          delivered_revenue_bdt: 9600.00,
-          delivery_rate: 66.7,
-          cogs_bdt: 3200.00,
-          courier_cost_bdt: 800.00,
-          return_penalty_bdt: 400.00,
-          net_ad_profit_bdt: -9440.00,
-          real_roas: 0.65,
-          is_unprofitable: true,
-        },
-      ];
+  const campaigns: CampaignAttributionRow[] = dashboard?.campaigns || [];
 
-  const auditLogs: MetaCAPIAuditLogRow[] = dashboard?.audit_logs && dashboard.audit_logs.length > 0
-    ? dashboard.audit_logs
-    : [
-        {
-          id: 'log_1',
-          order_id: '#09842',
-          event_name: 'Purchase',
-          event_id: 'evt_purchase_9842_x81',
-          status: 'SUCCESS',
-          http_code: 200,
-          age_hours: 0.05,
-          is_age_quarantined: false,
-          dispatched_at: '2026-11-23T03:52:12Z',
-        },
-        {
-          id: 'log_2',
-          order_id: '#09841',
-          event_name: 'AddToCart',
-          event_id: 'evt_atc_9841_k12',
-          status: 'SUCCESS',
-          http_code: 200,
-          age_hours: 0.20,
-          is_age_quarantined: false,
-          dispatched_at: '2026-11-23T03:44:00Z',
-        },
-        {
-          id: 'log_3',
-          order_id: '#09838',
-          event_name: 'Purchase',
-          event_id: 'evt_purchase_9838_m31',
-          status: 'SKIPPED',
-          http_code: 400,
-          age_hours: 172.50,
-          is_age_quarantined: true,
-          dispatched_at: '2026-11-23T01:10:00Z',
-        },
-      ];
+  const auditLogs: MetaCAPIAuditLogRow[] = dashboard?.audit_logs || [];
 
   const filteredCampaigns = campaigns.filter((c) =>
     c.campaign_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -276,7 +168,7 @@ export const MetaAdsModule: React.FC<MetaAdsModuleProps> = ({ currentStore }) =>
       showToast('Account metrics and spend successfully synced.');
       await loadAccounts();
     } catch (err: any) {
-      alert(`Sync failed: ${err.message || err.detail}`);
+      setError(`Sync failed: ${err.message || err.detail}`);
     } finally {
       setSyncingAccountId(null);
     }
@@ -290,7 +182,7 @@ export const MetaAdsModule: React.FC<MetaAdsModuleProps> = ({ currentStore }) =>
       setDeletingAccount(null);
       await loadAccounts();
     } catch (err: any) {
-      alert(`Delete failed: ${err.message || err.detail}`);
+      setError(`Delete failed: ${err.message || err.detail}`);
     }
   };
 
@@ -307,7 +199,7 @@ export const MetaAdsModule: React.FC<MetaAdsModuleProps> = ({ currentStore }) =>
       });
       setExplorerResult(res);
     } catch (err: any) {
-      alert(`Explorer test failed: ${err.message || err.detail}`);
+      setError(`Explorer test failed: ${err.message || err.detail}`);
     } finally {
       setExplorerLoading(false);
     }

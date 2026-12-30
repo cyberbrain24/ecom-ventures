@@ -124,7 +124,7 @@ func (r *PostgresRepository) ListPosts(ctx context.Context, db *sql.DB, filter P
 	}
 	defer rows.Close()
 
-	var posts []*BlogPost
+	posts := make([]*BlogPost, 0)
 	for rows.Next() {
 		p, err := scanPost(rows)
 		if err != nil {
@@ -360,7 +360,7 @@ func (r *PostgresRepository) ListCategories(ctx context.Context, db *sql.DB, act
 	}
 	defer rows.Close()
 
-	var categories []*BlogCategory
+	categories := make([]*BlogCategory, 0)
 	for rows.Next() {
 		c := &BlogCategory{}
 		if err := rows.Scan(
@@ -492,7 +492,7 @@ func (r *PostgresRepository) ListSitemapItems(ctx context.Context, db *sql.DB) (
 	}
 	defer rows.Close()
 
-	var items []SitemapItem
+	items := make([]SitemapItem, 0)
 	for rows.Next() {
 		var slug string
 		var updated time.Time
@@ -560,7 +560,7 @@ func (r *PostgresRepository) getLinkedProducts(ctx context.Context, db *sql.DB, 
 	defer rows.Close()
 
 	var ids []string
-	var summaries []LinkedProductSummary
+	summaries := make([]LinkedProductSummary, 0)
 	for rows.Next() {
 		var s LinkedProductSummary
 		if err := rows.Scan(&s.ID, &s.Title, &s.Slug, &s.BasePrice, &s.FeaturedImage); err == nil {
@@ -615,7 +615,7 @@ func (r *PostgresRepository) getRelatedPosts(ctx context.Context, db *sql.DB, ex
 	}
 	defer rows.Close()
 
-	var related []RelatedPostSummary
+	related := make([]RelatedPostSummary, 0)
 	for rows.Next() {
 		var s RelatedPostSummary
 		if err := rows.Scan(

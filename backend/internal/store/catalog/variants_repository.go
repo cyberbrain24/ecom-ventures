@@ -208,7 +208,7 @@ func (r *SQLVariantsRepository) GetAttributeValuesByIDs(ctx context.Context, db 
 	}
 	defer rows.Close()
 
-	var list []storeModels.AttributeValue
+	list := make([]storeModels.AttributeValue, 0)
 	for rows.Next() {
 		var v storeModels.AttributeValue
 		if err := rows.Scan(&v.ID, &v.AttributeID, &v.Value, &v.DisplayValue, &v.ColorHex, &v.ImageURL, &v.SortOrder, &v.CreatedAt, &v.UpdatedAt); err != nil {
@@ -232,7 +232,7 @@ func (r *SQLVariantsRepository) GetAttributeValuesByAttributeID(ctx context.Cont
 	}
 	defer rows.Close()
 
-	var list []storeModels.AttributeValue
+	list := make([]storeModels.AttributeValue, 0)
 	for rows.Next() {
 		var v storeModels.AttributeValue
 		if err := rows.Scan(&v.ID, &v.AttributeID, &v.Value, &v.DisplayValue, &v.ColorHex, &v.ImageURL, &v.SortOrder, &v.CreatedAt, &v.UpdatedAt); err != nil {
@@ -394,7 +394,7 @@ func (r *SQLVariantsRepository) ListVariantsByProductID(ctx context.Context, db 
 	}
 	defer rows.Close()
 
-	var list []VariantDetailResponse
+	list := make([]VariantDetailResponse, 0)
 	for rows.Next() {
 		var id string
 		if err := rows.Scan(&id); err != nil {

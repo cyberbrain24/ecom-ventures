@@ -18,8 +18,7 @@ export interface InventoryMovementItem {
   id: string;
   variant_id: string;
   quantity_change: number;
-  quantity_before: number;
-  quantity_after: number;
+  balance_after: number;
   reason: string;
   reference_id?: string;
   notes?: string;

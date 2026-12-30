@@ -109,7 +109,7 @@ func (r *SQLRepository) ListGatewayConfigs(ctx context.Context, db *sql.DB) ([]G
 	}
 	defer rows.Close()
 
-	var list []GatewayConfig
+	list := make([]GatewayConfig, 0)
 	for rows.Next() {
 		var c GatewayConfig
 		if err := rows.Scan(

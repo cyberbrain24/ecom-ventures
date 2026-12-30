@@ -29,6 +29,7 @@ import {
   fetchStoreStaffMembers,
   createTaskCategory,
 } from '../lib/tasks-api';
+import { ConfirmDeleteModal } from './ConfirmDeleteModal';
 
 interface TasksWorkstationProps {
   currentStore: StoreBrand;
@@ -73,6 +74,7 @@ export const TasksWorkstation: React.FC<TasksWorkstationProps> = ({
 
   // Active Task for Edit / Complete
   const [targetTask, setTargetTask] = useState<StoreTask | null>(null);
+  const [deleteTaskTarget, setDeleteTaskTarget] = useState<StoreTask | null>(null);
 
   // Form states
   const [formTitle, setFormTitle] = useState<string>('');
@@ -243,11 +245,11 @@ export const TasksWorkstation: React.FC<TasksWorkstationProps> = ({
   const handleSaveCreateTask = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formTitle.trim()) {
-      alert('Task title is required.');
+      setFeedback({ type: 'error', message: 'Task title is required.' });
       return;
     }
     if (!formAssigneeId) {
-      alert('Assignee staff member is required.');
+      setFeedback({ type: 'error', message: 'Assignee staff member is required.' });
       return;
     }
 
@@ -264,7 +266,7 @@ export const TasksWorkstation: React.FC<TasksWorkstationProps> = ({
       await loadWorkstationData();
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      alert('Failed to create task: ' + msg);
+      setFeedback({ type: 'error', message: 'Failed to create task: ' + msg });
     } finally {
       setSubmittingForm(false);
     }
@@ -274,7 +276,7 @@ export const TasksWorkstation: React.FC<TasksWorkstationProps> = ({
     e.preventDefault();
     if (!targetTask) return;
     if (!formTitle.trim()) {
-      alert('Task title is required.');
+      setFeedback({ type: 'error', message: 'Task title is required.' });
       return;
     }
 
@@ -291,7 +293,7 @@ export const TasksWorkstation: React.FC<TasksWorkstationProps> = ({
       await loadWorkstationData();
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      alert('Failed to update task: ' + msg);
+      setFeedback({ type: 'error', message: 'Failed to update task: ' + msg });
     } finally {
       setSubmittingForm(false);
     }
@@ -301,7 +303,7 @@ export const TasksWorkstation: React.FC<TasksWorkstationProps> = ({
     e.preventDefault();
     if (!targetTask) return;
     if (!formCompletionComment.trim()) {
-      alert('Completion comment / proof note is required for internal accountability.');
+      setFeedback({ type: 'error', message: 'Completion comment / proof note is required for internal accountability.' });
       return;
     }
 
@@ -318,14 +320,20 @@ export const TasksWorkstation: React.FC<TasksWorkstationProps> = ({
       await loadWorkstationData();
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      alert('Failed to complete task: ' + msg);
+      setFeedback({ type: 'error', message: 'Failed to complete task: ' + msg });
     } finally {
       setSubmittingForm(false);
     }
   };
 
-  const handleDeleteTask = async (task: StoreTask) => {
-    if (!confirm(`Are you sure you want to permanently delete task "${task.title}"?`)) return;
+  const handleDeleteTask = (task: StoreTask) => {
+    setDeleteTaskTarget(task);
+  };
+
+  const executeDeleteTask = async () => {
+    const task = deleteTaskTarget;
+    if (!task) return;
+    setDeleteTaskTarget(null);
     try {
       await deleteStoreTask(task.id);
       setFeedback({ type: 'success', message: `Task "${task.title}" deleted.` });
@@ -355,7 +363,7 @@ export const TasksWorkstation: React.FC<TasksWorkstationProps> = ({
   const handleCreateCategory = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newCategoryName.trim()) {
-      alert('Category name is required.');
+      setFeedback({ type: 'error', message: 'Category name is required.' });
       return;
     }
     setSubmittingForm(true);
@@ -371,7 +379,7 @@ export const TasksWorkstation: React.FC<TasksWorkstationProps> = ({
       setCategories(updatedCats);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      alert('Failed to create category: ' + msg);
+      setFeedback({ type: 'error', message: 'Failed to create category: ' + msg });
     } finally {
       setSubmittingForm(false);
     }
@@ -1586,6 +1594,15 @@ export const TasksWorkstation: React.FC<TasksWorkstationProps> = ({
           </div>
         </div>
       )}
+
+      <ConfirmDeleteModal
+        isOpen={deleteTaskTarget !== null}
+        itemType="Task"
+        itemName={deleteTaskTarget?.title ?? ''}
+        warningMessage="Are you sure you want to permanently delete this task record?"
+        onClose={() => setDeleteTaskTarget(null)}
+        onConfirm={() => void executeDeleteTask()}
+      />
     </div>
   );
 };

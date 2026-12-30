@@ -110,7 +110,7 @@ func (s *Service) ListThemes(ctx context.Context) ([]ThemeSummaryResponse, error
 	}
 	defer rows.Close()
 
-	var results []ThemeSummaryResponse
+	results := make([]ThemeSummaryResponse, 0)
 	for rows.Next() {
 		var item ThemeSummaryResponse
 		if err := rows.Scan(

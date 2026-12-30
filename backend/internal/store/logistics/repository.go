@@ -92,7 +92,7 @@ func (r *SQLRepository) ListCourierConfigs(ctx context.Context, db *sql.DB) ([]C
 	}
 	defer rows.Close()
 
-	var list []CourierConfig
+	list := make([]CourierConfig, 0)
 	for rows.Next() {
 		var c CourierConfig
 		if err := rows.Scan(

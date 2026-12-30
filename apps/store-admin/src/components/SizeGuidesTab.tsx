@@ -345,7 +345,7 @@ export const SizeGuidesTab: React.FC<SizeGuidesTabProps> = ({ items, busy, onSav
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Acid-Wash Oversized Heavyweight Tees Fit Guide"
+                  placeholder="e.g. Standard Apparel or Equipment Dimensions Guide"
                   value={templateName}
                   onChange={(e) => setTemplateName(e.target.value)}
                   className="form-input"

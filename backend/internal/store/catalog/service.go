@@ -609,7 +609,7 @@ func GenerateSlug(input string) string {
 
 // buildCategoryTree recursively constructs hierarchical category trees.
 func buildCategoryTree(categories []storeModels.Category, parentID *string) []CategoryTreeNode {
-	var nodes []CategoryTreeNode
+	nodes := make([]CategoryTreeNode, 0)
 	for _, c := range categories {
 		if (c.ParentID == nil && parentID == nil) || (c.ParentID != nil && parentID != nil && *c.ParentID == *parentID) {
 			childID := c.ID

@@ -53,7 +53,7 @@ func (g *CartesianGenerator) BuildVariantProposals(
 	basePrice float64,
 	combinations [][]storeModels.AttributeValue,
 ) []GeneratedVariantProposal {
-	var proposals []GeneratedVariantProposal
+	proposals := make([]GeneratedVariantProposal, 0)
 
 	cleanBaseSKU := strings.ToUpper(strings.TrimSpace(baseSKU))
 	if cleanBaseSKU == "" {

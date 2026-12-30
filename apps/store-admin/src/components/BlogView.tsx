@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Plus, Trash2, FileText, FolderPlus, Eye, Globe } from 'lucide-react';
 import { StoreBlogCategory, StoreBlogPost, StoreBrand } from '../types/store';
 import { EmptyState } from './StoreStatusNotices';
+import { ConfirmDeleteModal } from './ConfirmDeleteModal';
 import {
   createBlogCategory,
   createBlogPost,
@@ -22,6 +23,7 @@ export const BlogView: React.FC<BlogViewProps> = ({ currentStore }) => {
   const [posts, setPosts] = useState<StoreBlogPost[]>([]);
   const [categories, setCategories] = useState<StoreBlogCategory[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [deleteTarget, setDeleteTarget] = useState<{ kind: 'post' | 'category'; id: string } | null>(null);
 
   // Post Modal State
   const [isPostModalOpen, setIsPostModalOpen] = useState(false);
@@ -93,15 +95,8 @@ export const BlogView: React.FC<BlogViewProps> = ({ currentStore }) => {
     }
   };
 
-  const handleDeletePost = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this article?')) return;
-    try {
-      await deleteBlogPost(id);
-      setNotice({ type: 'success', text: 'Article deleted.' });
-      await loadData();
-    } catch (err: any) {
-      setNotice({ type: 'error', text: err?.message || 'Failed to delete post.' });
-    }
+  const handleDeletePost = (id: string) => {
+    setDeleteTarget({ kind: 'post', id });
   };
 
   const handleCreateCategory = async (e: React.FormEvent) => {
@@ -129,14 +124,25 @@ export const BlogView: React.FC<BlogViewProps> = ({ currentStore }) => {
     }
   };
 
-  const handleDeleteCategory = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this category?')) return;
+  const handleDeleteCategory = (id: string) => {
+    setDeleteTarget({ kind: 'category', id });
+  };
+
+  const executeDelete = async () => {
+    const target = deleteTarget;
+    if (!target) return;
+    setDeleteTarget(null);
     try {
-      await deleteBlogCategory(id);
-      setNotice({ type: 'success', text: 'Category deleted.' });
+      if (target.kind === 'post') {
+        await deleteBlogPost(target.id);
+        setNotice({ type: 'success', text: 'Article deleted.' });
+      } else {
+        await deleteBlogCategory(target.id);
+        setNotice({ type: 'success', text: 'Category deleted.' });
+      }
       await loadData();
     } catch (err: any) {
-      setNotice({ type: 'error', text: err?.message || 'Failed to delete category.' });
+      setNotice({ type: 'error', text: err?.message || `Failed to delete ${target.kind}.` });
     }
   };
 
@@ -449,6 +455,15 @@ export const BlogView: React.FC<BlogViewProps> = ({ currentStore }) => {
           </div>
         </div>
       )}
+
+      <ConfirmDeleteModal
+        isOpen={deleteTarget !== null}
+        itemType={deleteTarget?.kind === 'category' ? 'Blog Category' : 'Blog Article'}
+        itemName={deleteTarget ? `#${deleteTarget.id.slice(0, 8)}` : ''}
+        warningMessage="Are you sure you want to permanently delete this record?"
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={() => void executeDelete()}
+      />
     </div>
   );
 };

@@ -104,13 +104,21 @@ export const OrdersView: React.FC<OrdersViewProps> = ({ currentStore }) => {
 
   // Dispatching state
   const [dispatchingId, setDispatchingId] = useState<string | null>(null);
+  const [steadfastTarget, setSteadfastTarget] = useState<StoreOrder | null>(null);
 
   // Action feedback toast
   const [actionSuccess, setActionSuccess] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
+    setActionError(null);
     setActionSuccess(msg);
     setTimeout(() => setActionSuccess(null), 4000);
+  };
+
+  const showError = (msg: string) => {
+    setActionSuccess(null);
+    setActionError(msg);
   };
 
   // Load Orders with filter and search
@@ -164,7 +172,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({ currentStore }) => {
         setSelectedOrder((prev) => (prev ? { ...prev, status: newStatus } : null));
       }
     } catch (err: any) {
-      alert(err.detail || err.message || 'Failed to update order status');
+      showError(err.detail || err.message || 'Failed to update order status');
     } finally {
       setUpdatingStatusId(null);
     }
@@ -181,24 +189,28 @@ export const OrdersView: React.FC<OrdersViewProps> = ({ currentStore }) => {
       setNoteInputs((prev) => ({ ...prev, [orderId]: '' }));
       await loadOrders();
     } catch (err: any) {
-      alert(err.detail || err.message || 'Failed to record call note');
+      showError(err.detail || err.message || 'Failed to record call note');
     } finally {
       setSubmittingNoteId(null);
     }
   };
 
   // Handle Courier Dispatch (Steadfast API)
-  const handleShipSteadfast = async (order: StoreOrder) => {
-    if (!confirm(`Book and ship parcel for Order #${order.orderNumber} via Steadfast Courier API?`)) {
-      return;
-    }
+  const handleShipSteadfast = (order: StoreOrder) => {
+    setSteadfastTarget(order);
+  };
+
+  const executeShipSteadfast = async () => {
+    const order = steadfastTarget;
+    if (!order) return;
+    setSteadfastTarget(null);
     try {
       setDispatchingId(order.id);
       const res = await dispatchOrderCourier(order.id, 'STEADFAST');
       showToast(`Consignment booked: ${res?.tracking_number || res?.consignment_id || 'OK'}`);
       await loadOrders();
     } catch (err: any) {
-      alert(err.detail || err.message || 'Steadfast booking failed. Please verify API settings.');
+      showError(err.detail || err.message || 'Steadfast booking failed. Please verify API settings.');
     } finally {
       setDispatchingId(null);
     }
@@ -208,7 +220,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({ currentStore }) => {
   const handlePrintInvoice = (order: StoreOrder) => {
     const printWindow = window.open('', '_blank', 'width=800,height=900');
     if (!printWindow) {
-      alert('Pop-up blocked. Please allow popups to print invoices.');
+      showError('Pop-up blocked. Please allow popups to print invoices.');
       return;
     }
     const html = `
@@ -390,6 +402,14 @@ export const OrdersView: React.FC<OrdersViewProps> = ({ currentStore }) => {
           </button>
         </div>
       </div>
+
+      {/* Error Notification Banner */}
+      {actionError && (
+        <div className="notice notice-error" role="alert" style={{ marginBottom: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span>{actionError}</span>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => setActionError(null)}>Dismiss</button>
+        </div>
+      )}
 
       {/* Success Notification Banner */}
       {actionSuccess && (
@@ -1185,6 +1205,26 @@ export const OrdersView: React.FC<OrdersViewProps> = ({ currentStore }) => {
               >
                 <Truck size={14} />
                 <span>Ship Steadfast</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Branded Steadfast Courier Dispatch Confirmation Modal */}
+      {steadfastTarget && (
+        <div className="modal-overlay" role="dialog" aria-modal="true" style={{ zIndex: 1000 }}>
+          <div className="modal-content" style={{ maxWidth: '420px', background: '#ffffff' }}>
+            <div className="modal-header">
+              <h3 style={{ margin: 0 }}>Confirm Steadfast Booking</h3>
+            </div>
+            <p style={{ fontSize: '0.84rem', marginTop: 0 }}>
+              Book and ship parcel for Order <strong>#{steadfastTarget.orderNumber}</strong> via Steadfast Courier API?
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setSteadfastTarget(null)}>Cancel</button>
+              <button type="button" className="btn btn-primary btn-sm" onClick={() => void executeShipSteadfast()}>
+                Book &amp; Ship
               </button>
             </div>
           </div>

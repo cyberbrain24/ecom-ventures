@@ -3,6 +3,7 @@ import { GripVertical, ImageOff, Eye, Pencil, StarOff, ArrowUp, ArrowDown } from
 import { CatalogProduct } from '../lib/catalog-api';
 import { formatMoney } from '../lib/format';
 import { EmptyState } from './StoreStatusNotices';
+import { ConfirmDeleteModal } from './ConfirmDeleteModal';
 
 interface FeaturedProductsTabProps {
   featured: CatalogProduct[];
@@ -37,6 +38,7 @@ export const FeaturedProductsTab: React.FC<FeaturedProductsTabProps> = ({
 }) => {
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [overIndex, setOverIndex] = useState<number | null>(null);
+  const [unfeaturingProduct, setUnfeaturingProduct] = useState<CatalogProduct | null>(null);
 
   if (featured.length === 0) {
     return (
@@ -450,11 +452,7 @@ export const FeaturedProductsTab: React.FC<FeaturedProductsTabProps> = ({
                   type="button"
                   title="Remove from Homepage Featured Sequence"
                   disabled={busy}
-                  onClick={() => {
-                    if (window.confirm(`Remove "${product.title}" from the featured homepage sequence?`)) {
-                      onUnfeature(product);
-                    }
-                  }}
+                  onClick={() => setUnfeaturingProduct(product)}
                   style={{
                     padding: '8px 0',
                     border: 'none',
@@ -477,6 +475,21 @@ export const FeaturedProductsTab: React.FC<FeaturedProductsTabProps> = ({
           );
         })}
       </div>
+      <ConfirmDeleteModal
+        isOpen={Boolean(unfeaturingProduct)}
+        title="Remove from Featured"
+        itemType="Featured Product"
+        itemName={unfeaturingProduct?.title || ''}
+        warningMessage="This removes the product from the homepage featured sequence. The product itself will remain in your catalog."
+        confirmButtonText="Remove from Featured"
+        onClose={() => setUnfeaturingProduct(null)}
+        onConfirm={() => {
+          if (unfeaturingProduct) {
+            onUnfeature(unfeaturingProduct);
+            setUnfeaturingProduct(null);
+          }
+        }}
+      />
     </div>
   );
 };

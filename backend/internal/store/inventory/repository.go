@@ -377,7 +377,7 @@ func (r *SQLRepository) ListInventory(ctx context.Context, db *sql.DB, filter *I
 	}
 	defer rows.Close()
 
-	var list []InventoryItemSummary
+	list := make([]InventoryItemSummary, 0)
 	for rows.Next() {
 		var item InventoryItemSummary
 		if err := rows.Scan(

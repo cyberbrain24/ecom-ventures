@@ -552,7 +552,7 @@ export const ProductUploadModal: React.FC<ProductUploadModalProps> = ({
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Acid-Wash Oversized Heavy Tee"
+                      placeholder="e.g. Wireless Mechanical Keyboard"
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       className="form-input"
@@ -564,7 +564,7 @@ export const ProductUploadModal: React.FC<ProductUploadModalProps> = ({
                     </label>
                     <input
                       type="text"
-                      placeholder="e.g. PP-TEE-ACID-BLK"
+                      placeholder="e.g. SKU-PRD-001"
                       value={sku}
                       onChange={(e) => setSku(e.target.value)}
                       className="form-input mono"
@@ -1005,7 +1005,7 @@ export const ProductUploadModal: React.FC<ProductUploadModalProps> = ({
                       <label className="form-label" style={{ fontSize: '0.75rem', fontWeight: 700 }}>SEO Meta Title</label>
                       <input
                         type="text"
-                        placeholder="e.g. Acid-Wash Oversized Heavy Tee | Poshplex"
+                        placeholder="e.g. Wireless Mechanical Keyboard | Store Name"
                         value={seo.metaTitle}
                         onChange={(e) => setSeo((prev) => ({ ...prev, metaTitle: e.target.value }))}
                         className="form-input"

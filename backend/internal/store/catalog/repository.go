@@ -112,7 +112,7 @@ func (r *Repository) ListCategories(ctx context.Context, db *sql.DB) ([]storeMod
 	}
 	defer rows.Close()
 
-	var categories []storeModels.Category
+	categories := make([]storeModels.Category, 0)
 	for rows.Next() {
 		var c storeModels.Category
 		if err := rows.Scan(
@@ -343,7 +343,7 @@ func (r *Repository) ListProducts(ctx context.Context, db *sql.DB, params Produc
 	}
 	defer rows.Close()
 
-	var products []storeModels.Product
+	products := make([]storeModels.Product, 0)
 	for rows.Next() {
 		var p storeModels.Product
 		if err := rows.Scan(
@@ -585,7 +585,7 @@ func (r *Repository) ListProductImages(ctx context.Context, db *sql.DB, productI
 	}
 	defer rows.Close()
 
-	var images []storeModels.ProductImage
+	images := make([]storeModels.ProductImage, 0)
 	for rows.Next() {
 		var img storeModels.ProductImage
 		if err := rows.Scan(

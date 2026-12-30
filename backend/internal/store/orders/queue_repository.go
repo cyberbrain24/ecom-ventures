@@ -169,7 +169,7 @@ func (r *SQLRepository) GetFulfillmentQueue(ctx context.Context, db *sql.DB, pag
 	defer rows.Close()
 
 	now := time.Now()
-	var items []FulfillmentQueueItem
+	items := make([]FulfillmentQueueItem, 0)
 	for rows.Next() {
 		var o storeModels.Order
 		var customerID, customerEmail, customerPhone sql.NullString

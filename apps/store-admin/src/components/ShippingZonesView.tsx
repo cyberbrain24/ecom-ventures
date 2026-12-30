@@ -70,7 +70,9 @@ export const ShippingZonesView: React.FC<ShippingZonesViewProps> = ({ currentSto
 
   // General Notification
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
   const showToast = (msg: string) => {
+    setActionError(null);
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3500);
   };
@@ -151,7 +153,7 @@ export const ShippingZonesView: React.FC<ShippingZonesViewProps> = ({ currentSto
       await loadDistricts();
       await loadThanas();
     } catch (err) {
-      alert(`Could not save district: ${describeError(err)}`);
+      setActionError(`Could not save district: ${describeError(err)}`);
     } finally {
       setDistrictSubmitting(false);
     }
@@ -166,7 +168,7 @@ export const ShippingZonesView: React.FC<ShippingZonesViewProps> = ({ currentSto
       await loadDistricts();
       await loadThanas();
     } catch (err) {
-      alert(`Could not delete district: ${describeError(err)}`);
+      setActionError(`Could not delete district: ${describeError(err)}`);
     }
   };
 
@@ -213,7 +215,7 @@ export const ShippingZonesView: React.FC<ShippingZonesViewProps> = ({ currentSto
       await loadThanas();
       await loadDistricts();
     } catch (err) {
-      alert(`Could not save thana: ${describeError(err)}`);
+      setActionError(`Could not save thana: ${describeError(err)}`);
     } finally {
       setThanaSubmitting(false);
     }
@@ -228,7 +230,7 @@ export const ShippingZonesView: React.FC<ShippingZonesViewProps> = ({ currentSto
       await loadThanas();
       await loadDistricts();
     } catch (err) {
-      alert(`Could not delete thana: ${describeError(err)}`);
+      setActionError(`Could not delete thana: ${describeError(err)}`);
     }
   };
 
@@ -324,6 +326,38 @@ export const ShippingZonesView: React.FC<ShippingZonesViewProps> = ({ currentSto
           </div>
         </div>
       </div>
+
+      {/* Action Error Notification */}
+      {actionError && (
+        <div
+          style={{
+            background: '#fef2f2',
+            border: '1px solid #fecaca',
+            color: '#991b1b',
+            padding: '10px 14px',
+            borderRadius: '6px',
+            marginBottom: '14px',
+            fontSize: '0.82rem',
+            fontWeight: 600,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '8px',
+          }}
+        >
+          <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <XCircle size={15} color="#dc2626" />
+            <span>{actionError}</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => setActionError(null)}
+            style={{ background: 'transparent', border: 'none', color: '#991b1b', cursor: 'pointer', fontWeight: 700 }}
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {/* Toast Notification */}
       {toastMessage && (

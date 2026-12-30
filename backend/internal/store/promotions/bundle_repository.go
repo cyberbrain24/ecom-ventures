@@ -89,7 +89,7 @@ func (r *SQLRepository) ListBundleTiers(ctx context.Context, db *sql.DB, activeO
 	}
 	defer rows.Close()
 
-	var tiers []BundleTier
+	tiers := make([]BundleTier, 0)
 	for rows.Next() {
 		var t BundleTier
 		var perksRaw []byte

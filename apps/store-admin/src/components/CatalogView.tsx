@@ -102,6 +102,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ currentStore }) => {
   const [activeTab, setActiveTab] = useState<CatalogTab>('products');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const [selectedProductIds, setSelectedProductIds] = useState<Set<string>>(new Set());
+  const [confirmBulkDelete, setConfirmBulkDelete] = useState(false);
   const [data, setData] = useState<CatalogData | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -460,9 +461,13 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ currentStore }) => {
     }
   };
 
-  const handleBulkDelete = async () => {
+  const handleBulkDelete = () => {
     if (selectedProductIds.size === 0) return;
-    if (!window.confirm(`Are you sure you want to delete ${selectedProductIds.size} selected drops?`)) return;
+    setConfirmBulkDelete(true);
+  };
+
+  const executeBulkDelete = async () => {
+    setConfirmBulkDelete(false);
     setSaving(true);
     setActionError(null);
     try {
@@ -1572,6 +1577,17 @@ export const CatalogView: React.FC<CatalogViewProps> = ({ currentStore }) => {
             setData((d) => (d ? { ...d, attributes } : d));
             setDeleteAttributeTarget(null);
           }}
+        />
+      )}
+      {/* CONFIRM BULK DELETE PRODUCTS MODAL */}
+      {confirmBulkDelete && (
+        <ConfirmDeleteModal
+          isOpen={true}
+          itemName={`${selectedProductIds.size} selected product(s)`}
+          itemType="Products"
+          warningMessage="This will permanently delete all selected products and their variants."
+          onClose={() => setConfirmBulkDelete(false)}
+          onConfirm={() => void executeBulkDelete()}
         />
       )}
     </div>

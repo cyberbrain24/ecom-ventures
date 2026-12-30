@@ -450,7 +450,7 @@ func (s *Service) ListPublicGateways(ctx context.Context) ([]PublicGatewayInfo, 
 		},
 	}
 
-	var results []PublicGatewayInfo
+	results := make([]PublicGatewayInfo, 0)
 	hasDefault := false
 
 	for _, c := range configs {

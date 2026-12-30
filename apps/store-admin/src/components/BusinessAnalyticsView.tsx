@@ -155,7 +155,7 @@ export const BusinessAnalyticsView: React.FC<BusinessAnalyticsViewProps> = ({ cu
       await loadSubQueueOrders(subTab);
       await loadDiagnostics();
     } catch (err: any) {
-      alert(err.detail || err.message || 'Failed to update blocker');
+      setError(err.detail || err.message || 'Failed to update blocker');
     }
   };
 
@@ -167,7 +167,7 @@ export const BusinessAnalyticsView: React.FC<BusinessAnalyticsViewProps> = ({ cu
       await loadSubQueueOrders(subTab);
       await loadDiagnostics();
     } catch (err: any) {
-      alert(err.detail || err.message || 'Failed to update cancellation cause');
+      setError(err.detail || err.message || 'Failed to update cancellation cause');
     }
   };
 
@@ -203,85 +203,33 @@ export const BusinessAnalyticsView: React.FC<BusinessAnalyticsViewProps> = ({ cu
       await loadDiagnostics();
       await loadSubQueueOrders(subTab);
     } catch (err: any) {
-      alert(err.detail || err.message || 'Failed to execute partial split');
+      setError(err.detail || err.message || 'Failed to execute partial split');
     } finally {
       setIsSubmittingSplit(false);
     }
   };
 
-  // Mock data fallback if diagnostics are empty
+  // Safe empty defaults (zero fake/mock data on real stores)
   const aging = diagnostics?.aging_summary || {
-    total_delayed_count: 28,
-    aging_24_to_48h_count: 16,
-    aging_48_to_72h_count: 8,
-    critical_over_72h_count: 4,
-    blocker_counts: {
-      'Printing Press Re-run': 12,
-      'Awaiting Studio Restock': 6,
-      'Customer Phone Busy': 4,
-      'Size Exchange Request': 3,
-      'Untagged Blocker': 3,
-    },
+    total_delayed_count: 0,
+    aging_24_to_48h_count: 0,
+    aging_48_to_72h_count: 0,
+    critical_over_72h_count: 0,
+    blocker_counts: {},
   };
 
   const cancels = diagnostics?.cancellation_summary || {
-    pre_dispatch_count: 14,
-    post_dispatch_count: 9,
-    pre_dispatch_causes: {
-      'Found Cheaper Elsewhere': 7,
-      'Placed by Mistake': 4,
-      'Delivery Fee Too High': 2,
-      'Changed Mind': 1,
-    },
-    post_dispatch_causes: {
-      'Customer Refused COD': 5,
-      'Courier Delayed Transit': 3,
-      'Customer Unreachable': 1,
-    },
-    top_pre_reason: 'Found Cheaper Elsewhere',
-    friction_rate: 3.2,
+    pre_dispatch_count: 0,
+    post_dispatch_count: 0,
+    pre_dispatch_causes: {},
+    post_dispatch_causes: {},
+    top_pre_reason: '—',
+    friction_rate: 0,
   };
 
-  const rdMatrix: CatalogRDMatrixItem[] = (diagnostics?.catalog_rd_matrix && diagnostics.catalog_rd_matrix.length > 0)
+  const rdMatrix: CatalogRDMatrixItem[] = Array.isArray(diagnostics?.catalog_rd_matrix)
     ? diagnostics.catalog_rd_matrix
-    : [
-        {
-          variant_id: 'v1',
-          sku: 'PP-TEE-ACID-BLK',
-          product_title: 'Acid-Wash Oversized Heavy Tee',
-          variant_title: 'Vintage Acid / XL',
-          returned_quantity: 18,
-          primary_root_cause: 'Sizing Too Loose',
-          reason_breakdown: { 'Sizing Too Loose': 14, 'Fabric GSM Thinner': 4 },
-        },
-        {
-          variant_id: 'v2',
-          sku: 'PP-CRG-WIDE-KHK',
-          product_title: 'Relaxed Wide-Leg Cargo Pants',
-          variant_title: 'Khaki Stone / 32',
-          returned_quantity: 12,
-          primary_root_cause: 'Waist Rise Tight',
-          reason_breakdown: { 'Waist Rise Tight': 9, 'Shoulder Drop Mismatch': 3 },
-        },
-        {
-          variant_id: 'v3',
-          sku: 'PP-HOD-FLC-GRY',
-          product_title: 'Boxy Drop-Shoulder Fleece Hoodie',
-          variant_title: 'Heather Charcoal / L',
-          returned_quantity: 9,
-          primary_root_cause: 'Fabric GSM Thinner',
-          reason_breakdown: { 'Fabric GSM Thinner': 7, 'Color Discrepancy': 2 },
-        },
-        {
-          variant_id: 'v4',
-          sku: 'PP-DNM-WSH-BLU',
-          product_title: 'Acid-Wash Street Denim Jeans',
-          variant_title: 'Washed Indigo / 34',
-          returned_quantity: 7,
-          primary_root_cause: 'Inseam Length Long',
-          reason_breakdown: { 'Inseam Length Long': 5, 'Sizing Too Tight': 2 },
-        },
-      ];
+    : [];
 
   return (
     <div style={{ paddingBottom: '50px' }}>
@@ -564,7 +512,7 @@ export const BusinessAnalyticsView: React.FC<BusinessAnalyticsViewProps> = ({ cu
                           </td>
                           <td>
                             <button
-                              onClick={() => alert(`Reviewing pattern notes for ${it.sku}: primary feedback: "${it.primary_root_cause}"`)}
+                              onClick={() => showToast(`Pattern notes for ${it.sku}: "${it.primary_root_cause}"`)}
                               className="btn btn-sm btn-secondary"
                               style={{ fontSize: '0.72rem', padding: '3px 8px' }}
                             >
@@ -834,7 +782,7 @@ export const BusinessAnalyticsView: React.FC<BusinessAnalyticsViewProps> = ({ cu
                         </td>
                         <td style={{ textAlign: 'right' }}>
                           <button
-                            onClick={() => alert(`Reviewing pattern notes for ${it.sku}: primary feedback: "${it.primary_root_cause}"`)}
+                            onClick={() => showToast(`Pattern notes for ${it.sku}: "${it.primary_root_cause}"`)}
                             className="btn btn-sm btn-secondary"
                             style={{ fontSize: '0.72rem' }}
                           >

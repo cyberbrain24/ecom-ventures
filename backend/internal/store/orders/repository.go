@@ -238,7 +238,7 @@ func (r *SQLRepository) GetOrderByID(ctx context.Context, db *sql.DB, id string)
 	}
 	defer sRows.Close()
 
-	var shipments []storeModels.OrderShipment
+	shipments := make([]storeModels.OrderShipment, 0)
 	for sRows.Next() {
 		var s storeModels.OrderShipment
 		var trackingNumber, trackingURL, sNotes sql.NullString
@@ -274,7 +274,7 @@ func (r *SQLRepository) GetOrderByID(ctx context.Context, db *sql.DB, id string)
 	}
 	defer pRows.Close()
 
-	var payments []storeModels.PaymentTransaction
+	payments := make([]storeModels.PaymentTransaction, 0)
 	for pRows.Next() {
 		var p storeModels.PaymentTransaction
 		var rawResp sql.NullString
@@ -303,7 +303,7 @@ func (r *SQLRepository) GetOrderByID(ctx context.Context, db *sql.DB, id string)
 	}
 	defer hRows.Close()
 
-	var history []storeModels.OrderStatusHistory
+	history := make([]storeModels.OrderStatusHistory, 0)
 	for hRows.Next() {
 		var h storeModels.OrderStatusHistory
 		var oldSt, notesStr sql.NullString
@@ -352,7 +352,7 @@ func (r *SQLRepository) GetOrderItems(ctx context.Context, db *sql.DB, orderID s
 	}
 	defer rows.Close()
 
-	var items []storeModels.OrderItem
+	items := make([]storeModels.OrderItem, 0)
 	for rows.Next() {
 		var it storeModels.OrderItem
 		var prodTitle, varTitle, sku, imgURL, itemStatus, returnReason sql.NullString
@@ -463,7 +463,7 @@ func (r *SQLRepository) ListOrders(ctx context.Context, db *sql.DB, filter *Orde
 	}
 	defer rows.Close()
 
-	var ordersList []storeModels.Order
+	ordersList := make([]storeModels.Order, 0)
 	for rows.Next() {
 		var o storeModels.Order
 		var customerID, customerEmail, customerPhone sql.NullString
