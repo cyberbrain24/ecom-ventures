@@ -475,3 +475,18 @@ export async function postStaffPortalMessage(
     body: JSON.stringify({ body }),
   });
 }
+
+export async function createProjectHandoverSLA(
+  projectId: string,
+  payload: {
+    handover_date?: string;
+    included_visits?: number;
+    response_sla_hours?: number;
+    notes?: string;
+  }
+): Promise<{ contract: { id: string; contract_number: string; start_date: string; end_date: string } }> {
+  return authorizedRequest(`/services/projects/${encodeURIComponent(projectId)}/handover-sla`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
