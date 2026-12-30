@@ -3,7 +3,8 @@
  * status filtering, paginated data grid, wizard launch modal, and deep-inspection drawer.
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { StoreTable } from '../components/stores/StoreTable';
 import { StoreCreatorWizard } from '../components/stores/StoreCreatorWizard';
 import { StoreDetailDrawer } from '../components/stores/StoreDetailDrawer';
@@ -27,15 +28,11 @@ interface StoresPageProps {
  * @returns The store portfolio page
  */
 export const StoresPage: React.FC<StoresPageProps> = ({ initialCreating = false }) => {
-  const [stores, setStores] = useState<StoreSummary[]>([]);
-  const [total, setTotal] = useState<number | null>(null);
-  const [activeTotal, setActiveTotal] = useState<number | null>(null);
-  const [provisioningTotal, setProvisioningTotal] = useState<number | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [dataError, setDataError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
 
   // Filter & Search states
   const [search, setSearch] = useState('');
+  const [submittedSearch, setSubmittedSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -47,14 +44,13 @@ export const StoresPage: React.FC<StoresPageProps> = ({ initialCreating = false 
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
-  const fetchStores = async (): Promise<void> => {
-    setIsLoading(true);
-    setDataError(null);
-    try {
+  const storesQuery = useQuery({
+    queryKey: ['platform', 'stores', { page: currentPage, status: statusFilter, search: submittedSearch }],
+    queryFn: async () => {
       const params = new URLSearchParams();
       params.append('page', currentPage.toString());
       params.append('limit', '10');
-      if (search) params.append('search', search);
+      if (submittedSearch) params.append('search', submittedSearch);
       if (statusFilter) params.append('status', statusFilter);
 
       const res = await api.get<PaginatedStoresResponse>(`/platform/stores?${params.toString()}`);
@@ -62,51 +58,43 @@ export const StoresPage: React.FC<StoresPageProps> = ({ initialCreating = false 
       if (typeof pageTotal !== 'number') {
         throw new Error('The server did not return a store total.');
       }
-      setStores(res.data.data || []);
-      setTotal(pageTotal);
-    } catch (error) {
-      setStores([]);
-      setTotal(null);
-      setDataError(apiErrorMessage(error, 'Could not load stores.'));
-    } finally {
-      setIsLoading(false);
-    }
-  };
+      return { stores: res.data.data || [], total: pageTotal };
+    },
+  });
 
-  const fetchPortfolioTotals = async (): Promise<void> => {
-    try {
+  const totalsQuery = useQuery({
+    queryKey: ['platform', 'stores', 'totals'],
+    queryFn: async () => {
       const [all, active, provisioning] = await Promise.all([
         fetchStoreTotal(),
         fetchStoreTotal('ACTIVE'),
         fetchStoreTotal('PROVISIONING'),
       ]);
-      setTotal(all);
-      setActiveTotal(active);
-      setProvisioningTotal(provisioning);
-    } catch (error) {
-      setTotal(null);
-      setActiveTotal(null);
-      setProvisioningTotal(null);
-      setDataError(apiErrorMessage(error, 'Could not load portfolio totals.'));
-    }
-  };
+      return { all, active, provisioning };
+    },
+  });
 
-  useEffect(() => {
-    fetchStores();
-  }, [currentPage, statusFilter]);
-
-  useEffect(() => {
-    fetchPortfolioTotals();
-  }, []);
+  const stores = storesQuery.data?.stores ?? [];
+  const total = storesQuery.data?.total ?? totalsQuery.data?.all ?? null;
+  const activeTotal = totalsQuery.data?.active ?? null;
+  const provisioningTotal = totalsQuery.data?.provisioning ?? null;
+  const isLoading = storesQuery.isLoading;
+  const queryError = storesQuery.error ?? totalsQuery.error;
+  const dataError = queryError
+    ? apiErrorMessage(queryError, 'Could not load stores.')
+    : null;
 
   const refreshAll = async () => {
-    await Promise.all([fetchStores(), fetchPortfolioTotals()]);
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['platform', 'stores'] }),
+      queryClient.invalidateQueries({ queryKey: ['platform', 'dashboard'] }),
+    ]);
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setCurrentPage(1);
-    fetchStores();
+    setSubmittedSearch(search.trim());
   };
 
   const handleUpdateStore = async (storeId: string, changes: StoreEditPayload): Promise<void> => {

@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { PlusCircle, Trash2, CheckCircle2, Pencil, Globe, Server, Link2 } from 'lucide-react';
 import { MetricCard } from '../components/ui/MetricCard';
 import { DomainItem } from '../types/domain';
@@ -15,9 +16,7 @@ import { api, apiErrorMessage } from '../lib/api';
  * @returns The domains page
  */
 export const DomainsPage: React.FC = () => {
-  const [domains, setDomains] = useState<DomainItem[]>([]);
-  const [stores, setStores] = useState<StoreSummary[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const queryClient = useQueryClient();
 
   const [activeInstructionsDomain, setActiveInstructionsDomain] = useState<DomainItem | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -29,27 +28,30 @@ export const DomainsPage: React.FC = () => {
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
-  const fetchData = async () => {
-    setIsLoading(true);
-    try {
+  const domainsQuery = useQuery({
+    queryKey: ['platform', 'domains'],
+    queryFn: async () => {
       const [domRes, storeRes] = await Promise.all([
         api.get<{ data: DomainItem[] }>('/platform/domains'),
         api.get<PaginatedStoresResponse>('/platform/stores?page=1&limit=100'),
       ]);
-      setDomains(domRes.data.data || []);
-      setStores(storeRes.data.data || []);
-    } catch (error) {
-      setDomains([]);
-      setStores([]);
-      setFeedback({ type: 'error', text: apiErrorMessage(error, 'Could not load domains.') });
-    } finally {
-      setIsLoading(false);
-    }
-  };
+      return {
+        domains: domRes.data.data || [],
+        stores: storeRes.data.data || [],
+      };
+    },
+  });
 
-  useEffect(() => {
-    fetchData();
-  }, []);
+  const domains = domainsQuery.data?.domains ?? [];
+  const stores = domainsQuery.data?.stores ?? [];
+  const isLoading = domainsQuery.isLoading;
+
+  const fetchData = async () => {
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['platform', 'domains'] }),
+      queryClient.invalidateQueries({ queryKey: ['platform', 'stores'] }),
+    ]);
+  };
 
   const handleVerify = async (domainId: string) => {
     setIsVerifying(true);
