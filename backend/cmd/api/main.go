@@ -40,6 +40,7 @@ import (
 	"ecom-ventures/backend/internal/store/music"
 	"ecom-ventures/backend/internal/store/orders"
 	"ecom-ventures/backend/internal/store/payments"
+	"ecom-ventures/backend/internal/store/projects"
 	"ecom-ventures/backend/internal/store/promotions"
 	"ecom-ventures/backend/internal/store/reports"
 	"ecom-ventures/backend/internal/store/resolver"
@@ -98,6 +99,7 @@ func buildRouter(
 	var musicHandler *music.Handler
 	var tasksHandler *tasks.Handler
 	var reportsHandler *reports.Handler
+	var projectsHandler *projects.Handler
 	var platformSessions middleware.PlatformSessionChecker
 	var storageHandler *platformStorage.Handler
 	var metricsRegistry *middleware.MetricsRegistry
@@ -115,6 +117,8 @@ func buildRouter(
 			tasksHandler = v
 		case *reports.Handler:
 			reportsHandler = v
+		case *projects.Handler:
+			projectsHandler = v
 		case middleware.PlatformSessionChecker:
 			platformSessions = v
 		case *platformStorage.Handler:
@@ -939,6 +943,32 @@ func buildRouter(
 					})
 				}
 
+				// Enterprise Projects Module (IT Solutions, Interior, Electrical, CCTV, Software, Mixed)
+				if projectsHandler != nil {
+					r.Route("/projects", func(projR chi.Router) {
+						projR.Get("/", projectsHandler.ListProjects)
+						projR.Post("/", projectsHandler.CreateProject)
+						projR.Get("/{id}", projectsHandler.GetProject)
+						projR.Patch("/{id}", projectsHandler.UpdateProject)
+						projR.Post("/{id}/contacts", projectsHandler.AddContact)
+						projR.Post("/{id}/items", projectsHandler.AddItem)
+						projR.Post("/{id}/quotes", projectsHandler.AddSupplierQuote)
+						projR.Post("/{id}/quotes/choose-lowest", projectsHandler.ChooseLowestAll)
+						projR.Post("/{id}/purchase-orders", projectsHandler.CreatePurchaseOrder)
+						projR.Post("/{id}/challans", projectsHandler.CreateChallan)
+						projR.Post("/{id}/milestones", projectsHandler.CreateMilestone)
+						projR.Post("/{id}/milestones/{milestoneId}/payments", projectsHandler.RecordMilestonePayment)
+						projR.Put("/{id}/install-logs", projectsHandler.UpsertInstallLog)
+						projR.Post("/{id}/expenses", projectsHandler.CreateExpense)
+						projR.Post("/{id}/expenses/{expenseId}/approve", projectsHandler.ApproveExpense)
+						projR.Post("/{id}/expenses/{expenseId}/reverse", projectsHandler.ReverseExpense)
+						projR.Post("/{id}/files", projectsHandler.AddFile)
+						projR.Delete("/{id}/files/{fileId}", projectsHandler.DeleteFile)
+						projR.Put("/{id}/portal", projectsHandler.ConfigurePortal)
+						projR.Post("/{id}/portal/messages", projectsHandler.PostStaffPortalMessage)
+					})
+				}
+
 				// Task Management Workstation Subsystem
 				if tasksHandler != nil {
 					r.Route("/tasks", func(taskR chi.Router) {
@@ -989,6 +1019,12 @@ func buildRouter(
 			}
 			r.Use(middleware.StorefrontTenantResolver(res))
 			r.Use(middleware.RequireTenantContext)
+
+			// No-login Client Project Portal (6-digit PIN + 5-strike lockout; never exposes cost/profit/internal notes)
+			if projectsHandler != nil {
+				r.Post("/projects/{project_number}/portal", projectsHandler.AccessPublicPortal)
+				r.Post("/projects/{project_number}/portal/messages", projectsHandler.PostPublicPortalMessage)
+			}
 
 			r.Get("/config", func(w http.ResponseWriter, r *http.Request) {
 				sc := storeCtx.MustGetStoreContext(r.Context())
@@ -1698,6 +1734,11 @@ func main() {
 	reportsService := reports.NewService(reportsRepo)
 	reportsHandler := reports.NewHandler(reportsService)
 
+	// Enterprise Projects Module (M1 Core)
+	projectsRepo := projects.NewRepository()
+	projectsService := projects.NewService(projectsRepo)
+	projectsHandler := projects.NewHandler(projectsService)
+
 	router := buildRouter(
 		cfg, logger, storeResolver, tokenManager,
 		pAuthHandler, sAuthHandler, storeMgmtHandler,
@@ -1719,6 +1760,7 @@ func main() {
 		musicHandler,
 		tasksHandler,
 		reportsHandler,
+		projectsHandler,
 		sessionManager,
 		storageHandler,
 		metricsRegistry,

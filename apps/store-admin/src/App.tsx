@@ -23,6 +23,7 @@ import {
   TrendingUp,
   LogOut,
   FileBarChart2,
+  Briefcase,
 } from 'lucide-react';
 
 import { StoreTab } from './types/store';
@@ -43,6 +44,7 @@ const DashboardView = lazy(() => import('./components/DashboardView').then((m) =
 const CatalogView = lazy(() => import('./components/CatalogView').then((m) => ({ default: m.CatalogView })));
 const InventoryView = lazy(() => import('./components/InventoryView').then((m) => ({ default: m.InventoryView })));
 const OrdersView = lazy(() => import('./components/OrdersView').then((m) => ({ default: m.OrdersView })));
+const ProjectsView = lazy(() => import('./components/ProjectsView').then((m) => ({ default: m.ProjectsView })));
 const TasksWorkstation = lazy(() => import('./components/TasksWorkstation').then((m) => ({ default: m.TasksWorkstation })));
 const BusinessAnalyticsView = lazy(() => import('./components/BusinessAnalyticsView').then((m) => ({ default: m.BusinessAnalyticsView })));
 const SalesReportsView = lazy(() => import('./components/SalesReportsView').then((m) => ({ default: m.SalesReportsView })));
@@ -398,6 +400,13 @@ const StoreWorkspace: React.FC<StoreWorkspaceProps> = ({
             </div>
           </button>
 
+          <button onClick={() => handleTabSelect('projects')} className={`nav-item ${activeTab === 'projects' ? 'active' : ''}`}>
+            <div className="nav-item-inner">
+              <Briefcase size={14} />
+              <span>Projects &amp; BOQ</span>
+            </div>
+          </button>
+
           <button onClick={() => handleTabSelect('tasks')} className={`nav-item ${activeTab === 'tasks' ? 'active' : ''}`}>
             <div className="nav-item-inner">
               <CheckSquare size={14} />
@@ -563,6 +572,8 @@ const StoreWorkspace: React.FC<StoreWorkspaceProps> = ({
             {activeTab === 'inventory' && <InventoryView currentStore={currentStore} products={[]} movements={[]} />}
 
             {activeTab === 'orders' && <OrdersView currentStore={currentStore} orders={[]} />}
+
+            {activeTab === 'projects' && <ProjectsView currentStore={currentStore} />}
 
             {activeTab === 'tasks' && (
               <TasksWorkstation
