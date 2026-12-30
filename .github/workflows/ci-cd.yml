@@ -103,10 +103,10 @@ jobs:
         with:
           host: ${{ secrets.SSH_HOST || secrets.VPS_HOST || '185.227.134.236' }}
           username: ${{ secrets.SSH_USER || secrets.VPS_USER || 'ecom' }}
-          password: ${{ secrets.SSH_PASSWORD || secrets.VPS_PASSWORD || 'EcomVenturesPass2026!' }}
+          password: ${{ secrets.SSH_PASSWORD || secrets.VPS_PASSWORD }}
           port: ${{ secrets.SSH_PORT || secrets.VPS_PORT || 22 }}
           script: |
             cd /home/ecom/ecom_ventures
             git pull origin main
-            docker compose -f docker-compose.prod.yml up -d --build
+            docker compose -f docker-compose.ecom.yml up -d --build
 
