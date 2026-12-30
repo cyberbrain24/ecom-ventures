@@ -1,0 +1,549 @@
+sort_order,level,name,parent_name,parent_slug,full_path,slug
+1,1,Laptop,,,Laptop,laptop
+2,2,Gaming Laptop,Laptop,laptop,Laptop > Gaming Laptop,laptop-gaming-laptop
+3,2,Premium Ultrabook,Laptop,laptop,Laptop > Premium Ultrabook,laptop-premium-ultrabook
+4,2,Laptop Accessories,Laptop,laptop,Laptop > Laptop Accessories,laptop-laptop-accessories
+5,3,Laptop RAM,Laptop Accessories,laptop-laptop-accessories,Laptop > Laptop Accessories > Laptop RAM,laptop-laptop-accessories-laptop-ram
+6,3,Laptop Cooler,Laptop Accessories,laptop-laptop-accessories,Laptop > Laptop Accessories > Laptop Cooler,laptop-laptop-accessories-laptop-cooler
+7,3,Laptop Bag,Laptop Accessories,laptop-laptop-accessories,Laptop > Laptop Accessories > Laptop Bag,laptop-laptop-accessories-laptop-bag
+8,3,Laptop Cover & Case,Laptop Accessories,laptop-laptop-accessories,Laptop > Laptop Accessories > Laptop Cover & Case,laptop-laptop-accessories-laptop-cover-and-case
+9,3,Laptop Desk,Laptop Accessories,laptop-laptop-accessories,Laptop > Laptop Accessories > Laptop Desk,laptop-laptop-accessories-laptop-desk
+10,3,Laptop Stand,Laptop Accessories,laptop-laptop-accessories,Laptop > Laptop Accessories > Laptop Stand,laptop-laptop-accessories-laptop-stand
+11,3,Laptop Battery,Laptop Accessories,laptop-laptop-accessories,Laptop > Laptop Accessories > Laptop Battery,laptop-laptop-accessories-laptop-battery
+12,3,Laptop Charger & Adapter,Laptop Accessories,laptop-laptop-accessories,Laptop > Laptop Accessories > Laptop Charger & Adapter,laptop-laptop-accessories-laptop-charger-and-adapter
+13,3,Laptop Display,Laptop Accessories,laptop-laptop-accessories,Laptop > Laptop Accessories > Laptop Display,laptop-laptop-accessories-laptop-display
+14,3,Laptop Keyboard,Laptop Accessories,laptop-laptop-accessories,Laptop > Laptop Accessories > Laptop Keyboard,laptop-laptop-accessories-laptop-keyboard
+15,3,HDD Caddy,Laptop Accessories,laptop-laptop-accessories,Laptop > Laptop Accessories > HDD Caddy,laptop-laptop-accessories-hdd-caddy
+16,3,Warranty Extension Pack,Laptop Accessories,laptop-laptop-accessories,Laptop > Laptop Accessories > Warranty Extension Pack,laptop-laptop-accessories-warranty-extension-pack
+17,1,PC & Server,,,PC & Server,pc-and-server
+18,2,Desktop PC,PC & Server,pc-and-server,PC & Server > Desktop PC,pc-and-server-desktop-pc
+19,3,Brand Desktop PC,Desktop PC,pc-and-server-desktop-pc,PC & Server > Desktop PC > Brand Desktop PC,pc-and-server-desktop-pc-brand-desktop-pc
+20,3,Gaming PC,Desktop PC,pc-and-server-desktop-pc,PC & Server > Desktop PC > Gaming PC,pc-and-server-desktop-pc-gaming-pc
+21,3,All-in-One PC,Desktop PC,pc-and-server-desktop-pc,PC & Server > Desktop PC > All-in-One PC,pc-and-server-desktop-pc-all-in-one-pc
+22,3,Mini PC,Desktop PC,pc-and-server-desktop-pc,PC & Server > Desktop PC > Mini PC,pc-and-server-desktop-pc-mini-pc
+23,3,AI PC,Desktop PC,pc-and-server-desktop-pc,PC & Server > Desktop PC > AI PC,pc-and-server-desktop-pc-ai-pc
+24,3,AI Workstation PC,Desktop PC,pc-and-server-desktop-pc,PC & Server > Desktop PC > AI Workstation PC,pc-and-server-desktop-pc-ai-workstation-pc
+25,3,Desktop Offer,Desktop PC,pc-and-server-desktop-pc,PC & Server > Desktop PC > Desktop Offer,pc-and-server-desktop-pc-desktop-offer
+26,3,Apple Mac Mini,Desktop PC,pc-and-server-desktop-pc,PC & Server > Desktop PC > Apple Mac Mini,pc-and-server-desktop-pc-apple-mac-mini
+27,3,Apple iMac,Desktop PC,pc-and-server-desktop-pc,PC & Server > Desktop PC > Apple iMac,pc-and-server-desktop-pc-apple-imac
+28,3,Apple Mac Studio,Desktop PC,pc-and-server-desktop-pc,PC & Server > Desktop PC > Apple Mac Studio,pc-and-server-desktop-pc-apple-mac-studio
+29,3,Apple Mac Pro,Desktop PC,pc-and-server-desktop-pc,PC & Server > Desktop PC > Apple Mac Pro,pc-and-server-desktop-pc-apple-mac-pro
+30,3,Desktop Component,Desktop PC,pc-and-server-desktop-pc,PC & Server > Desktop PC > Desktop Component,pc-and-server-desktop-pc-desktop-component
+31,4,Processor,Desktop Component,pc-and-server-desktop-pc-desktop-component,PC & Server > Desktop PC > Desktop Component > Processor,pc-and-server-desktop-pc-desktop-component-processor
+32,4,Motherboard,Desktop Component,pc-and-server-desktop-pc-desktop-component,PC & Server > Desktop PC > Desktop Component > Motherboard,pc-and-server-desktop-pc-desktop-component-motherboard
+33,4,Desktop RAM,Desktop Component,pc-and-server-desktop-pc-desktop-component,PC & Server > Desktop PC > Desktop Component > Desktop RAM,pc-and-server-desktop-pc-desktop-component-desktop-ram
+34,4,Graphics Card,Desktop Component,pc-and-server-desktop-pc-desktop-component,PC & Server > Desktop PC > Desktop Component > Graphics Card,pc-and-server-desktop-pc-desktop-component-graphics-card
+35,4,Power Supply,Desktop Component,pc-and-server-desktop-pc-desktop-component,PC & Server > Desktop PC > Desktop Component > Power Supply,pc-and-server-desktop-pc-desktop-component-power-supply
+36,4,Casing,Desktop Component,pc-and-server-desktop-pc-desktop-component,PC & Server > Desktop PC > Desktop Component > Casing,pc-and-server-desktop-pc-desktop-component-casing
+37,4,Casing Fan,Desktop Component,pc-and-server-desktop-pc-desktop-component,PC & Server > Desktop PC > Desktop Component > Casing Fan,pc-and-server-desktop-pc-desktop-component-casing-fan
+38,4,CPU Cooler,Desktop Component,pc-and-server-desktop-pc-desktop-component,PC & Server > Desktop PC > Desktop Component > CPU Cooler,pc-and-server-desktop-pc-desktop-component-cpu-cooler
+39,4,Liquid Cooling,Desktop Component,pc-and-server-desktop-pc-desktop-component,PC & Server > Desktop PC > Desktop Component > Liquid Cooling,pc-and-server-desktop-pc-desktop-component-liquid-cooling
+40,4,Custom Cooling Kit,Desktop Component,pc-and-server-desktop-pc-desktop-component,PC & Server > Desktop PC > Desktop Component > Custom Cooling Kit,pc-and-server-desktop-pc-desktop-component-custom-cooling-kit
+41,4,Optical Disk Drive,Desktop Component,pc-and-server-desktop-pc-desktop-component,PC & Server > Desktop PC > Desktop Component > Optical Disk Drive,pc-and-server-desktop-pc-desktop-component-optical-disk-drive
+42,4,Sound Card,Desktop Component,pc-and-server-desktop-pc-desktop-component,PC & Server > Desktop PC > Desktop Component > Sound Card,pc-and-server-desktop-pc-desktop-component-sound-card
+43,4,Thermal Paste,Desktop Component,pc-and-server-desktop-pc-desktop-component,PC & Server > Desktop PC > Desktop Component > Thermal Paste,pc-and-server-desktop-pc-desktop-component-thermal-paste
+44,4,SSD Cooler,Desktop Component,pc-and-server-desktop-pc-desktop-component,PC & Server > Desktop PC > Desktop Component > SSD Cooler,pc-and-server-desktop-pc-desktop-component-ssd-cooler
+45,4,Vertical GPU Holder,Desktop Component,pc-and-server-desktop-pc-desktop-component,PC & Server > Desktop PC > Desktop Component > Vertical GPU Holder,pc-and-server-desktop-pc-desktop-component-vertical-gpu-holder
+46,4,Desktop Accessories,Desktop Component,pc-and-server-desktop-pc-desktop-component,PC & Server > Desktop PC > Desktop Component > Desktop Accessories,pc-and-server-desktop-pc-desktop-component-desktop-accessories
+47,5,LED Strip,Desktop Accessories,pc-and-server-desktop-pc-desktop-component-desktop-accessories,PC & Server > Desktop PC > Desktop Component > Desktop Accessories > LED Strip,pc-and-server-desktop-pc-desktop-component-desktop-accessories-led-strip
+48,5,Casing Accessories,Desktop Accessories,pc-and-server-desktop-pc-desktop-component-desktop-accessories,PC & Server > Desktop PC > Desktop Component > Desktop Accessories > Casing Accessories,pc-and-server-desktop-pc-desktop-component-desktop-accessories-casing-accessories
+49,5,CPU Cooler Accessories,Desktop Accessories,pc-and-server-desktop-pc-desktop-component-desktop-accessories,PC & Server > Desktop PC > Desktop Component > Desktop Accessories > CPU Cooler Accessories,pc-and-server-desktop-pc-desktop-component-desktop-accessories-cpu-cooler-accessories
+50,5,Power Supply Accessories,Desktop Accessories,pc-and-server-desktop-pc-desktop-component-desktop-accessories,PC & Server > Desktop PC > Desktop Component > Desktop Accessories > Power Supply Accessories,pc-and-server-desktop-pc-desktop-component-desktop-accessories-power-supply-accessories
+51,5,Graphics Card Holder,Desktop Accessories,pc-and-server-desktop-pc-desktop-component-desktop-accessories,PC & Server > Desktop PC > Desktop Component > Desktop Accessories > Graphics Card Holder,pc-and-server-desktop-pc-desktop-component-desktop-accessories-graphics-card-holder
+52,2,Storage,PC & Server,pc-and-server,PC & Server > Storage,pc-and-server-storage
+53,3,Internal HDD,Storage,pc-and-server-storage,PC & Server > Storage > Internal HDD,pc-and-server-storage-internal-hdd
+54,3,Internal SSD,Storage,pc-and-server-storage,PC & Server > Storage > Internal SSD,pc-and-server-storage-internal-ssd
+55,3,External HDD,Storage,pc-and-server-storage,PC & Server > Storage > External HDD,pc-and-server-storage-external-hdd
+56,3,External SSD,Storage,pc-and-server-storage,PC & Server > Storage > External SSD,pc-and-server-storage-external-ssd
+57,3,Pen Drive,Storage,pc-and-server-storage,PC & Server > Storage > Pen Drive,pc-and-server-storage-pen-drive
+58,3,Memory Card,Storage,pc-and-server-storage,PC & Server > Storage > Memory Card,pc-and-server-storage-memory-card
+59,3,HDD & SSD Enclosure,Storage,pc-and-server-storage,PC & Server > Storage > HDD & SSD Enclosure,pc-and-server-storage-hdd-and-ssd-enclosure
+60,3,Card Reader,Storage,pc-and-server-storage,PC & Server > Storage > Card Reader,pc-and-server-storage-card-reader
+61,3,NAS Storage,Storage,pc-and-server-storage,PC & Server > Storage > NAS Storage,pc-and-server-storage-nas-storage
+62,3,SAN Storage,Storage,pc-and-server-storage,PC & Server > Storage > SAN Storage,pc-and-server-storage-san-storage
+63,3,DAS Storage,Storage,pc-and-server-storage,PC & Server > Storage > DAS Storage,pc-and-server-storage-das-storage
+64,2,Peripherals,PC & Server,pc-and-server,PC & Server > Peripherals,pc-and-server-peripherals
+65,3,Keyboard,Peripherals,pc-and-server-peripherals,PC & Server > Peripherals > Keyboard,pc-and-server-peripherals-keyboard
+66,3,Mouse,Peripherals,pc-and-server-peripherals,PC & Server > Peripherals > Mouse,pc-and-server-peripherals-mouse
+67,3,Keyboard & Mouse Combo,Peripherals,pc-and-server-peripherals,PC & Server > Peripherals > Keyboard & Mouse Combo,pc-and-server-peripherals-keyboard-and-mouse-combo
+68,3,Mouse Pad,Peripherals,pc-and-server-peripherals,PC & Server > Peripherals > Mouse Pad,pc-and-server-peripherals-mouse-pad
+69,2,Power & Backup,PC & Server,pc-and-server,PC & Server > Power & Backup,pc-and-server-power-and-backup
+70,3,UPS,Power & Backup,pc-and-server-power-and-backup,PC & Server > Power & Backup > UPS,pc-and-server-power-and-backup-ups
+71,3,Online UPS,Power & Backup,pc-and-server-power-and-backup,PC & Server > Power & Backup > Online UPS,pc-and-server-power-and-backup-online-ups
+72,3,Offline UPS,Power & Backup,pc-and-server-power-and-backup,PC & Server > Power & Backup > Offline UPS,pc-and-server-power-and-backup-offline-ups
+73,3,Mini UPS,Power & Backup,pc-and-server-power-and-backup,PC & Server > Power & Backup > Mini UPS,pc-and-server-power-and-backup-mini-ups
+74,3,UPS Battery,Power & Backup,pc-and-server-power-and-backup,PC & Server > Power & Backup > UPS Battery,pc-and-server-power-and-backup-ups-battery
+75,3,IPS,Power & Backup,pc-and-server-power-and-backup,PC & Server > Power & Backup > IPS,pc-and-server-power-and-backup-ips
+76,3,Power Station,Power & Backup,pc-and-server-power-and-backup,PC & Server > Power & Backup > Power Station,pc-and-server-power-and-backup-power-station
+77,3,Automatic Voltage Regulator,Power & Backup,pc-and-server-power-and-backup,PC & Server > Power & Backup > Automatic Voltage Regulator,pc-and-server-power-and-backup-automatic-voltage-regulator
+78,3,Solar Inverter,Power & Backup,pc-and-server-power-and-backup,PC & Server > Power & Backup > Solar Inverter,pc-and-server-power-and-backup-solar-inverter
+79,3,Solar Panel,Power & Backup,pc-and-server-power-and-backup,PC & Server > Power & Backup > Solar Panel,pc-and-server-power-and-backup-solar-panel
+80,3,Solar Battery,Power & Backup,pc-and-server-power-and-backup,PC & Server > Power & Backup > Solar Battery,pc-and-server-power-and-backup-solar-battery
+81,3,Solar Package,Power & Backup,pc-and-server-power-and-backup,PC & Server > Power & Backup > Solar Package,pc-and-server-power-and-backup-solar-package
+82,3,Generator,Power & Backup,pc-and-server-power-and-backup,PC & Server > Power & Backup > Generator,pc-and-server-power-and-backup-generator
+83,2,Server & Workstation,PC & Server,pc-and-server,PC & Server > Server & Workstation,pc-and-server-server-and-workstation
+84,3,Workstation,Server & Workstation,pc-and-server-server-and-workstation,PC & Server > Server & Workstation > Workstation,pc-and-server-server-and-workstation-workstation
+85,3,Rack Server,Server & Workstation,pc-and-server-server-and-workstation,PC & Server > Server & Workstation > Rack Server,pc-and-server-server-and-workstation-rack-server
+86,3,Tower Server,Server & Workstation,pc-and-server-server-and-workstation,PC & Server > Server & Workstation > Tower Server,pc-and-server-server-and-workstation-tower-server
+87,3,GPU Server,Server & Workstation,pc-and-server-server-and-workstation,PC & Server > Server & Workstation > GPU Server,pc-and-server-server-and-workstation-gpu-server
+88,3,Server Rack & Cabinet,Server & Workstation,pc-and-server-server-and-workstation,PC & Server > Server & Workstation > Server Rack & Cabinet,pc-and-server-server-and-workstation-server-rack-and-cabinet
+89,3,Server Component,Server & Workstation,pc-and-server-server-and-workstation,PC & Server > Server & Workstation > Server Component,pc-and-server-server-and-workstation-server-component
+90,4,Server Processor,Server Component,pc-and-server-server-and-workstation-server-component,PC & Server > Server & Workstation > Server Component > Server Processor,pc-and-server-server-and-workstation-server-component-server-processor
+91,4,Server Motherboard,Server Component,pc-and-server-server-and-workstation-server-component,PC & Server > Server & Workstation > Server Component > Server Motherboard,pc-and-server-server-and-workstation-server-component-server-motherboard
+92,4,Server RAM,Server Component,pc-and-server-server-and-workstation-server-component,PC & Server > Server & Workstation > Server Component > Server RAM,pc-and-server-server-and-workstation-server-component-server-ram
+93,4,Server HDD,Server Component,pc-and-server-server-and-workstation-server-component,PC & Server > Server & Workstation > Server Component > Server HDD,pc-and-server-server-and-workstation-server-component-server-hdd
+94,4,Server HDD Bay,Server Component,pc-and-server-server-and-workstation-server-component,PC & Server > Server & Workstation > Server Component > Server HDD Bay,pc-and-server-server-and-workstation-server-component-server-hdd-bay
+95,4,Server SSD,Server Component,pc-and-server-server-and-workstation-server-component,PC & Server > Server & Workstation > Server Component > Server SSD,pc-and-server-server-and-workstation-server-component-server-ssd
+96,4,Server Power Supply,Server Component,pc-and-server-server-and-workstation-server-component,PC & Server > Server & Workstation > Server Component > Server Power Supply,pc-and-server-server-and-workstation-server-component-server-power-supply
+97,4,Server Docking Station,Server Component,pc-and-server-server-and-workstation-server-component,PC & Server > Server & Workstation > Server Component > Server Docking Station,pc-and-server-server-and-workstation-server-component-server-docking-station
+98,1,Gaming,,,Gaming,gaming
+99,2,Gaming Laptop,Gaming,gaming,Gaming > Gaming Laptop,gaming-gaming-laptop
+100,2,Gaming PC,Gaming,gaming,Gaming > Gaming PC,gaming-gaming-pc
+101,2,Gaming Monitor,Gaming,gaming,Gaming > Gaming Monitor,gaming-gaming-monitor
+102,2,Gaming Router,Gaming,gaming,Gaming > Gaming Router,gaming-gaming-router
+103,2,Gaming Component,Gaming,gaming,Gaming > Gaming Component,gaming-gaming-component
+104,3,Gaming Console,Gaming Component,gaming-gaming-component,Gaming > Gaming Component > Gaming Console,gaming-gaming-component-gaming-console
+105,3,Gaming Controller & Gamepad,Gaming Component,gaming-gaming-component,Gaming > Gaming Component > Gaming Controller & Gamepad,gaming-gaming-component-gaming-controller-and-gamepad
+106,3,Racing Wheel,Gaming Component,gaming-gaming-component,Gaming > Gaming Component > Racing Wheel,gaming-gaming-component-racing-wheel
+107,3,Simulator,Gaming Component,gaming-gaming-component,Gaming > Gaming Component > Simulator,gaming-gaming-component-simulator
+108,3,Virtual Reality (VR),Gaming Component,gaming-gaming-component,Gaming > Gaming Component > Virtual Reality (VR),gaming-gaming-component-virtual-reality-vr
+109,3,Game Streaming,Gaming Component,gaming-gaming-component,Gaming > Gaming Component > Game Streaming,gaming-gaming-component-game-streaming
+110,3,Games,Gaming Component,gaming-gaming-component,Gaming > Gaming Component > Games,gaming-gaming-component-games
+111,3,Gaming Chair,Gaming Component,gaming-gaming-component,Gaming > Gaming Component > Gaming Chair,gaming-gaming-component-gaming-chair
+112,3,Gaming Desk,Gaming Component,gaming-gaming-component,Gaming > Gaming Component > Gaming Desk,gaming-gaming-component-gaming-desk
+113,3,Gaming Accessories,Gaming Component,gaming-gaming-component,Gaming > Gaming Component > Gaming Accessories,gaming-gaming-component-gaming-accessories
+114,2,Gaming Peripherals,Gaming,gaming,Gaming > Gaming Peripherals,gaming-gaming-peripherals
+115,3,Gaming Keyboard,Gaming Peripherals,gaming-gaming-peripherals,Gaming > Gaming Peripherals > Gaming Keyboard,gaming-gaming-peripherals-gaming-keyboard
+116,3,Gaming Mouse,Gaming Peripherals,gaming-gaming-peripherals,Gaming > Gaming Peripherals > Gaming Mouse,gaming-gaming-peripherals-gaming-mouse
+117,3,Keyboard & Mouse Combo,Gaming Peripherals,gaming-gaming-peripherals,Gaming > Gaming Peripherals > Keyboard & Mouse Combo,gaming-gaming-peripherals-keyboard-and-mouse-combo
+118,3,Mouse Pad,Gaming Peripherals,gaming-gaming-peripherals,Gaming > Gaming Peripherals > Mouse Pad,gaming-gaming-peripherals-mouse-pad
+119,3,Gaming Headphone,Gaming Peripherals,gaming-gaming-peripherals,Gaming > Gaming Peripherals > Gaming Headphone,gaming-gaming-peripherals-gaming-headphone
+120,3,Gaming Earphone & Earbuds,Gaming Peripherals,gaming-gaming-peripherals,Gaming > Gaming Peripherals > Gaming Earphone & Earbuds,gaming-gaming-peripherals-gaming-earphone-and-earbuds
+121,3,Gaming Microphone,Gaming Peripherals,gaming-gaming-peripherals,Gaming > Gaming Peripherals > Gaming Microphone,gaming-gaming-peripherals-gaming-microphone
+122,3,Gaming Speaker,Gaming Peripherals,gaming-gaming-peripherals,Gaming > Gaming Peripherals > Gaming Speaker,gaming-gaming-peripherals-gaming-speaker
+123,3,Gaming Casing,Gaming Peripherals,gaming-gaming-peripherals,Gaming > Gaming Peripherals > Gaming Casing,gaming-gaming-peripherals-gaming-casing
+124,3,Gaming CPU Cooler,Gaming Peripherals,gaming-gaming-peripherals,Gaming > Gaming Peripherals > Gaming CPU Cooler,gaming-gaming-peripherals-gaming-cpu-cooler
+125,3,LED Strip,Gaming Peripherals,gaming-gaming-peripherals,Gaming > Gaming Peripherals > LED Strip,gaming-gaming-peripherals-led-strip
+126,1,Monitor,,,Monitor,monitor
+127,2,Computer Monitor,Monitor,monitor,Monitor > Computer Monitor,monitor-computer-monitor
+128,2,Gaming Monitor,Monitor,monitor,Monitor > Gaming Monitor,monitor-gaming-monitor
+129,2,Interactive Board,Monitor,monitor,Monitor > Interactive Board,monitor-interactive-board
+130,2,Digital Signage,Monitor,monitor,Monitor > Digital Signage,monitor-digital-signage
+131,2,Monitor Accessories,Monitor,monitor,Monitor > Monitor Accessories,monitor-monitor-accessories
+132,3,Monitor Mounts & Brackets,Monitor Accessories,monitor-monitor-accessories,Monitor > Monitor Accessories > Monitor Mounts & Brackets,monitor-monitor-accessories-monitor-mounts-and-brackets
+133,3,Monitor Holder,Monitor Accessories,monitor-monitor-accessories,Monitor > Monitor Accessories > Monitor Holder,monitor-monitor-accessories-monitor-holder
+134,3,Monitor Light Bar,Monitor Accessories,monitor-monitor-accessories,Monitor > Monitor Accessories > Monitor Light Bar,monitor-monitor-accessories-monitor-light-bar
+135,1,TV,,,TV,tv
+136,2,Smart TV,TV,tv,TV > Smart TV,tv-smart-tv
+137,2,TV Box,TV,tv,TV > TV Box,tv-tv-box
+138,2,TV Remote,TV,tv,TV > TV Remote,tv-tv-remote
+139,2,TV Accessories,TV,tv,TV > TV Accessories,tv-tv-accessories
+140,1,Tablet,,,Tablet,tablet
+141,2,Regular Tablet,Tablet,tablet,Tablet > Regular Tablet,tablet-regular-tablet
+142,2,Kids Tablet,Tablet,tablet,Tablet > Kids Tablet,tablet-kids-tablet
+143,2,Apple iPad,Tablet,tablet,Tablet > Apple iPad,tablet-apple-ipad
+144,2,Graphics Tablet,Tablet,tablet,Tablet > Graphics Tablet,tablet-graphics-tablet
+145,2,Digital Signature Pad,Tablet,tablet,Tablet > Digital Signature Pad,tablet-digital-signature-pad
+146,2,Stylus Pen,Tablet,tablet,Tablet > Stylus Pen,tablet-stylus-pen
+147,2,Tablet Accessories,Tablet,tablet,Tablet > Tablet Accessories,tablet-tablet-accessories
+148,3,Power Bank,Tablet Accessories,tablet-tablet-accessories,Tablet > Tablet Accessories > Power Bank,tablet-tablet-accessories-power-bank
+149,3,Car Charger,Tablet Accessories,tablet-tablet-accessories,Tablet > Tablet Accessories > Car Charger,tablet-tablet-accessories-car-charger
+150,3,Wireless Charger,Tablet Accessories,tablet-tablet-accessories,Tablet > Tablet Accessories > Wireless Charger,tablet-tablet-accessories-wireless-charger
+151,3,Wall Charger,Tablet Accessories,tablet-tablet-accessories,Tablet > Tablet Accessories > Wall Charger,tablet-tablet-accessories-wall-charger
+152,3,Cable Organizer,Tablet Accessories,tablet-tablet-accessories,Tablet > Tablet Accessories > Cable Organizer,tablet-tablet-accessories-cable-organizer
+153,3,Phone & Tablet Holder,Tablet Accessories,tablet-tablet-accessories,Tablet > Tablet Accessories > Phone & Tablet Holder,tablet-tablet-accessories-phone-and-tablet-holder
+154,3,Screen Cleaner,Tablet Accessories,tablet-tablet-accessories,Tablet > Tablet Accessories > Screen Cleaner,tablet-tablet-accessories-screen-cleaner
+155,1,Mobile Phone,,,Mobile Phone,mobile-phone
+156,2,Smartphone,Mobile Phone,mobile-phone,Mobile Phone > Smartphone,mobile-phone-smartphone
+157,2,iPhone,Mobile Phone,mobile-phone,Mobile Phone > iPhone,mobile-phone-iphone
+158,2,Feature Phone,Mobile Phone,mobile-phone,Mobile Phone > Feature Phone,mobile-phone-feature-phone
+159,2,Mobile Accessories,Mobile Phone,mobile-phone,Mobile Phone > Mobile Accessories,mobile-phone-mobile-accessories
+160,3,Power Bank,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Power Bank,mobile-phone-mobile-accessories-power-bank
+161,3,Charger Adapter,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Charger Adapter,mobile-phone-mobile-accessories-charger-adapter
+162,3,Wall Charger,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Wall Charger,mobile-phone-mobile-accessories-wall-charger
+163,3,Car Charger,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Car Charger,mobile-phone-mobile-accessories-car-charger
+164,3,Wireless Charger,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Wireless Charger,mobile-phone-mobile-accessories-wireless-charger
+165,3,Type-C Cable,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Type-C Cable,mobile-phone-mobile-accessories-type-c-cable
+166,3,Micro USB Cable,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Micro USB Cable,mobile-phone-mobile-accessories-micro-usb-cable
+167,3,Lightning Cable,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Lightning Cable,mobile-phone-mobile-accessories-lightning-cable
+168,3,USB Cable,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > USB Cable,mobile-phone-mobile-accessories-usb-cable
+169,3,Audio Cable,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Audio Cable,mobile-phone-mobile-accessories-audio-cable
+170,3,Type-C Converter,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Type-C Converter,mobile-phone-mobile-accessories-type-c-converter
+171,3,Lightning Converter,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Lightning Converter,mobile-phone-mobile-accessories-lightning-converter
+172,3,USB Converter,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > USB Converter,mobile-phone-mobile-accessories-usb-converter
+173,3,Audio Converter,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Audio Converter,mobile-phone-mobile-accessories-audio-converter
+174,3,Holder & Stand,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Holder & Stand,mobile-phone-mobile-accessories-holder-and-stand
+175,3,Mobile Phone Cooler,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Mobile Phone Cooler,mobile-phone-mobile-accessories-mobile-phone-cooler
+176,3,Selfie Stick,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Selfie Stick,mobile-phone-mobile-accessories-selfie-stick
+177,3,Gimbal,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Gimbal,mobile-phone-mobile-accessories-gimbal
+178,3,Cable Organizer,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Cable Organizer,mobile-phone-mobile-accessories-cable-organizer
+179,3,Screen Cleaner,Mobile Accessories,mobile-phone-mobile-accessories,Mobile Phone > Mobile Accessories > Screen Cleaner,mobile-phone-mobile-accessories-screen-cleaner
+180,1,Gadget,,,Gadget,gadget
+181,2,Smartwatch,Gadget,gadget,Gadget > Smartwatch,gadget-smartwatch
+182,2,Smart Band,Gadget,gadget,Gadget > Smart Band,gadget-smart-band
+183,2,Smart Ring,Gadget,gadget,Gadget > Smart Ring,gadget-smart-ring
+184,2,Smart Glasses,Gadget,gadget,Gadget > Smart Glasses,gadget-smart-glasses
+185,2,Wrist Watch,Gadget,gadget,Gadget > Wrist Watch,gadget-wrist-watch
+186,2,Earphone,Gadget,gadget,Gadget > Earphone,gadget-earphone
+187,2,Earbuds,Gadget,gadget,Gadget > Earbuds,gadget-earbuds
+188,2,Neckband,Gadget,gadget,Gadget > Neckband,gadget-neckband
+189,2,Microphone,Gadget,gadget,Gadget > Microphone,gadget-microphone
+190,2,Voice Recorder,Gadget,gadget,Gadget > Voice Recorder,gadget-voice-recorder
+191,2,Gimbal,Gadget,gadget,Gadget > Gimbal,gadget-gimbal
+192,2,Power Bank,Gadget,gadget,Gadget > Power Bank,gadget-power-bank
+193,2,Wireless Charger,Gadget,gadget,Gadget > Wireless Charger,gadget-wireless-charger
+194,2,Car Charger,Gadget,gadget,Gadget > Car Charger,gadget-car-charger
+195,2,Phone Holder,Gadget,gadget,Gadget > Phone Holder,gadget-phone-holder
+196,2,Selfie Stick,Gadget,gadget,Gadget > Selfie Stick,gadget-selfie-stick
+197,2,Cable Organizer,Gadget,gadget,Gadget > Cable Organizer,gadget-cable-organizer
+198,2,Smart Door Bell,Gadget,gadget,Gadget > Smart Door Bell,gadget-smart-door-bell
+199,2,Smart Lock,Gadget,gadget,Gadget > Smart Lock,gadget-smart-lock
+200,2,TV Box,Gadget,gadget,Gadget > TV Box,gadget-tv-box
+201,2,Radio,Gadget,gadget,Gadget > Radio,gadget-radio
+202,2,Mini Fan,Gadget,gadget,Gadget > Mini Fan,gadget-mini-fan
+203,2,Table Lamp,Gadget,gadget,Gadget > Table Lamp,gadget-table-lamp
+204,2,Mosquito Bat,Gadget,gadget,Gadget > Mosquito Bat,gadget-mosquito-bat
+205,2,Binocular,Gadget,gadget,Gadget > Binocular,gadget-binocular
+206,2,GPS Tracker,Gadget,gadget,Gadget > GPS Tracker,gadget-gps-tracker
+207,2,Personal Care Gadgets,Gadget,gadget,Gadget > Personal Care Gadgets,gadget-personal-care-gadgets
+208,3,Trimmer,Personal Care Gadgets,gadget-personal-care-gadgets,Gadget > Personal Care Gadgets > Trimmer,gadget-personal-care-gadgets-trimmer
+209,3,Hair Dryer,Personal Care Gadgets,gadget-personal-care-gadgets,Gadget > Personal Care Gadgets > Hair Dryer,gadget-personal-care-gadgets-hair-dryer
+210,3,Hair Straightener,Personal Care Gadgets,gadget-personal-care-gadgets,Gadget > Personal Care Gadgets > Hair Straightener,gadget-personal-care-gadgets-hair-straightener
+211,3,Electric Toothbrush,Personal Care Gadgets,gadget-personal-care-gadgets,Gadget > Personal Care Gadgets > Electric Toothbrush,gadget-personal-care-gadgets-electric-toothbrush
+212,3,Massage Gun,Personal Care Gadgets,gadget-personal-care-gadgets,Gadget > Personal Care Gadgets > Massage Gun,gadget-personal-care-gadgets-massage-gun
+213,2,Health Gadgets,Gadget,gadget,Gadget > Health Gadgets,gadget-health-gadgets
+214,3,Blood Pressure Monitor,Health Gadgets,gadget-health-gadgets,Gadget > Health Gadgets > Blood Pressure Monitor,gadget-health-gadgets-blood-pressure-monitor
+215,3,Weight Scale,Health Gadgets,gadget-health-gadgets,Gadget > Health Gadgets > Weight Scale,gadget-health-gadgets-weight-scale
+216,3,Pulse Oximeter,Health Gadgets,gadget-health-gadgets,Gadget > Health Gadgets > Pulse Oximeter,gadget-health-gadgets-pulse-oximeter
+217,3,Glucometer,Health Gadgets,gadget-health-gadgets,Gadget > Health Gadgets > Glucometer,gadget-health-gadgets-glucometer
+218,3,Nebulizer Machine,Health Gadgets,gadget-health-gadgets,Gadget > Health Gadgets > Nebulizer Machine,gadget-health-gadgets-nebulizer-machine
+219,3,Thermometer,Health Gadgets,gadget-health-gadgets,Gadget > Health Gadgets > Thermometer,gadget-health-gadgets-thermometer
+220,3,Treadmill,Health Gadgets,gadget-health-gadgets,Gadget > Health Gadgets > Treadmill,gadget-health-gadgets-treadmill
+221,2,Drones,Gadget,gadget,Gadget > Drones,gadget-drones
+222,3,Mini Toy Drone,Drones,gadget-drones,Gadget > Drones > Mini Toy Drone,gadget-drones-mini-toy-drone
+223,3,4K Drone,Drones,gadget-drones,Gadget > Drones > 4K Drone,gadget-drones-4k-drone
+224,3,Professional Drone,Drones,gadget-drones,Gadget > Drones > Professional Drone,gadget-drones-professional-drone
+225,3,Enterprise Drone,Drones,gadget-drones,Gadget > Drones > Enterprise Drone,gadget-drones-enterprise-drone
+226,3,Drone Accessories,Drones,gadget-drones,Gadget > Drones > Drone Accessories,gadget-drones-drone-accessories
+227,2,Power Tools,Gadget,gadget,Gadget > Power Tools,gadget-power-tools
+228,3,Blower Machine,Power Tools,gadget-power-tools,Gadget > Power Tools > Blower Machine,gadget-power-tools-blower-machine
+229,3,Drill Machine,Power Tools,gadget-power-tools,Gadget > Power Tools > Drill Machine,gadget-power-tools-drill-machine
+230,3,Angle Grinder,Power Tools,gadget-power-tools,Gadget > Power Tools > Angle Grinder,gadget-power-tools-angle-grinder
+231,3,Screwdriver,Power Tools,gadget-power-tools,Gadget > Power Tools > Screwdriver,gadget-power-tools-screwdriver
+232,3,Saw Machine,Power Tools,gadget-power-tools,Gadget > Power Tools > Saw Machine,gadget-power-tools-saw-machine
+233,3,Sander Machine,Power Tools,gadget-power-tools,Gadget > Power Tools > Sander Machine,gadget-power-tools-sander-machine
+234,3,Torch Light,Power Tools,gadget-power-tools,Gadget > Power Tools > Torch Light,gadget-power-tools-torch-light
+235,1,Printer,,,Printer,printer
+236,2,Laser Printer,Printer,printer,Printer > Laser Printer,printer-laser-printer
+237,2,Ink Printer,Printer,printer,Printer > Ink Printer,printer-ink-printer
+238,2,Dot Matrix Printer,Printer,printer,Printer > Dot Matrix Printer,printer-dot-matrix-printer
+239,2,Label Printer,Printer,printer,Printer > Label Printer,printer-label-printer
+240,2,ID Card Printer,Printer,printer,Printer > ID Card Printer,printer-id-card-printer
+241,2,POS Printer,Printer,printer,Printer > POS Printer,printer-pos-printer
+242,2,Large Format Printer,Printer,printer,Printer > Large Format Printer,printer-large-format-printer
+243,2,Consumables,Printer,printer,Printer > Consumables,printer-consumables
+244,3,Toner,Consumables,printer-consumables,Printer > Consumables > Toner,printer-consumables-toner
+245,3,Cartridge,Consumables,printer-consumables,Printer > Consumables > Cartridge,printer-consumables-cartridge
+246,3,Ink Bottle,Consumables,printer-consumables,Printer > Consumables > Ink Bottle,printer-consumables-ink-bottle
+247,3,Ribbon,Consumables,printer-consumables,Printer > Consumables > Ribbon,printer-consumables-ribbon
+248,3,Refill,Consumables,printer-consumables,Printer > Consumables > Refill,printer-consumables-refill
+249,3,Drum Unit,Consumables,printer-consumables,Printer > Consumables > Drum Unit,printer-consumables-drum-unit
+250,3,Print Head,Consumables,printer-consumables,Printer > Consumables > Print Head,printer-consumables-print-head
+251,2,Printer Paper,Printer,printer,Printer > Printer Paper,printer-printer-paper
+252,2,Printer Accessories,Printer,printer,Printer > Printer Accessories,printer-printer-accessories
+253,1,Camera,,,Camera,camera
+254,2,DSLR Camera,Camera,camera,Camera > DSLR Camera,camera-dslr-camera
+255,2,Mirrorless Camera,Camera,camera,Camera > Mirrorless Camera,camera-mirrorless-camera
+256,2,Digital Compact Camera,Camera,camera,Camera > Digital Compact Camera,camera-digital-compact-camera
+257,2,Handycam,Camera,camera,Camera > Handycam,camera-handycam
+258,2,Instant Camera,Camera,camera,Camera > Instant Camera,camera-instant-camera
+259,2,Action Camera,Camera,camera,Camera > Action Camera,camera-action-camera
+260,2,Action Camera Accessories,Camera,camera,Camera > Action Camera Accessories,camera-action-camera-accessories
+261,2,Body Camera,Camera,camera,Camera > Body Camera,camera-body-camera
+262,2,Video Camera,Camera,camera,Camera > Video Camera,camera-video-camera
+263,2,Video Conferencing,Camera,camera,Camera > Video Conferencing,camera-video-conferencing
+264,2,Video Conference Package,Camera,camera,Camera > Video Conference Package,camera-video-conference-package
+265,2,Webcam,Camera,camera,Camera > Webcam,camera-webcam
+266,2,Dash Cam,Camera,camera,Camera > Dash Cam,camera-dash-cam
+267,2,Camera Lens,Camera,camera,Camera > Camera Lens,camera-camera-lens
+268,2,Creator Bundle,Camera,camera,Camera > Creator Bundle,camera-creator-bundle
+269,2,Studio Equipment,Camera,camera,Camera > Studio Equipment,camera-studio-equipment
+270,3,Studio Microphone,Studio Equipment,camera-studio-equipment,Camera > Studio Equipment > Studio Microphone,camera-studio-equipment-studio-microphone
+271,3,Studio Monitor,Studio Equipment,camera-studio-equipment,Camera > Studio Equipment > Studio Monitor,camera-studio-equipment-studio-monitor
+272,3,Studio Headphone,Studio Equipment,camera-studio-equipment,Camera > Studio Equipment > Studio Headphone,camera-studio-equipment-studio-headphone
+273,3,Audio Interface,Studio Equipment,camera-studio-equipment,Camera > Studio Equipment > Audio Interface,camera-studio-equipment-audio-interface
+274,3,Switcher,Studio Equipment,camera-studio-equipment,Camera > Studio Equipment > Switcher,camera-studio-equipment-switcher
+275,3,Mixer,Studio Equipment,camera-studio-equipment,Camera > Studio Equipment > Mixer,camera-studio-equipment-mixer
+276,3,Studio Light,Studio Equipment,camera-studio-equipment,Camera > Studio Equipment > Studio Light,camera-studio-equipment-studio-light
+277,3,Softbox,Studio Equipment,camera-studio-equipment,Camera > Studio Equipment > Softbox,camera-studio-equipment-softbox
+278,3,Umbrella,Studio Equipment,camera-studio-equipment,Camera > Studio Equipment > Umbrella,camera-studio-equipment-umbrella
+279,3,Flash & Ring Light,Studio Equipment,camera-studio-equipment,Camera > Studio Equipment > Flash & Ring Light,camera-studio-equipment-flash-and-ring-light
+280,3,Transmitter,Studio Equipment,camera-studio-equipment,Camera > Studio Equipment > Transmitter,camera-studio-equipment-transmitter
+281,3,Tripod,Studio Equipment,camera-studio-equipment,Camera > Studio Equipment > Tripod,camera-studio-equipment-tripod
+282,2,Camera Accessories,Camera,camera,Camera > Camera Accessories,camera-camera-accessories
+283,3,DSLR Camera Accessories,Camera Accessories,camera-camera-accessories,Camera > Camera Accessories > DSLR Camera Accessories,camera-camera-accessories-dslr-camera-accessories
+284,3,Compact Camera Accessories,Camera Accessories,camera-camera-accessories,Camera > Camera Accessories > Compact Camera Accessories,camera-camera-accessories-compact-camera-accessories
+285,3,Webcam Accessories,Camera Accessories,camera-camera-accessories,Camera > Camera Accessories > Webcam Accessories,camera-camera-accessories-webcam-accessories
+286,3,Camera Flash,Camera Accessories,camera-camera-accessories,Camera > Camera Accessories > Camera Flash,camera-camera-accessories-camera-flash
+287,3,Camera Flash Trigger,Camera Accessories,camera-camera-accessories,Camera > Camera Accessories > Camera Flash Trigger,camera-camera-accessories-camera-flash-trigger
+288,3,Lens Filter,Camera Accessories,camera-camera-accessories,Camera > Camera Accessories > Lens Filter,camera-camera-accessories-lens-filter
+289,3,Lens Adapter,Camera Accessories,camera-camera-accessories,Camera > Camera Accessories > Lens Adapter,camera-camera-accessories-lens-adapter
+290,3,Battery & Charger,Camera Accessories,camera-camera-accessories,Camera > Camera Accessories > Battery & Charger,camera-camera-accessories-battery-and-charger
+291,3,Camera Bag,Camera Accessories,camera-camera-accessories,Camera > Camera Accessories > Camera Bag,camera-camera-accessories-camera-bag
+292,3,Dry Cabinet,Camera Accessories,camera-camera-accessories,Camera > Camera Accessories > Dry Cabinet,camera-camera-accessories-dry-cabinet
+293,3,Gimbal,Camera Accessories,camera-camera-accessories,Camera > Camera Accessories > Gimbal,camera-camera-accessories-gimbal
+294,1,Security,,,Security,security
+295,2,CCTV Camera,Security,security,Security > CCTV Camera,security-cctv-camera
+296,2,CC Camera,Security,security,Security > CC Camera,security-cc-camera
+297,2,IP Camera,Security,security,Security > IP Camera,security-ip-camera
+298,2,WiFi Camera,Security,security,Security > WiFi Camera,security-wifi-camera
+299,2,Portable WiFi Camera,Security,security,Security > Portable WiFi Camera,security-portable-wifi-camera
+300,2,PTZ Camera,Security,security,Security > PTZ Camera,security-ptz-camera
+301,2,Solar Camera,Security,security,Security > Solar Camera,security-solar-camera
+302,2,DVR,Security,security,Security > DVR,security-dvr
+303,2,NVR,Security,security,Security > NVR,security-nvr
+304,2,XVR,Security,security,Security > XVR,security-xvr
+305,2,CCTV Package,Security,security,Security > CCTV Package,security-cctv-package
+306,2,CC Camera Package,Security,security,Security > CC Camera Package,security-cc-camera-package
+307,2,IP Camera Package,Security,security,Security > IP Camera Package,security-ip-camera-package
+308,2,CC & IP Camera Accessories,Security,security,Security > CC & IP Camera Accessories,security-cc-and-ip-camera-accessories
+309,2,Home & Access Security,Security,security,Security > Home & Access Security,security-home-and-access-security
+310,3,Smart Lock,Home & Access Security,security-home-and-access-security,Security > Home & Access Security > Smart Lock,security-home-and-access-security-smart-lock
+311,3,Digital Door Lock,Home & Access Security,security-home-and-access-security,Security > Home & Access Security > Digital Door Lock,security-home-and-access-security-digital-door-lock
+312,3,Smart Door Bell,Home & Access Security,security-home-and-access-security,Security > Home & Access Security > Smart Door Bell,security-home-and-access-security-smart-door-bell
+313,3,Entrance Control,Home & Access Security,security-home-and-access-security,Security > Home & Access Security > Entrance Control,security-home-and-access-security-entrance-control
+314,3,Digital Locker & Vault,Home & Access Security,security-home-and-access-security,Security > Home & Access Security > Digital Locker & Vault,security-home-and-access-security-digital-locker-and-vault
+315,3,KVM Switch,Home & Access Security,security-home-and-access-security,Security > Home & Access Security > KVM Switch,security-home-and-access-security-kvm-switch
+316,2,Time Attendance & Access Control,Security,security,Security > Time Attendance & Access Control,security-time-attendance-and-access-control
+317,3,Access Control,Time Attendance & Access Control,security-time-attendance-and-access-control,Security > Time Attendance & Access Control > Access Control,security-time-attendance-and-access-control-access-control
+318,3,Access Control Accessories,Time Attendance & Access Control,security-time-attendance-and-access-control,Security > Time Attendance & Access Control > Access Control Accessories,security-time-attendance-and-access-control-access-control-accessories
+319,3,Access Control Software,Time Attendance & Access Control,security-time-attendance-and-access-control,Security > Time Attendance & Access Control > Access Control Software,security-time-attendance-and-access-control-access-control-software
+320,1,Network,,,Network,network
+321,2,Router,Network,network,Network > Router,network-router
+322,2,Pocket Router,Network,network,Network > Pocket Router,network-pocket-router
+323,2,Access Point,Network,network,Network > Access Point,network-access-point
+324,2,Network Switch,Network,network,Network > Network Switch,network-network-switch
+325,2,WiFi Range Extender,Network,network,Network > WiFi Range Extender,network-wifi-range-extender
+326,2,Firewall,Network,network,Network > Firewall,network-firewall
+327,2,Satellite Internet (Starlink),Network,network,Network > Satellite Internet (Starlink),network-satellite-internet-starlink
+328,2,Starlink Accessories,Network,network,Network > Starlink Accessories,network-starlink-accessories
+329,2,LAN Card,Network,network,Network > LAN Card,network-lan-card
+330,2,WiFi Adapter & Receiver,Network,network,Network > WiFi Adapter & Receiver,network-wifi-adapter-and-receiver
+331,2,Media Converter,Network,network,Network > Media Converter,network-media-converter
+332,2,Edge Modem,Network,network,Network > Edge Modem,network-edge-modem
+333,2,OLT,Network,network,Network > OLT,network-olt
+334,2,ONU,Network,network,Network > ONU,network-onu
+335,2,SFP & Network Transceiver,Network,network,Network > SFP & Network Transceiver,network-sfp-and-network-transceiver
+336,2,PoE Injector,Network,network,Network > PoE Injector,network-poe-injector
+337,2,Patch Panel,Network,network,Network > Patch Panel,network-patch-panel
+338,2,Modular Jack,Network,network,Network > Modular Jack,network-modular-jack
+339,2,Faceplate,Network,network,Network > Faceplate,network-faceplate
+340,2,Networking Cable,Network,network,Network > Networking Cable,network-networking-cable
+341,3,UTP Cable,Networking Cable,network-networking-cable,Network > Networking Cable > UTP Cable,network-networking-cable-utp-cable
+342,3,Fiber Optic Cable,Networking Cable,network-networking-cable,Network > Networking Cable > Fiber Optic Cable,network-networking-cable-fiber-optic-cable
+343,3,Patch Cord,Networking Cable,network-networking-cable,Network > Networking Cable > Patch Cord,network-networking-cable-patch-cord
+344,3,Cable Management,Networking Cable,network-networking-cable,Network > Networking Cable > Cable Management,network-networking-cable-cable-management
+345,2,Network Tools & Accessories,Network,network,Network > Network Tools & Accessories,network-network-tools-and-accessories
+346,3,Connector,Network Tools & Accessories,network-network-tools-and-accessories,Network > Network Tools & Accessories > Connector,network-network-tools-and-accessories-connector
+347,3,Crimping Tool,Network Tools & Accessories,network-network-tools-and-accessories,Network > Network Tools & Accessories > Crimping Tool,network-network-tools-and-accessories-crimping-tool
+348,3,Punch Down Tool,Network Tools & Accessories,network-network-tools-and-accessories,Network > Network Tools & Accessories > Punch Down Tool,network-network-tools-and-accessories-punch-down-tool
+349,3,Cable Tester,Network Tools & Accessories,network-network-tools-and-accessories,Network > Network Tools & Accessories > Cable Tester,network-network-tools-and-accessories-cable-tester
+350,3,Splicer Machine,Network Tools & Accessories,network-network-tools-and-accessories,Network > Network Tools & Accessories > Splicer Machine,network-network-tools-and-accessories-splicer-machine
+351,1,Sound,,,Sound,sound
+352,2,Speaker,Sound,sound,Sound > Speaker,sound-speaker
+353,2,Multimedia Speaker,Sound,sound,Sound > Multimedia Speaker,sound-multimedia-speaker
+354,2,Portable Speaker,Sound,sound,Sound > Portable Speaker,sound-portable-speaker
+355,2,Bluetooth Speaker,Sound,sound,Sound > Bluetooth Speaker,sound-bluetooth-speaker
+356,2,Soundbar,Sound,sound,Sound > Soundbar,sound-soundbar
+357,2,Home Theater System,Sound,sound,Sound > Home Theater System,sound-home-theater-system
+358,2,PA System,Sound,sound,Sound > PA System,sound-pa-system
+359,2,Amplifier,Sound,sound,Sound > Amplifier,sound-amplifier
+360,2,Audio DAC & Amplifier,Sound,sound,Sound > Audio DAC & Amplifier,sound-audio-dac-and-amplifier
+361,2,Headphone,Sound,sound,Sound > Headphone,sound-headphone
+362,2,Bluetooth Headphone,Sound,sound,Sound > Bluetooth Headphone,sound-bluetooth-headphone
+363,2,Earphone,Sound,sound,Sound > Earphone,sound-earphone
+364,2,Earbuds,Sound,sound,Sound > Earbuds,sound-earbuds
+365,2,Neckband,Sound,sound,Sound > Neckband,sound-neckband
+366,2,Music Player,Sound,sound,Sound > Music Player,sound-music-player
+367,2,Microphone,Sound,sound,Sound > Microphone,sound-microphone
+368,2,Voice Recorder,Sound,sound,Sound > Voice Recorder,sound-voice-recorder
+369,2,Megaphone,Sound,sound,Sound > Megaphone,sound-megaphone
+370,2,Musical Instrument,Sound,sound,Sound > Musical Instrument,sound-musical-instrument
+371,2,Audio Conference Package,Sound,sound,Sound > Audio Conference Package,sound-audio-conference-package
+372,2,Sound System Accessories,Sound,sound,Sound > Sound System Accessories,sound-sound-system-accessories
+373,1,Office Items,,,Office Items,office-items
+374,2,Photocopier,Office Items,office-items,Office Items > Photocopier,office-items-photocopier
+375,2,Photocopier Accessories,Office Items,office-items,Office Items > Photocopier Accessories,office-items-photocopier-accessories
+376,2,Scanner,Office Items,office-items,Office Items > Scanner,office-items-scanner
+377,3,Flatbed Scanner,Scanner,office-items-scanner,Office Items > Scanner > Flatbed Scanner,office-items-scanner-flatbed-scanner
+378,3,Sheetfed & Flatbed Scanner,Scanner,office-items-scanner,Office Items > Scanner > Sheetfed & Flatbed Scanner,office-items-scanner-sheetfed-and-flatbed-scanner
+379,3,Document & Book Scanner,Scanner,office-items-scanner,Office Items > Scanner > Document & Book Scanner,office-items-scanner-document-and-book-scanner
+380,3,Cheque Scanner,Scanner,office-items-scanner,Office Items > Scanner > Cheque Scanner,office-items-scanner-cheque-scanner
+381,3,Large Format Scanner,Scanner,office-items-scanner,Office Items > Scanner > Large Format Scanner,office-items-scanner-large-format-scanner
+382,2,Projector,Office Items,office-items,Office Items > Projector,office-items-projector
+383,3,Projection Screen,Projector,office-items-projector,Office Items > Projector > Projection Screen,office-items-projector-projection-screen
+384,3,Projector Mount & Ceiling Kit,Projector,office-items-projector,Office Items > Projector > Projector Mount & Ceiling Kit,office-items-projector-projector-mount-and-ceiling-kit
+385,3,Projector Accessories,Projector,office-items-projector,Office Items > Projector > Projector Accessories,office-items-projector-projector-accessories
+386,3,Presenter,Projector,office-items-projector,Office Items > Projector > Presenter,office-items-projector-presenter
+387,2,Digital Display,Office Items,office-items,Office Items > Digital Display,office-items-digital-display
+388,3,Interactive Flat Panel,Digital Display,office-items-digital-display,Office Items > Digital Display > Interactive Flat Panel,office-items-digital-display-interactive-flat-panel
+389,3,Video Wall,Digital Display,office-items-digital-display,Office Items > Digital Display > Video Wall,office-items-digital-display-video-wall
+390,3,Commercial Display,Digital Display,office-items-digital-display,Office Items > Digital Display > Commercial Display,office-items-digital-display-commercial-display
+391,3,Digital Kiosk,Digital Display,office-items-digital-display,Office Items > Digital Display > Digital Kiosk,office-items-digital-display-digital-kiosk
+392,3,Digital Signage,Digital Display,office-items-digital-display,Office Items > Digital Display > Digital Signage,office-items-digital-display-digital-signage
+393,3,OPS,Digital Display,office-items-digital-display,Office Items > Digital Display > OPS,office-items-digital-display-ops
+394,3,Digital Display Accessories,Digital Display,office-items-digital-display,Office Items > Digital Display > Digital Display Accessories,office-items-digital-display-digital-display-accessories
+395,2,POS System,Office Items,office-items,Office Items > POS System,office-items-pos-system
+396,3,POS Terminal,POS System,office-items-pos-system,Office Items > POS System > POS Terminal,office-items-pos-system-pos-terminal
+397,3,POS Printer,POS System,office-items-pos-system,Office Items > POS System > POS Printer,office-items-pos-system-pos-printer
+398,3,Thermal POS Printer,POS System,office-items-pos-system,Office Items > POS System > Thermal POS Printer,office-items-pos-system-thermal-pos-printer
+399,3,Label Printer,POS System,office-items-pos-system,Office Items > POS System > Label Printer,office-items-pos-system-label-printer
+400,3,Barcode & QR Scanner,POS System,office-items-pos-system,Office Items > POS System > Barcode & QR Scanner,office-items-pos-system-barcode-and-qr-scanner
+401,3,Weighing Scale,POS System,office-items-pos-system,Office Items > POS System > Weighing Scale,office-items-pos-system-weighing-scale
+402,3,Cash Register & Drawer,POS System,office-items-pos-system,Office Items > POS System > Cash Register & Drawer,office-items-pos-system-cash-register-and-drawer
+403,3,POS & Label Supplies,POS System,office-items-pos-system,Office Items > POS System > POS & Label Supplies,office-items-pos-system-pos-and-label-supplies
+404,3,POS Accessories,POS System,office-items-pos-system,Office Items > POS System > POS Accessories,office-items-pos-system-pos-accessories
+405,2,Telephone & Conference,Office Items,office-items,Office Items > Telephone & Conference,office-items-telephone-and-conference
+406,3,Land Phone Set,Telephone & Conference,office-items-telephone-and-conference,Office Items > Telephone & Conference > Land Phone Set,office-items-telephone-and-conference-land-phone-set
+407,3,IP Phone Set,Telephone & Conference,office-items-telephone-and-conference,Office Items > Telephone & Conference > IP Phone Set,office-items-telephone-and-conference-ip-phone-set
+408,3,Fax Machine,Telephone & Conference,office-items-telephone-and-conference,Office Items > Telephone & Conference > Fax Machine,office-items-telephone-and-conference-fax-machine
+409,3,Telephone & Fax Accessories,Telephone & Conference,office-items-telephone-and-conference,Office Items > Telephone & Conference > Telephone & Fax Accessories,office-items-telephone-and-conference-telephone-and-fax-accessories
+410,3,Conference System,Telephone & Conference,office-items-telephone-and-conference,Office Items > Telephone & Conference > Conference System,office-items-telephone-and-conference-conference-system
+411,3,Intercom Package,Telephone & Conference,office-items-telephone-and-conference,Office Items > Telephone & Conference > Intercom Package,office-items-telephone-and-conference-intercom-package
+412,3,PA System,Telephone & Conference,office-items-telephone-and-conference,Office Items > Telephone & Conference > PA System,office-items-telephone-and-conference-pa-system
+413,2,Money Counting Machine,Office Items,office-items,Office Items > Money Counting Machine,office-items-money-counting-machine
+414,2,Laminating & Binding Machine,Office Items,office-items,Office Items > Laminating & Binding Machine,office-items-laminating-and-binding-machine
+415,2,Paper Shredder,Office Items,office-items,Office Items > Paper Shredder,office-items-paper-shredder
+416,2,Safe Box / Locker / Vault,Office Items,office-items,Office Items > Safe Box / Locker / Vault,office-items-safe-box-locker-vault
+417,2,Calculator,Office Items,office-items,Office Items > Calculator,office-items-calculator
+418,1,Accessories,,,Accessories,accessories
+419,2,"Cable, Converter & Hub",Accessories,accessories,"Accessories > Cable, Converter & Hub",accessories-cable-converter-and-hub
+420,3,USB Cable,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > USB Cable",accessories-cable-converter-and-hub-usb-cable
+421,3,Audio Cable,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > Audio Cable",accessories-cable-converter-and-hub-audio-cable
+422,3,HDMI Cable,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > HDMI Cable",accessories-cable-converter-and-hub-hdmi-cable
+423,3,VGA Cable,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > VGA Cable",accessories-cable-converter-and-hub-vga-cable
+424,3,DisplayPort Cable,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > DisplayPort Cable",accessories-cable-converter-and-hub-displayport-cable
+425,3,Printer Cable,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > Printer Cable",accessories-cable-converter-and-hub-printer-cable
+426,3,USB Converter,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > USB Converter",accessories-cable-converter-and-hub-usb-converter
+427,3,Audio Converter,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > Audio Converter",accessories-cable-converter-and-hub-audio-converter
+428,3,Type-C Converter,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > Type-C Converter",accessories-cable-converter-and-hub-type-c-converter
+429,3,HDMI Converter,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > HDMI Converter",accessories-cable-converter-and-hub-hdmi-converter
+430,3,VGA Converter,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > VGA Converter",accessories-cable-converter-and-hub-vga-converter
+431,3,DisplayPort Converter,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > DisplayPort Converter",accessories-cable-converter-and-hub-displayport-converter
+432,3,DVI Converter,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > DVI Converter",accessories-cable-converter-and-hub-dvi-converter
+433,3,Console Converter,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > Console Converter",accessories-cable-converter-and-hub-console-converter
+434,3,USB Hubs & Docks,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > USB Hubs & Docks",accessories-cable-converter-and-hub-usb-hubs-and-docks
+435,3,Bluetooth Adapter & Receiver,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > Bluetooth Adapter & Receiver",accessories-cable-converter-and-hub-bluetooth-adapter-and-receiver
+436,3,Capture Card,"Cable, Converter & Hub",accessories-cable-converter-and-hub,"Accessories > Cable, Converter & Hub > Capture Card",accessories-cable-converter-and-hub-capture-card
+437,2,Electrical & Power,Accessories,accessories,Accessories > Electrical & Power,accessories-electrical-and-power
+438,3,Power Strip,Electrical & Power,accessories-electrical-and-power,Accessories > Electrical & Power > Power Strip,accessories-electrical-and-power-power-strip
+439,3,Socket,Electrical & Power,accessories-electrical-and-power,Accessories > Electrical & Power > Socket,accessories-electrical-and-power-socket
+440,3,Dry Cell Battery,Electrical & Power,accessories-electrical-and-power,Accessories > Electrical & Power > Dry Cell Battery,accessories-electrical-and-power-dry-cell-battery
+441,3,Power Bank,Electrical & Power,accessories-electrical-and-power,Accessories > Electrical & Power > Power Bank,accessories-electrical-and-power-power-bank
+442,3,Wall Charger,Electrical & Power,accessories-electrical-and-power,Accessories > Electrical & Power > Wall Charger,accessories-electrical-and-power-wall-charger
+443,3,Mini UPS,Electrical & Power,accessories-electrical-and-power,Accessories > Electrical & Power > Mini UPS,accessories-electrical-and-power-mini-ups
+444,3,Power Station,Electrical & Power,accessories-electrical-and-power,Accessories > Electrical & Power > Power Station,accessories-electrical-and-power-power-station
+445,3,Inverter,Electrical & Power,accessories-electrical-and-power,Accessories > Electrical & Power > Inverter,accessories-electrical-and-power-inverter
+446,3,Solar Panel,Electrical & Power,accessories-electrical-and-power,Accessories > Electrical & Power > Solar Panel,accessories-electrical-and-power-solar-panel
+447,3,Blower,Electrical & Power,accessories-electrical-and-power,Accessories > Electrical & Power > Blower,accessories-electrical-and-power-blower
+448,2,Desk & Input Accessories,Accessories,accessories,Accessories > Desk & Input Accessories,accessories-desk-and-input-accessories
+449,3,Keyboard,Desk & Input Accessories,accessories-desk-and-input-accessories,Accessories > Desk & Input Accessories > Keyboard,accessories-desk-and-input-accessories-keyboard
+450,3,Keyboard Keycaps,Desk & Input Accessories,accessories-desk-and-input-accessories,Accessories > Desk & Input Accessories > Keyboard Keycaps,accessories-desk-and-input-accessories-keyboard-keycaps
+451,3,Mouse,Desk & Input Accessories,accessories-desk-and-input-accessories,Accessories > Desk & Input Accessories > Mouse,accessories-desk-and-input-accessories-mouse
+452,3,Mouse Pad,Desk & Input Accessories,accessories-desk-and-input-accessories,Accessories > Desk & Input Accessories > Mouse Pad,accessories-desk-and-input-accessories-mouse-pad
+453,3,Mouse Bungee,Desk & Input Accessories,accessories-desk-and-input-accessories,Accessories > Desk & Input Accessories > Mouse Bungee,accessories-desk-and-input-accessories-mouse-bungee
+454,3,Wrist Rest,Desk & Input Accessories,accessories-desk-and-input-accessories,Accessories > Desk & Input Accessories > Wrist Rest,accessories-desk-and-input-accessories-wrist-rest
+455,3,Headphone Stand,Desk & Input Accessories,accessories-desk-and-input-accessories,Accessories > Desk & Input Accessories > Headphone Stand,accessories-desk-and-input-accessories-headphone-stand
+456,3,Bag,Desk & Input Accessories,accessories-desk-and-input-accessories,Accessories > Desk & Input Accessories > Bag,accessories-desk-and-input-accessories-bag
+457,3,Cable Organizer,Desk & Input Accessories,accessories-desk-and-input-accessories,Accessories > Desk & Input Accessories > Cable Organizer,accessories-desk-and-input-accessories-cable-organizer
+458,3,Phone Holder,Desk & Input Accessories,accessories-desk-and-input-accessories,Accessories > Desk & Input Accessories > Phone Holder,accessories-desk-and-input-accessories-phone-holder
+459,3,Selfie Stick,Desk & Input Accessories,accessories-desk-and-input-accessories,Accessories > Desk & Input Accessories > Selfie Stick,accessories-desk-and-input-accessories-selfie-stick
+460,3,Screen Cleaner,Desk & Input Accessories,accessories-desk-and-input-accessories,Accessories > Desk & Input Accessories > Screen Cleaner,accessories-desk-and-input-accessories-screen-cleaner
+461,3,Digital Pen,Desk & Input Accessories,accessories-desk-and-input-accessories,Accessories > Desk & Input Accessories > Digital Pen,accessories-desk-and-input-accessories-digital-pen
+462,3,Signature Pad,Desk & Input Accessories,accessories-desk-and-input-accessories,Accessories > Desk & Input Accessories > Signature Pad,accessories-desk-and-input-accessories-signature-pad
+463,3,RGB Controller,Desk & Input Accessories,accessories-desk-and-input-accessories,Accessories > Desk & Input Accessories > RGB Controller,accessories-desk-and-input-accessories-rgb-controller
+464,3,Thermal Paste,Desk & Input Accessories,accessories-desk-and-input-accessories,Accessories > Desk & Input Accessories > Thermal Paste,accessories-desk-and-input-accessories-thermal-paste
+465,1,Software,,,Software,software
+466,2,Antivirus & Security,Software,software,Software > Antivirus & Security,software-antivirus-and-security
+467,3,For Home User,Antivirus & Security,software-antivirus-and-security,Software > Antivirus & Security > For Home User,software-antivirus-and-security-for-home-user
+468,3,For Business Users,Antivirus & Security,software-antivirus-and-security,Software > Antivirus & Security > For Business Users,software-antivirus-and-security-for-business-users
+469,3,Bitdefender,Antivirus & Security,software-antivirus-and-security,Software > Antivirus & Security > Bitdefender,software-antivirus-and-security-bitdefender
+470,3,Kaspersky,Antivirus & Security,software-antivirus-and-security,Software > Antivirus & Security > Kaspersky,software-antivirus-and-security-kaspersky
+471,3,ESET,Antivirus & Security,software-antivirus-and-security,Software > Antivirus & Security > ESET,software-antivirus-and-security-eset
+472,3,Norton,Antivirus & Security,software-antivirus-and-security,Software > Antivirus & Security > Norton,software-antivirus-and-security-norton
+473,3,Trend Micro,Antivirus & Security,software-antivirus-and-security,Software > Antivirus & Security > Trend Micro,software-antivirus-and-security-trend-micro
+474,3,eScan,Antivirus & Security,software-antivirus-and-security,Software > Antivirus & Security > eScan,software-antivirus-and-security-escan
+475,3,REVE Antivirus,Antivirus & Security,software-antivirus-and-security,Software > Antivirus & Security > REVE Antivirus,software-antivirus-and-security-reve-antivirus
+476,2,Operating System,Software,software,Software > Operating System,software-operating-system
+477,2,MS Office,Software,software,Software > MS Office,software-ms-office
+478,2,Office Application,Software,software,Software > Office Application,software-office-application
+479,2,Database Server Solution,Software,software,Software > Database Server Solution,software-database-server-solution
+480,2,Mail Server Solution,Software,software,Software > Mail Server Solution,software-mail-server-solution
+481,2,Cloud Solutions,Software,software,Software > Cloud Solutions,software-cloud-solutions
+482,2,Adobe,Software,software,Software > Adobe,software-adobe
+483,2,Graphics Editing,Software,software,Software > Graphics Editing,software-graphics-editing
+484,2,AutoDesk & Engineering Design,Software,software,Software > AutoDesk & Engineering Design,software-autodesk-and-engineering-design
+485,2,VMware,Software,software,Software > VMware,software-vmware
+486,2,AnyDesk & Remote Management,Software,software,Software > AnyDesk & Remote Management,software-anydesk-and-remote-management
+487,2,Bangla Typing Software,Software,software,Software > Bangla Typing Software,software-bangla-typing-software
+488,2,PiHR Software,Software,software,Software > PiHR Software,software-pihr-software
+489,1,Appliances,,,Appliances,appliances
+490,2,Home Cooling & Air,Appliances,appliances,Appliances > Home Cooling & Air,appliances-home-cooling-and-air
+491,3,Split AC,Home Cooling & Air,appliances-home-cooling-and-air,Appliances > Home Cooling & Air > Split AC,appliances-home-cooling-and-air-split-ac
+492,3,Cassette AC,Home Cooling & Air,appliances-home-cooling-and-air,Appliances > Home Cooling & Air > Cassette AC,appliances-home-cooling-and-air-cassette-ac
+493,3,Portable AC,Home Cooling & Air,appliances-home-cooling-and-air,Appliances > Home Cooling & Air > Portable AC,appliances-home-cooling-and-air-portable-ac
+494,3,Floor Standing AC,Home Cooling & Air,appliances-home-cooling-and-air,Appliances > Home Cooling & Air > Floor Standing AC,appliances-home-cooling-and-air-floor-standing-ac
+495,3,Air Curtain,Home Cooling & Air,appliances-home-cooling-and-air,Appliances > Home Cooling & Air > Air Curtain,appliances-home-cooling-and-air-air-curtain
+496,3,Air Cooler,Home Cooling & Air,appliances-home-cooling-and-air,Appliances > Home Cooling & Air > Air Cooler,appliances-home-cooling-and-air-air-cooler
+497,3,Air Purifier,Home Cooling & Air,appliances-home-cooling-and-air,Appliances > Home Cooling & Air > Air Purifier,appliances-home-cooling-and-air-air-purifier
+498,3,Dehumidifier,Home Cooling & Air,appliances-home-cooling-and-air,Appliances > Home Cooling & Air > Dehumidifier,appliances-home-cooling-and-air-dehumidifier
+499,3,Room Heater,Home Cooling & Air,appliances-home-cooling-and-air,Appliances > Home Cooling & Air > Room Heater,appliances-home-cooling-and-air-room-heater
+500,2,Refrigerator & Freezer,Appliances,appliances,Appliances > Refrigerator & Freezer,appliances-refrigerator-and-freezer
+501,3,Refrigerator,Refrigerator & Freezer,appliances-refrigerator-and-freezer,Appliances > Refrigerator & Freezer > Refrigerator,appliances-refrigerator-and-freezer-refrigerator
+502,3,Freezer,Refrigerator & Freezer,appliances-refrigerator-and-freezer,Appliances > Refrigerator & Freezer > Freezer,appliances-refrigerator-and-freezer-freezer
+503,2,Kitchen Appliances,Appliances,appliances,Appliances > Kitchen Appliances,appliances-kitchen-appliances
+504,3,Oven,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Oven,appliances-kitchen-appliances-oven
+505,3,Blender & Grinder,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Blender & Grinder,appliances-kitchen-appliances-blender-and-grinder
+506,3,Mixer Grinder,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Mixer Grinder,appliances-kitchen-appliances-mixer-grinder
+507,3,Food Processor,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Food Processor,appliances-kitchen-appliances-food-processor
+508,3,Juicer,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Juicer,appliances-kitchen-appliances-juicer
+509,3,Dishwasher,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Dishwasher,appliances-kitchen-appliances-dishwasher
+510,3,Toaster,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Toaster,appliances-kitchen-appliances-toaster
+511,3,Grilling Machine,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Grilling Machine,appliances-kitchen-appliances-grilling-machine
+512,3,Air Fryer,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Air Fryer,appliances-kitchen-appliances-air-fryer
+513,3,Coffee Machine,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Coffee Machine,appliances-kitchen-appliances-coffee-machine
+514,3,Milk Frother,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Milk Frother,appliances-kitchen-appliances-milk-frother
+515,3,Coffee Grinder,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Coffee Grinder,appliances-kitchen-appliances-coffee-grinder
+516,3,Rice Cooker,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Rice Cooker,appliances-kitchen-appliances-rice-cooker
+517,3,Electric Kettle,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Electric Kettle,appliances-kitchen-appliances-electric-kettle
+518,3,Induction Cooker,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Induction Cooker,appliances-kitchen-appliances-induction-cooker
+519,3,Pressure Cooker,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Pressure Cooker,appliances-kitchen-appliances-pressure-cooker
+520,3,Gas Stove,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Gas Stove,appliances-kitchen-appliances-gas-stove
+521,3,Kitchen Hood,Kitchen Appliances,appliances-kitchen-appliances,Appliances > Kitchen Appliances > Kitchen Hood,appliances-kitchen-appliances-kitchen-hood
+522,2,Water Care,Appliances,appliances,Appliances > Water Care,appliances-water-care
+523,3,Water Purifier,Water Care,appliances-water-care,Appliances > Water Care > Water Purifier,appliances-water-care-water-purifier
+524,3,Water Heater / Geyser,Water Care,appliances-water-care,Appliances > Water Care > Water Heater / Geyser,appliances-water-care-water-heater-geyser
+525,3,Flask,Water Care,appliances-water-care,Appliances > Water Care > Flask,appliances-water-care-flask
+526,2,Home Care,Appliances,appliances,Appliances > Home Care,appliances-home-care
+527,3,Vacuum Cleaner,Home Care,appliances-home-care,Appliances > Home Care > Vacuum Cleaner,appliances-home-care-vacuum-cleaner
+528,3,Iron & Steamer,Home Care,appliances-home-care,Appliances > Home Care > Iron & Steamer,appliances-home-care-iron-and-steamer
+529,3,Washing Machine,Home Care,appliances-home-care,Appliances > Home Care > Washing Machine,appliances-home-care-washing-machine
+530,3,Sewing Machine,Home Care,appliances-home-care,Appliances > Home Care > Sewing Machine,appliances-home-care-sewing-machine
+531,3,Pest Control,Home Care,appliances-home-care,Appliances > Home Care > Pest Control,appliances-home-care-pest-control
+532,2,Fan & Lighting,Appliances,appliances,Appliances > Fan & Lighting,appliances-fan-and-lighting
+533,3,Ceiling Fan,Fan & Lighting,appliances-fan-and-lighting,Appliances > Fan & Lighting > Ceiling Fan,appliances-fan-and-lighting-ceiling-fan
+534,3,Stand / Table Fan,Fan & Lighting,appliances-fan-and-lighting,Appliances > Fan & Lighting > Stand / Table Fan,appliances-fan-and-lighting-stand-table-fan
+535,3,Portable Fan,Fan & Lighting,appliances-fan-and-lighting,Appliances > Fan & Lighting > Portable Fan,appliances-fan-and-lighting-portable-fan
+536,3,Exhaust Fan,Fan & Lighting,appliances-fan-and-lighting,Appliances > Fan & Lighting > Exhaust Fan,appliances-fan-and-lighting-exhaust-fan
+537,3,Bulb,Fan & Lighting,appliances-fan-and-lighting,Appliances > Fan & Lighting > Bulb,appliances-fan-and-lighting-bulb
+538,3,Portable Light,Fan & Lighting,appliances-fan-and-lighting,Appliances > Fan & Lighting > Portable Light,appliances-fan-and-lighting-portable-light
+539,3,Lamp Light,Fan & Lighting,appliances-fan-and-lighting,Appliances > Fan & Lighting > Lamp Light,appliances-fan-and-lighting-lamp-light
+540,2,Personal & Health Care,Appliances,appliances,Appliances > Personal & Health Care,appliances-personal-and-health-care
+541,3,Hair Dryer,Personal & Health Care,appliances-personal-and-health-care,Appliances > Personal & Health Care > Hair Dryer,appliances-personal-and-health-care-hair-dryer
+542,3,Hair Straightener,Personal & Health Care,appliances-personal-and-health-care,Appliances > Personal & Health Care > Hair Straightener,appliances-personal-and-health-care-hair-straightener
+543,3,Shaver & Trimmer,Personal & Health Care,appliances-personal-and-health-care,Appliances > Personal & Health Care > Shaver & Trimmer,appliances-personal-and-health-care-shaver-and-trimmer
+544,3,Blood Pressure Monitor,Personal & Health Care,appliances-personal-and-health-care,Appliances > Personal & Health Care > Blood Pressure Monitor,appliances-personal-and-health-care-blood-pressure-monitor
+545,3,Thermometer,Personal & Health Care,appliances-personal-and-health-care,Appliances > Personal & Health Care > Thermometer,appliances-personal-and-health-care-thermometer
+546,3,Nebulizer,Personal & Health Care,appliances-personal-and-health-care,Appliances > Personal & Health Care > Nebulizer,appliances-personal-and-health-care-nebulizer
+547,3,Weight Scale,Personal & Health Care,appliances-personal-and-health-care,Appliances > Personal & Health Care > Weight Scale,appliances-personal-and-health-care-weight-scale
+548,3,Massager & Therapy,Personal & Health Care,appliances-personal-and-health-care,Appliances > Personal & Health Care > Massager & Therapy,appliances-personal-and-health-care-massager-and-therapy
