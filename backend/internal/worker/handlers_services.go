@@ -38,8 +38,8 @@ type ServicesSweepSummary struct {
 // - Marks ended AMC/SLA contracts EXPIRED and <=30-day contracts EXPIRING_SOON.
 // - Transitions due PENDING amc_bills to INVOICED.
 // - Reports 7-day upcoming PM visit slots and 30-day retention release reminders.
-func BuildDailyServicesSweepHandler(platformDB *sql.DB, tenantPool *storeDB.TenantPoolManager, encryptionKey []byte) JobHandler {
-	return func(ctx context.Context, env JobEnvelope) error {
+func BuildDailyServicesSweepHandler(platformDB *sql.DB, tenantPool *storeDB.TenantPoolManager, encryptionKey []byte) JobHandlerFunc {
+	return func(ctx context.Context, env *JobEnvelope) error {
 		tenants, err := loadActiveTenants(ctx, platformDB)
 		if err != nil {
 			return err
