@@ -47,13 +47,13 @@ export const SettingsPage: React.FC = () => {
         </p>
       </header>
 
-      <nav className="flex gap-1.5 border-b border-slate-200 pb-2" aria-label="Settings sections">
+      <nav className="flex gap-1.5 overflow-x-auto border-b border-slate-200 pb-2" aria-label="Settings sections">
         {tabs.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             type="button"
             onClick={() => setActiveTab(id)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold ${
+            className={`whitespace-nowrap flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold ${
               activeTab === id ? 'bg-teal-600 text-white' : 'text-slate-600 hover:bg-slate-100'
             }`}
           >

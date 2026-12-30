@@ -462,7 +462,7 @@ func (s *Service) ListAllDomains(ctx context.Context) ([]DomainDetail, error) {
 	}
 	defer rows.Close()
 
-	var results []DomainDetail
+	results := make([]DomainDetail, 0)
 	for rows.Next() {
 		var item DomainDetail
 		if err := rows.Scan(

@@ -27,12 +27,13 @@ export const AuditLogsPage: React.FC = () => {
   const fetchLogs = () => void logsQuery.refetch();
 
   const filteredLogs = logs.filter((l) => {
-    const matchesSearch =
-      l.user_email.toLowerCase().includes(search.toLowerCase()) ||
-      l.action.toLowerCase().includes(search.toLowerCase()) ||
-      l.resource_id.toLowerCase().includes(search.toLowerCase()) ||
-      l.client_ip.toLowerCase().includes(search.toLowerCase());
-    return matchesSearch;
+    const q = search.toLowerCase();
+    return (
+      (l.user_email ?? '').toLowerCase().includes(q) ||
+      (l.action ?? '').toLowerCase().includes(q) ||
+      (l.resource_id ?? '').toLowerCase().includes(q) ||
+      (l.client_ip ?? '').toLowerCase().includes(q)
+    );
   });
 
   return (
@@ -238,16 +239,29 @@ export const AuditLogsPage: React.FC = () => {
                 </div>
               </div>
 
+              {inspectedLog.payload_before && (
+                <div>
+                  <h4 className="text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
+                    State Before Change
+                  </h4>
+                  <pre className="bg-slate-950 text-amber-300 p-4 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed border border-slate-800">
+                    {JSON.stringify(inspectedLog.payload_before, null, 2)}
+                  </pre>
+                </div>
+              )}
+
               <div>
                 <h4 className="text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
                   Mutation State (After Change)
                 </h4>
-                {inspectedLog.payload_after || inspectedLog.payload_before ? (
+                {inspectedLog.payload_after ? (
                   <pre className="bg-slate-950 text-emerald-400 p-4 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed border border-slate-800">
-                    {JSON.stringify(inspectedLog.payload_after || inspectedLog.payload_before, null, 2)}
+                    {JSON.stringify(inspectedLog.payload_after, null, 2)}
                   </pre>
                 ) : (
-                  <p className="text-xs text-slate-500">No payload recorded for this event.</p>
+                  <p className="text-xs text-slate-500">
+                    {inspectedLog.payload_before ? 'No after-change payload recorded.' : 'No payload recorded for this event.'}
+                  </p>
                 )}
               </div>
 

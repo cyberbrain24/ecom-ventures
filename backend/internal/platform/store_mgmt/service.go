@@ -358,7 +358,7 @@ func (s *Service) ListStores(ctx context.Context, params StoreFilterParams) ([]S
 	}
 	defer rows.Close()
 
-	var results []StoreSummaryResponse
+	results := make([]StoreSummaryResponse, 0)
 	for rows.Next() {
 		var item StoreSummaryResponse
 		if err := rows.Scan(
@@ -409,7 +409,7 @@ func (s *Service) GetStoreDetails(ctx context.Context, storeID string) (*StoreDe
 	}
 	defer domainRows.Close()
 
-	var domains []models.Domain
+	domains := make([]models.Domain, 0)
 	for domainRows.Next() {
 		var d models.Domain
 		if err := domainRows.Scan(&d.ID, &d.StoreID, &d.Domain, &d.IsPrimary, &d.IsCustom, &d.SSLStatus, &d.CreatedAt, &d.UpdatedAt); err != nil {
@@ -526,7 +526,7 @@ func (s *Service) GetProvisioningLogs(ctx context.Context, storeID string) ([]mo
 	}
 	defer rows.Close()
 
-	var logs []models.StoreProvisioningLog
+	logs := make([]models.StoreProvisioningLog, 0)
 	for rows.Next() {
 		var l models.StoreProvisioningLog
 		if err := rows.Scan(&l.ID, &l.StoreID, &l.Step, &l.StepOrder, &l.Status, &l.Details, &l.ErrorMessage, &l.StartedAt, &l.CompletedAt); err != nil {

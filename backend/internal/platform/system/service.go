@@ -49,7 +49,7 @@ func (s *Service) ListAdmins(ctx context.Context) ([]models.PlatformUser, error)
 	}
 	defer rows.Close()
 
-	var users []models.PlatformUser
+	users := make([]models.PlatformUser, 0)
 	for rows.Next() {
 		var u models.PlatformUser
 		if err := rows.Scan(
@@ -128,7 +128,7 @@ func (s *Service) ListAuditLogs(ctx context.Context, action string, limit int) (
 	}
 	defer rows.Close()
 
-	var logs []models.AuditLog
+	logs := make([]models.AuditLog, 0)
 	for rows.Next() {
 		var l models.AuditLog
 		var beforeBytes, afterBytes []byte

@@ -45,6 +45,9 @@ export const DomainsPage: React.FC = () => {
   const domains = domainsQuery.data?.domains ?? [];
   const stores = domainsQuery.data?.stores ?? [];
   const isLoading = domainsQuery.isLoading;
+  const dataError = domainsQuery.error
+    ? apiErrorMessage(domainsQuery.error, 'Could not load domain network records.')
+    : null;
 
   const fetchData = async () => {
     await Promise.all([
@@ -153,6 +156,12 @@ export const DomainsPage: React.FC = () => {
       </div>
 
       {/* Feedback Banner */}
+      {dataError && (
+        <div role="alert" className="rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800 whitespace-pre-line">
+          {dataError}
+        </div>
+      )}
+
       {feedback && (
         <div
           className={`p-3 rounded-lg text-xs font-semibold flex items-center justify-between ${
@@ -176,7 +185,9 @@ export const DomainsPage: React.FC = () => {
         {isLoading ? (
           <div className="p-8 text-center text-slate-500 text-xs">Loading domain network records...</div>
         ) : domains.length === 0 ? (
-          <div className="p-8 text-center text-slate-500 text-xs">No custom domains configured.</div>
+          <div className="p-8 text-center text-slate-500 text-xs">
+            {dataError ? 'Domain records could not be loaded.' : 'No custom domains configured.'}
+          </div>
         ) : (
           <>
             {/* Mobile/Tablet Card Stack View (< 1024px) */}
@@ -226,7 +237,10 @@ export const DomainsPage: React.FC = () => {
                         </span>
                       ) : (
                         <button
-                          onClick={() => setActiveInstructionsDomain(dom)}
+                          onClick={() => {
+                            setVerifyError(null);
+                            setActiveInstructionsDomain(dom);
+                          }}
                           className="text-teal-600 hover:text-teal-800 font-semibold underline text-xs min-h-[36px] inline-flex items-center"
                         >
                           Setup DNS
@@ -325,7 +339,10 @@ export const DomainsPage: React.FC = () => {
                           </span>
                         ) : (
                           <button
-                            onClick={() => setActiveInstructionsDomain(dom)}
+                            onClick={() => {
+                              setVerifyError(null);
+                              setActiveInstructionsDomain(dom);
+                            }}
                             className="text-teal-600 hover:text-teal-800 font-semibold underline text-xs"
                           >
                             Setup DNS

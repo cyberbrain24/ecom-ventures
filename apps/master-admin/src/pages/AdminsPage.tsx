@@ -162,8 +162,8 @@ export const AdminsPage: React.FC = () => {
         </button>
       </div>
 
-      {/* Metric Cards - 7 Columns in One Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3">
+      {/* Metric Cards - 4 Columns */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <MetricCard
           title="Total Operators"
           value={isLoading ? 'Loading' : admins.length}
@@ -235,8 +235,7 @@ export const AdminsPage: React.FC = () => {
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center space-x-2.5 min-w-0">
                       <div className="h-8 w-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs uppercase shadow-xs flex-shrink-0">
-                        {user.first_name[0]}
-                        {user.last_name[0]}
+                        {`${user.first_name?.[0] || ''}${user.last_name?.[0] || ''}` || user.email?.[0] || '?'}
                       </div>
                       <div className="min-w-0">
                         <p className="font-bold text-slate-900 text-xs sm:text-sm leading-tight truncate">
@@ -334,8 +333,7 @@ export const AdminsPage: React.FC = () => {
                       <td className="px-3.5 py-2.5">
                         <div className="flex items-center space-x-2.5">
                           <div className="h-7 w-7 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs uppercase shadow-sm flex-shrink-0">
-                            {user.first_name[0]}
-                            {user.last_name[0]}
+                            {`${user.first_name?.[0] || ''}${user.last_name?.[0] || ''}` || user.email?.[0] || '?'}
                           </div>
                           <div>
                             <p className="font-semibold text-slate-900 text-sm leading-tight">

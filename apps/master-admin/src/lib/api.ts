@@ -80,6 +80,7 @@ api.interceptors.response.use(
 
       const refreshToken = localStorage.getItem('ecom_platform_refresh_token');
       if (!refreshToken) {
+        isRefreshing = false;
         localStorage.removeItem('ecom_platform_access_token');
         localStorage.removeItem('ecom_platform_refresh_token');
         localStorage.removeItem('ecom_platform_user');

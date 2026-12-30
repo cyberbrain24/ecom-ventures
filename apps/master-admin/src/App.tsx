@@ -65,7 +65,7 @@ export const AppContent: React.FC = () => {
       <AdminLayout activePath={currentPath} onNavigate={handleNavigate}>
         <Suspense fallback={<PageSkeleton />}>
           {currentPath === '/' && (
-            <DashboardPage onNavigateToCreateStore={() => setCurrentPath('/stores/create')} />
+            <DashboardPage onNavigateToCreateStore={() => handleNavigate('/stores/create')} />
           )}
           {currentPath === '/stores' && <StoresPage />}
           {currentPath === '/stores/create' && <StoresPage initialCreating={true} />}
