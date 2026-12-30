@@ -132,6 +132,7 @@ export function variantLabel(variant: string | null): string | null {
     'inner-fashion': 'Inner Fashion',
     jewelry: 'Fine Jewelry',
     gadget: 'Electronics & Tech',
+    'it-retail': 'IT Products & Services',
     'traditional-fashion': 'Traditional Heritage',
   };
   return labels[variant.toLowerCase()] ?? variant.replace(/-/g, ' ');
@@ -146,6 +147,7 @@ export function inferVariantFromSlug(slug: string): string {
   if (s.includes('boutique') || s.includes('artisan') || s.includes('leather')) return 'Artisan Craft';
   if (s.includes('street') || s.includes('urban')) return 'Streetwear';
   if (s.includes('jewelry')) return 'Fine Jewelry';
+  if (s.includes('it-products') || s.includes('it-retail')) return 'IT Products & Services';
   if (s.includes('gadget') || s.includes('tech')) return 'Electronics & Tech';
   if (s.includes('inner')) return 'Luxury Innerwear';
   if (s.includes('traditional')) return 'Traditional Heritage';
