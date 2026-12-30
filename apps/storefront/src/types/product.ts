@@ -55,15 +55,34 @@ export interface PublicVariantDetail {
 export type ProductType = 'PHYSICAL' | 'DIGITAL' | 'SERVICE' | 'BUNDLE';
 export type InventoryMode = 'TRACK_QTY' | 'UNLIMITED' | 'SERIAL_TRACKED' | 'CAPACITY_SLOT';
 export type StoreVertical = 'FASHION' | 'DECOR' | 'ELECTRONICS' | 'DIGITAL' | 'SERVICES' | 'UNIVERSAL';
+export type WarrantyType = 'NONE' | 'BRAND' | 'SHOP';
+export type BillingUnit = 'PER_JOB' | 'PER_HOUR' | 'PER_MONTH' | 'PER_YEAR';
+
+export interface SpecFieldDef {
+  key: string;
+  label: string;
+  type: 'text' | 'number' | 'boolean' | 'select';
+  unit?: string;
+  required: boolean;
+  sort_order: number;
+  options?: string[];
+}
 
 export interface PublicProductDetail {
   id: string;
   title: string;
   slug: string;
   sku?: string;
+  product_code?: string;
   product_type?: ProductType;
   inventory_mode?: InventoryMode;
   requires_shipping?: boolean;
+  call_for_price?: boolean;
+  key_features?: string[];
+  warranty_months?: number;
+  warranty_type?: WarrantyType;
+  mpn?: string;
+  billing_unit?: BillingUnit;
   specs?: Record<string, unknown>;
   fulfillment_config?: Record<string, unknown>;
   summary?: string;
