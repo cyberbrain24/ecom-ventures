@@ -1,0 +1,650 @@
+zone,district_name,division,thana_name,shipping_cost,is_active
+Outside Dhaka,Bagerhat,Khulna,Bagerhat sadar,130.00,true
+Outside Dhaka,Bagerhat,Khulna,Chitalmari,130.00,true
+Outside Dhaka,Bagerhat,Khulna,Fakirhat,130.00,true
+Outside Dhaka,Bagerhat,Khulna,Kachua upazila,130.00,true
+Outside Dhaka,Bagerhat,Khulna,Mollahat,130.00,true
+Outside Dhaka,Bagerhat,Khulna,Mongla,130.00,true
+Outside Dhaka,Bagerhat,Khulna,Morrelganj,130.00,true
+Outside Dhaka,Bagerhat,Khulna,Rampal,130.00,true
+Outside Dhaka,Bagerhat,Khulna,Sarankhola,130.00,true
+Outside Dhaka,Bagerhat,Khulna,test thana,130.00,true
+Outside Dhaka,Bandarban,Chattogram,Ali Kadam,130.00,true
+Outside Dhaka,Bandarban,Chattogram,Bandarban sadar,130.00,true
+Outside Dhaka,Bandarban,Chattogram,Lama,130.00,true
+Outside Dhaka,Bandarban,Chattogram,Naikhongchari,130.00,true
+Outside Dhaka,Bandarban,Chattogram,Rowangchhari,130.00,true
+Outside Dhaka,Bandarban,Chattogram,Ruma,130.00,true
+Outside Dhaka,Bandarban,Chattogram,Thanchi,130.00,true
+Outside Dhaka,Barguna,Barishal,Amtali,130.00,true
+Outside Dhaka,Barguna,Barishal,Bamna,130.00,true
+Outside Dhaka,Barguna,Barishal,Barguna sadar,130.00,true
+Outside Dhaka,Barguna,Barishal,Betagi,130.00,true
+Outside Dhaka,Barguna,Barishal,Patharghata,130.00,true
+Outside Dhaka,Barguna,Barishal,Taltali,130.00,true
+Outside Dhaka,Barishal,Barishal,Agailjhara,130.00,true
+Outside Dhaka,Barishal,Barishal,Babuganj,130.00,true
+Outside Dhaka,Barishal,Barishal,Bakerganj,130.00,true
+Outside Dhaka,Barishal,Barishal,Banaripara,130.00,true
+Outside Dhaka,Barishal,Barishal,Barishal Sadar,130.00,true
+Outside Dhaka,Barishal,Barishal,Gouronadi,130.00,true
+Outside Dhaka,Barishal,Barishal,Hizla,130.00,true
+Outside Dhaka,Barishal,Barishal,Mehendiganj,130.00,true
+Outside Dhaka,Barishal,Barishal,Muladi,130.00,true
+Outside Dhaka,Barishal,Barishal,Wazirpur,130.00,true
+Outside Dhaka,Bhola,Barishal,Bhola Sadar,130.00,true
+Outside Dhaka,Bhola,Barishal,Borhanuddin,130.00,true
+Outside Dhaka,Bhola,Barishal,Char fasso,130.00,true
+Outside Dhaka,Bhola,Barishal,Daulatkhan,130.00,true
+Outside Dhaka,Bhola,Barishal,Lalmohan,130.00,true
+Outside Dhaka,Bhola,Barishal,Manpura,130.00,true
+Outside Dhaka,Bhola,Barishal,Tazumuddin,130.00,true
+Outside Dhaka,Bogra,Rajshahi,Alamdighi,130.00,true
+Outside Dhaka,Bogra,Rajshahi,Baropur (Bogura),130.00,true
+Outside Dhaka,Bogra,Rajshahi,Bogura Sadar,130.00,true
+Outside Dhaka,Bogra,Rajshahi,Dhunat,130.00,true
+Outside Dhaka,Bogra,Rajshahi,Dhupchancia,130.00,true
+Outside Dhaka,Bogra,Rajshahi,Gabtoli,130.00,true
+Outside Dhaka,Bogra,Rajshahi,Kahaloo,130.00,true
+Outside Dhaka,Bogra,Rajshahi,Nandigram,130.00,true
+Outside Dhaka,Bogra,Rajshahi,Saraikandi,130.00,true
+Outside Dhaka,Bogra,Rajshahi,Shajahanpur,130.00,true
+Outside Dhaka,Bogra,Rajshahi,Sherpur,130.00,true
+Outside Dhaka,Bogra,Rajshahi,Shibganj,130.00,true
+Outside Dhaka,Bogra,Rajshahi,Sonatola,130.00,true
+Outside Dhaka,Brahmanbaria,Chattogram,Akhaura,130.00,true
+Outside Dhaka,Brahmanbaria,Chattogram,Ashuganj,130.00,true
+Outside Dhaka,Brahmanbaria,Chattogram,Bancharampur,130.00,true
+Outside Dhaka,Brahmanbaria,Chattogram,Bijoynagar,130.00,true
+Outside Dhaka,Brahmanbaria,Chattogram,Brahmanbaria Sadar,130.00,true
+Outside Dhaka,Brahmanbaria,Chattogram,Kasba,130.00,true
+Outside Dhaka,Brahmanbaria,Chattogram,Nabinagar,130.00,true
+Outside Dhaka,Brahmanbaria,Chattogram,Nasirnagar,130.00,true
+Outside Dhaka,Brahmanbaria,Chattogram,Null,130.00,true
+Outside Dhaka,Brahmanbaria,Chattogram,Radhika (B Baria),130.00,true
+Outside Dhaka,Brahmanbaria,Chattogram,Sarail,130.00,true
+Outside Dhaka,Chandpur,Chattogram,Chandpur Sadar,130.00,true
+Outside Dhaka,Chandpur,Chattogram,Dhakirgaon,130.00,true
+Outside Dhaka,Chandpur,Chattogram,Faridganj,130.00,true
+Outside Dhaka,Chandpur,Chattogram,Haimchar,130.00,true
+Outside Dhaka,Chandpur,Chattogram,Hajiganj,130.00,true
+Outside Dhaka,Chandpur,Chattogram,Kachua,130.00,true
+Outside Dhaka,Chandpur,Chattogram,Matlab North,130.00,true
+Outside Dhaka,Chandpur,Chattogram,Motlab dokkhin,130.00,true
+Outside Dhaka,Chandpur,Chattogram,Shahrasti,130.00,true
+Outside Dhaka,Chapainawabganj,Rajshahi,Bholahat,130.00,true
+Outside Dhaka,Chapainawabganj,Rajshahi,Chapainawabganj sadar,130.00,true
+Outside Dhaka,Chapainawabganj,Rajshahi,Gomastapur,130.00,true
+Outside Dhaka,Chapainawabganj,Rajshahi,Nachole,130.00,true
+Outside Dhaka,Chapainawabganj,Rajshahi,Shibganj,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Akbar Shah,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Anwara,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Bakolia,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Bandar - CTG,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Banskhali,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Bayazid Bostami,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Bhujpur,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Boalkhali,130.00,true
+Outside Dhaka,Chittagong,Chattogram,CEPZ,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Chandanaish,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Chandgaon,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Chawk Bazar,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Chittagong Sadar,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Doublemooring,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Fatikchori,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Halishahar,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Hathazari,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Karnaphuli,130.00,true
+Outside Dhaka,Chittagong,Chattogram,KeraniHat,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Khulshi,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Kotwali - CTG,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Lohagara,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Mirsharai,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Pahartali,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Panchlaish,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Patenga,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Patiya,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Rangunia,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Raozan,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Sadarghat - CTG,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Sandwip,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Satkania,130.00,true
+Outside Dhaka,Chittagong,Chattogram,shantirhat (patiya),130.00,true
+Outside Dhaka,Chittagong,Chattogram,Shantirhat (Patiya)-CTG,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Sitakunda,130.00,true
+Outside Dhaka,Chittagong,Chattogram,Sitakunda (Citygate),130.00,true
+Outside Dhaka,Chittagong,Chattogram,Zorarganj,130.00,true
+Outside Dhaka,Chittagong,Chattogram,কেরানীহাট,130.00,true
+Outside Dhaka,Chuadanga,Khulna,Alamdanga,130.00,true
+Outside Dhaka,Chuadanga,Khulna,Chuadanga Sadar,130.00,true
+Outside Dhaka,Chuadanga,Khulna,Damurhuda,130.00,true
+Outside Dhaka,Chuadanga,Khulna,Darshana,130.00,true
+Outside Dhaka,Chuadanga,Khulna,Jibannagar,130.00,true
+Outside Dhaka,Cox's Bazar,Chattogram,Chakaria,130.00,true
+Outside Dhaka,Cox's Bazar,Chattogram,Cox's Bazar Sadar,130.00,true
+Outside Dhaka,Cox's Bazar,Chattogram,Eidgaon,130.00,true
+Outside Dhaka,Cox's Bazar,Chattogram,Kutubdia,130.00,true
+Outside Dhaka,Cox's Bazar,Chattogram,Moheskhali,130.00,true
+Outside Dhaka,Cox's Bazar,Chattogram,Pekua,130.00,true
+Outside Dhaka,Cox's Bazar,Chattogram,Ramu,130.00,true
+Outside Dhaka,Cox's Bazar,Chattogram,"Teknaf, টেকনাফ",130.00,true
+Outside Dhaka,Cox's Bazar,Chattogram,Ukhiya,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Bangora-Bazar,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Barura,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Brahmanpara,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Burichang,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Chandina,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Chauddagram,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Cumilla Sadar South Model,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Daudkandi,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Debidwar,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Homna,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Kandirpar,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Kotwali Model,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Laksam,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Lalmai,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Meghna,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Monoharganj,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Muradnagar,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Nangalkot,130.00,true
+Outside Dhaka,Cumilla,Chattogram,Titas,130.00,true
+Dhaka City,Dhaka City,Dhaka,Adabor,80.00,true
+Dhaka City,Dhaka City,Dhaka,Airport,80.00,true
+Dhaka City,Dhaka City,Dhaka,Ati Bazar (Keraniganj),80.00,true
+Dhaka City,Dhaka City,Dhaka,Azompur,80.00,true
+Dhaka City,Dhaka City,Dhaka,Badda,80.00,true
+Dhaka City,Dhaka City,Dhaka,Banani,80.00,true
+Dhaka City,Dhaka City,Dhaka,Bangshal,80.00,true
+Dhaka City,Dhaka City,Dhaka,Bashundhara R/A,80.00,true
+Dhaka City,Dhaka City,Dhaka,Battery Section,80.00,true
+Dhaka City,Dhaka City,Dhaka,Bhashantek,80.00,true
+Dhaka City,Dhaka City,Dhaka,Cantonment,80.00,true
+Dhaka City,Dhaka City,Dhaka,Chalkbazar,80.00,true
+Dhaka City,Dhaka City,Dhaka,Dakshin khan,80.00,true
+Dhaka City,Dhaka City,Dhaka,Darus Salam,80.00,true
+Dhaka City,Dhaka City,Dhaka,Demra,80.00,true
+Dhaka City,Dhaka City,Dhaka,Dhanmondi,80.00,true
+Dhaka City,Dhaka City,Dhaka,Gandaria,80.00,true
+Dhaka City,Dhaka City,Dhaka,Gulistan,80.00,true
+Dhaka City,Dhaka City,Dhaka,Gulshan,80.00,true
+Dhaka City,Dhaka City,Dhaka,Hatirjheel,80.00,true
+Dhaka City,Dhaka City,Dhaka,Hazaribag,80.00,true
+Dhaka City,Dhaka City,Dhaka,Jattrabari,80.00,true
+Dhaka City,Dhaka City,Dhaka,Kadamtali,80.00,true
+Dhaka City,Dhaka City,Dhaka,Kafrul,80.00,true
+Dhaka City,Dhaka City,Dhaka,Kalabagan,80.00,true
+Dhaka City,Dhaka City,Dhaka,Kamrangirchar,80.00,true
+Dhaka City,Dhaka City,Dhaka,Khilgaon,80.00,true
+Dhaka City,Dhaka City,Dhaka,Kotwali,80.00,true
+Dhaka City,Dhaka City,Dhaka,Lalbagh,80.00,true
+Dhaka City,Dhaka City,Dhaka,Mirpur,80.00,true
+Dhaka City,Dhaka City,Dhaka,Mohammadpur,80.00,true
+Dhaka City,Dhaka City,Dhaka,Motijheel,80.00,true
+Dhaka City,Dhaka City,Dhaka,Mugda,80.00,true
+Dhaka City,Dhaka City,Dhaka,New Market,80.00,true
+Dhaka City,Dhaka City,Dhaka,Pallabi,80.00,true
+Dhaka City,Dhaka City,Dhaka,Paltan,80.00,true
+Dhaka City,Dhaka City,Dhaka,Panthapath,80.00,true
+Dhaka City,Dhaka City,Dhaka,Purbachal,80.00,true
+Dhaka City,Dhaka City,Dhaka,Ramna,80.00,true
+Dhaka City,Dhaka City,Dhaka,Rampura,80.00,true
+Dhaka City,Dhaka City,Dhaka,Rupnagar,80.00,true
+Dhaka City,Dhaka City,Dhaka,Sabujbag,80.00,true
+Dhaka City,Dhaka City,Dhaka,Shah Ali,80.00,true
+Dhaka City,Dhaka City,Dhaka,Shah Ali Market,80.00,true
+Dhaka City,Dhaka City,Dhaka,Shahbag,80.00,true
+Dhaka City,Dhaka City,Dhaka,Shahjahanpur,80.00,true
+Dhaka City,Dhaka City,Dhaka,Sher-e-Bangla Nagar,80.00,true
+Dhaka City,Dhaka City,Dhaka,Shyampur,80.00,true
+Dhaka City,Dhaka City,Dhaka,Sutrapur,80.00,true
+Dhaka City,Dhaka City,Dhaka,Tejgaon,80.00,true
+Dhaka City,Dhaka City,Dhaka,Tejgaon Industrial Area,80.00,true
+Dhaka City,Dhaka City,Dhaka,Turag,80.00,true
+Dhaka City,Dhaka City,Dhaka,Uttara,80.00,true
+Dhaka City,Dhaka City,Dhaka,Uttarkhan,80.00,true
+Dhaka City,Dhaka City,Dhaka,Vasantek,80.00,true
+Dhaka City,Dhaka City,Dhaka,Vatara,80.00,true
+Dhaka City,Dhaka City,Dhaka,Wari,80.00,true
+Dhaka City,Dhaka City,Dhaka,Zone Not Clear,80.00,true
+Dhaka Sub-Urban,Dhaka Sub-Urban,Dhaka,Ashulia,110.00,true
+Dhaka Sub-Urban,Dhaka Sub-Urban,Dhaka,Dhamrai,110.00,true
+Dhaka Sub-Urban,Dhaka Sub-Urban,Dhaka,Dohar,110.00,true
+Dhaka Sub-Urban,Dhaka Sub-Urban,Dhaka,Hemayetpur,110.00,true
+Dhaka Sub-Urban,Dhaka Sub-Urban,Dhaka,Keraniganj Model,110.00,true
+Dhaka Sub-Urban,Dhaka Sub-Urban,Dhaka,Nawabganj,110.00,true
+Dhaka Sub-Urban,Dhaka Sub-Urban,Dhaka,Savar,110.00,true
+Dhaka Sub-Urban,Dhaka Sub-Urban,Dhaka,South Keraniganj,110.00,true
+Outside Dhaka,Dinajpur,Rangpur,Biral,130.00,true
+Outside Dhaka,Dinajpur,Rangpur,Birampur,130.00,true
+Outside Dhaka,Dinajpur,Rangpur,Birganj,130.00,true
+Outside Dhaka,Dinajpur,Rangpur,Bochaganj,130.00,true
+Outside Dhaka,Dinajpur,Rangpur,Chirirbandar,130.00,true
+Outside Dhaka,Dinajpur,Rangpur,Dinajpur Sadar,130.00,true
+Outside Dhaka,Dinajpur,Rangpur,Fulbari //ফুলবাড়ি,130.00,true
+Outside Dhaka,Dinajpur,Rangpur,Ghoraghat,130.00,true
+Outside Dhaka,Dinajpur,Rangpur,Hakimpur,130.00,true
+Outside Dhaka,Dinajpur,Rangpur,Kaharole,130.00,true
+Outside Dhaka,Dinajpur,Rangpur,Khansama,130.00,true
+Outside Dhaka,Dinajpur,Rangpur,Khulahati,130.00,true
+Outside Dhaka,Dinajpur,Rangpur,Nawabganj Upazila,130.00,true
+Outside Dhaka,Dinajpur,Rangpur,Parbatipur,130.00,true
+Outside Dhaka,Faridpur,Dhaka,Alfadanga,130.00,true
+Outside Dhaka,Faridpur,Dhaka,Bhanga,130.00,true
+Outside Dhaka,Faridpur,Dhaka,Boalmari,130.00,true
+Outside Dhaka,Faridpur,Dhaka,Charbhadrasan,130.00,true
+Outside Dhaka,Faridpur,Dhaka,Faridpur,130.00,true
+Outside Dhaka,Faridpur,Dhaka,Faridpur Sadar,130.00,true
+Outside Dhaka,Faridpur,Dhaka,Madhukhali,130.00,true
+Outside Dhaka,Faridpur,Dhaka,Nagarkanda,130.00,true
+Outside Dhaka,Faridpur,Dhaka,Sadarpur,130.00,true
+Outside Dhaka,Faridpur,Dhaka,Shaltha,130.00,true
+Outside Dhaka,Feni,Chattogram,Chagalnaiya,130.00,true
+Outside Dhaka,Feni,Chattogram,Dagunbhuiyan,130.00,true
+Outside Dhaka,Feni,Chattogram,Feni sadar,130.00,true
+Outside Dhaka,Feni,Chattogram,Fulgazi,130.00,true
+Outside Dhaka,Feni,Chattogram,Mohipal,130.00,true
+Outside Dhaka,Feni,Chattogram,Parshuram,130.00,true
+Outside Dhaka,Feni,Chattogram,Sonagazi,130.00,true
+Outside Dhaka,Gaibandha,Rangpur,Dariapur,130.00,true
+Outside Dhaka,Gaibandha,Rangpur,Fulchari,130.00,true
+Outside Dhaka,Gaibandha,Rangpur,Gabindaganj,130.00,true
+Outside Dhaka,Gaibandha,Rangpur,Gaibandha Sadar,130.00,true
+Outside Dhaka,Gaibandha,Rangpur,Palashbari,130.00,true
+Outside Dhaka,Gaibandha,Rangpur,Sadullapur,130.00,true
+Outside Dhaka,Gaibandha,Rangpur,Saghata,130.00,true
+Outside Dhaka,Gaibandha,Rangpur,Sundarganj,130.00,true
+Outside Dhaka,Gazipur,Dhaka,Gazipur Sadar,130.00,true
+Outside Dhaka,Gazipur,Dhaka,Joydebpur,130.00,true
+Outside Dhaka,Gazipur,Dhaka,Kaliakair Upazila,130.00,true
+Outside Dhaka,Gazipur,Dhaka,Kaliganj upazila,130.00,true
+Outside Dhaka,Gazipur,Dhaka,kapasia,130.00,true
+Outside Dhaka,Gazipur,Dhaka,Kashimpur,130.00,true
+Outside Dhaka,Gazipur,Dhaka,Rajendrapur,130.00,true
+Outside Dhaka,Gazipur,Dhaka,Sreepur,130.00,true
+Outside Dhaka,Gazipur,Dhaka,Tongi,130.00,true
+Outside Dhaka,Gopalganj,Dhaka,Boultali,130.00,true
+Outside Dhaka,Gopalganj,Dhaka,Gopalganj Sadar,130.00,true
+Outside Dhaka,Gopalganj,Dhaka,kasiani,130.00,true
+Outside Dhaka,Gopalganj,Dhaka,Kotalipara,130.00,true
+Outside Dhaka,Gopalganj,Dhaka,Muksudpur,130.00,true
+Outside Dhaka,Gopalganj,Dhaka,tungipara,130.00,true
+Outside Dhaka,Habiganj,Sylhet,Ajmiriganj,130.00,true
+Outside Dhaka,Habiganj,Sylhet,Bahubal,130.00,true
+Outside Dhaka,Habiganj,Sylhet,Baniachong,130.00,true
+Outside Dhaka,Habiganj,Sylhet,Chunarughat,130.00,true
+Outside Dhaka,Habiganj,Sylhet,Habiganj Sadar,130.00,true
+Outside Dhaka,Habiganj,Sylhet,Lakhai,130.00,true
+Outside Dhaka,Habiganj,Sylhet,Madhobpur,130.00,true
+Outside Dhaka,Habiganj,Sylhet,Nabiganj,130.00,true
+Outside Dhaka,Habiganj,Sylhet,Null,130.00,true
+Outside Dhaka,Habiganj,Sylhet,Shayestaganj,130.00,true
+Outside Dhaka,Jamalpur,Mymensingh,Baksiganj,130.00,true
+Outside Dhaka,Jamalpur,Mymensingh,Dewanganj,130.00,true
+Outside Dhaka,Jamalpur,Mymensingh,Islampur,130.00,true
+Outside Dhaka,Jamalpur,Mymensingh,Jamalpur Sadar,130.00,true
+Outside Dhaka,Jamalpur,Mymensingh,Madarganj,130.00,true
+Outside Dhaka,Jamalpur,Mymensingh,Melandaha,130.00,true
+Outside Dhaka,Jamalpur,Mymensingh,Nandina,130.00,true
+Outside Dhaka,Jamalpur,Mymensingh,Sarishabari,130.00,true
+Outside Dhaka,Jashore,Khulna,Abhaynagar,130.00,true
+Outside Dhaka,Jashore,Khulna,Bagharpara,130.00,true
+Outside Dhaka,Jashore,Khulna,Chaugacha,130.00,true
+Outside Dhaka,Jashore,Khulna,Jashore Sadar,130.00,true
+Outside Dhaka,Jashore,Khulna,jhikorgacha,130.00,true
+Outside Dhaka,Jashore,Khulna,keshobpur,130.00,true
+Outside Dhaka,Jashore,Khulna,Manirampur,130.00,true
+Outside Dhaka,Jashore,Khulna,Sharsha,130.00,true
+Outside Dhaka,Jhalokati,Barishal,Jhalokati sadar,130.00,true
+Outside Dhaka,Jhalokati,Barishal,Kathalia,130.00,true
+Outside Dhaka,Jhalokati,Barishal,Nalchity,130.00,true
+Outside Dhaka,Jhalokati,Barishal,Rajapur,130.00,true
+Outside Dhaka,Jhenaidah,Khulna,Harinakunda,130.00,true
+Outside Dhaka,Jhenaidah,Khulna,Jhenaidah Sadar,130.00,true
+Outside Dhaka,Jhenaidah,Khulna,Kaliganj,130.00,true
+Outside Dhaka,Jhenaidah,Khulna,Kotchandpur,130.00,true
+Outside Dhaka,Jhenaidah,Khulna,Maheshpur,130.00,true
+Outside Dhaka,Jhenaidah,Khulna,Shailkupa,130.00,true
+Outside Dhaka,Joypurhat,Rajshahi,Akkelpur,130.00,true
+Outside Dhaka,Joypurhat,Rajshahi,Joypurhat Sadar,130.00,true
+Outside Dhaka,Joypurhat,Rajshahi,Kalai,130.00,true
+Outside Dhaka,Joypurhat,Rajshahi,Khetlal,130.00,true
+Outside Dhaka,Joypurhat,Rajshahi,Panchbibi,130.00,true
+Outside Dhaka,Khagrachori,Outside Dhaka,Dighinala,130.00,true
+Outside Dhaka,Khagrachori,Outside Dhaka,Guimara,130.00,true
+Outside Dhaka,Khagrachori,Outside Dhaka,khagrachari sadar,130.00,true
+Outside Dhaka,Khagrachori,Outside Dhaka,Laxmichari,130.00,true
+Outside Dhaka,Khagrachori,Outside Dhaka,Mahalchari,130.00,true
+Outside Dhaka,Khagrachori,Outside Dhaka,Manikchari,130.00,true
+Outside Dhaka,Khagrachori,Outside Dhaka,Matiranga,130.00,true
+Outside Dhaka,Khagrachori,Outside Dhaka,Panchari,130.00,true
+Outside Dhaka,Khagrachori,Outside Dhaka,Ramgarh,130.00,true
+Outside Dhaka,Khulna,Khulna,Batiaghata,130.00,true
+Outside Dhaka,Khulna,Khulna,Circuit House,130.00,true
+Outside Dhaka,Khulna,Khulna,Dacope,130.00,true
+Outside Dhaka,Khulna,Khulna,Daulatpur (Khulna),130.00,true
+Outside Dhaka,Khulna,Khulna,Dighalia,130.00,true
+Outside Dhaka,Khulna,Khulna,Dumuria,130.00,true
+Outside Dhaka,Khulna,Khulna,Gollamari (Khulna),130.00,true
+Outside Dhaka,Khulna,Khulna,Khulna Sadar,130.00,true
+Outside Dhaka,Khulna,Khulna,Koyra,130.00,true
+Outside Dhaka,Khulna,Khulna,Mujgunni,130.00,true
+Outside Dhaka,Khulna,Khulna,Paikgacha,130.00,true
+Outside Dhaka,Khulna,Khulna,Phultala,130.00,true
+Outside Dhaka,Khulna,Khulna,Rupsha,130.00,true
+Outside Dhaka,Khulna,Khulna,Terokhada,130.00,true
+Outside Dhaka,Kishoreganj,Dhaka,Austagram,130.00,true
+Outside Dhaka,Kishoreganj,Dhaka,Bajitpur,130.00,true
+Outside Dhaka,Kishoreganj,Dhaka,Bhairab,130.00,true
+Outside Dhaka,Kishoreganj,Dhaka,Hossainpur,130.00,true
+Outside Dhaka,Kishoreganj,Dhaka,Itna,130.00,true
+Outside Dhaka,Kishoreganj,Dhaka,Karimganj,130.00,true
+Outside Dhaka,Kishoreganj,Dhaka,Katiadi,130.00,true
+Outside Dhaka,Kishoreganj,Dhaka,kishoreganj Sadar,130.00,true
+Outside Dhaka,Kishoreganj,Dhaka,Kuliarchar,130.00,true
+Outside Dhaka,Kishoreganj,Dhaka,Mithamain,130.00,true
+Outside Dhaka,Kishoreganj,Dhaka,Nikli,130.00,true
+Outside Dhaka,Kishoreganj,Dhaka,Pakundia,130.00,true
+Outside Dhaka,Kishoreganj,Dhaka,Tarail,130.00,true
+Outside Dhaka,Kurigram,Rangpur,Bhurungamari,130.00,true
+Outside Dhaka,Kurigram,Rangpur,Char Rajibpur,130.00,true
+Outside Dhaka,Kurigram,Rangpur,Chilmari,130.00,true
+Outside Dhaka,Kurigram,Rangpur,fulbari,130.00,true
+Outside Dhaka,Kurigram,Rangpur,Kachakata,130.00,true
+Outside Dhaka,Kurigram,Rangpur,kurigram sadar,130.00,true
+Outside Dhaka,Kurigram,Rangpur,Nageshwari,130.00,true
+Outside Dhaka,Kurigram,Rangpur,Phulbari,130.00,true
+Outside Dhaka,Kurigram,Rangpur,Rajarhat,130.00,true
+Outside Dhaka,Kurigram,Rangpur,Raomari,130.00,true
+Outside Dhaka,Kurigram,Rangpur,Ulipur,130.00,true
+Outside Dhaka,Kustia,Outside Dhaka,Bheramara,130.00,true
+Outside Dhaka,Kustia,Outside Dhaka,Daulatpur,130.00,true
+Outside Dhaka,Kustia,Outside Dhaka,Khoksa,130.00,true
+Outside Dhaka,Kustia,Outside Dhaka,Kumarkhali,130.00,true
+Outside Dhaka,Kustia,Outside Dhaka,Kushtia Sadar,130.00,true
+Outside Dhaka,Kustia,Outside Dhaka,Mirpur upazila,130.00,true
+Outside Dhaka,Lalmonirhat,Rangpur,Aditmari,130.00,true
+Outside Dhaka,Lalmonirhat,Rangpur,Hatibandha,130.00,true
+Outside Dhaka,Lalmonirhat,Rangpur,Kaliganj sadar,130.00,true
+Outside Dhaka,Lalmonirhat,Rangpur,Lalmonirhat Sadar,130.00,true
+Outside Dhaka,Lalmonirhat,Rangpur,Patgram,130.00,true
+Outside Dhaka,Laxmipur,Outside Dhaka,Banchanagar (Laxmipur,130.00,true
+Outside Dhaka,Laxmipur,Outside Dhaka,Chandraganj,130.00,true
+Outside Dhaka,Laxmipur,Outside Dhaka,Kamalnagar,130.00,true
+Outside Dhaka,Laxmipur,Outside Dhaka,Laxmipur Sadar,130.00,true
+Outside Dhaka,Laxmipur,Outside Dhaka,Raipur,130.00,true
+Outside Dhaka,Laxmipur,Outside Dhaka,Ramganj,130.00,true
+Outside Dhaka,Laxmipur,Outside Dhaka,Ramgati,130.00,true
+Outside Dhaka,Madaripur,Dhaka,Dasar,130.00,true
+Outside Dhaka,Madaripur,Dhaka,Kalkini,130.00,true
+Outside Dhaka,Madaripur,Dhaka,Madaripur sadar,130.00,true
+Outside Dhaka,Madaripur,Dhaka,Rajoir,130.00,true
+Outside Dhaka,Madaripur,Dhaka,Shibchar,130.00,true
+Outside Dhaka,Magura,Khulna,Magura sadar,130.00,true
+Outside Dhaka,Magura,Khulna,Mohammadpur upazila,130.00,true
+Outside Dhaka,Magura,Khulna,Shalikha,130.00,true
+Outside Dhaka,Magura,Khulna,Sreepur upazila,130.00,true
+Outside Dhaka,Manikganj,Dhaka,Boro Sorundi (Manikganj),130.00,true
+Outside Dhaka,Manikganj,Dhaka,Daulatpur upazila,130.00,true
+Outside Dhaka,Manikganj,Dhaka,Ghior,130.00,true
+Outside Dhaka,Manikganj,Dhaka,Harirampur,130.00,true
+Outside Dhaka,Manikganj,Dhaka,Manikganj Sadar,130.00,true
+Outside Dhaka,Manikganj,Dhaka,Saturia,130.00,true
+Outside Dhaka,Manikganj,Dhaka,Shivalaya,130.00,true
+Outside Dhaka,Manikganj,Dhaka,Singair,130.00,true
+Outside Dhaka,Meherpur,Khulna,Gangi,130.00,true
+Outside Dhaka,Meherpur,Khulna,Meherpur sadar,130.00,true
+Outside Dhaka,Meherpur,Khulna,Mujibnagar,130.00,true
+Outside Dhaka,Moulvibazar,Sylhet,Barlekha,130.00,true
+Outside Dhaka,Moulvibazar,Sylhet,Barlekha (Moulvibazar),130.00,true
+Outside Dhaka,Moulvibazar,Sylhet,Dakshinbhag,130.00,true
+Outside Dhaka,Moulvibazar,Sylhet,Juri,130.00,true
+Outside Dhaka,Moulvibazar,Sylhet,Kamalganj,130.00,true
+Outside Dhaka,Moulvibazar,Sylhet,Kamolganj,130.00,true
+Outside Dhaka,Moulvibazar,Sylhet,Kulaura,130.00,true
+Outside Dhaka,Moulvibazar,Sylhet,Moulvibazar Sadar,130.00,true
+Outside Dhaka,Moulvibazar,Sylhet,Rajnagar,130.00,true
+Outside Dhaka,Moulvibazar,Sylhet,Rajnagor,130.00,true
+Outside Dhaka,Moulvibazar,Sylhet,Robirbazar (Moulvibazar),130.00,true
+Outside Dhaka,Moulvibazar,Sylhet,Sherpur Moulvibazar,130.00,true
+Outside Dhaka,Moulvibazar,Sylhet,Sreemangal,130.00,true
+Outside Dhaka,Munshiganj,Dhaka,Gazaria,130.00,true
+Outside Dhaka,Munshiganj,Dhaka,Louhajang,130.00,true
+Outside Dhaka,Munshiganj,Dhaka,Munshiganj Sadar,130.00,true
+Outside Dhaka,Munshiganj,Dhaka,Sirajdikhan,130.00,true
+Outside Dhaka,Munshiganj,Dhaka,Sreenagar,130.00,true
+Outside Dhaka,Munshiganj,Dhaka,Tongibari,130.00,true
+Outside Dhaka,Mymensingh,Mymensingh,Bhaluka,130.00,true
+Outside Dhaka,Mymensingh,Mymensingh,Dhobaura,130.00,true
+Outside Dhaka,Mymensingh,Mymensingh,Fulbaria,130.00,true
+Outside Dhaka,Mymensingh,Mymensingh,Gafargaon,130.00,true
+Outside Dhaka,Mymensingh,Mymensingh,Gouripur,130.00,true
+Outside Dhaka,Mymensingh,Mymensingh,Haluaghat,130.00,true
+Outside Dhaka,Mymensingh,Mymensingh,Ishwarganj,130.00,true
+Outside Dhaka,Mymensingh,Mymensingh,Muktagacha,130.00,true
+Outside Dhaka,Mymensingh,Mymensingh,Mymensingh Sadar,130.00,true
+Outside Dhaka,Mymensingh,Mymensingh,Nandail,130.00,true
+Outside Dhaka,Mymensingh,Mymensingh,Pagla,130.00,true
+Outside Dhaka,Mymensingh,Mymensingh,Phulpur,130.00,true
+Outside Dhaka,Mymensingh,Mymensingh,Shambhuganj,130.00,true
+Outside Dhaka,Mymensingh,Mymensingh,Tarakanda,130.00,true
+Outside Dhaka,Mymensingh,Mymensingh,Trishal,130.00,true
+Outside Dhaka,Naogaon,Rajshahi,Atrai,130.00,true
+Outside Dhaka,Naogaon,Rajshahi,Badolgachi,130.00,true
+Outside Dhaka,Naogaon,Rajshahi,Dhamoirhat,130.00,true
+Outside Dhaka,Naogaon,Rajshahi,Manda,130.00,true
+Outside Dhaka,Naogaon,Rajshahi,Mohadevpur,130.00,true
+Outside Dhaka,Naogaon,Rajshahi,Naogaon sadar,130.00,true
+Outside Dhaka,Naogaon,Rajshahi,Niamatpur,130.00,true
+Outside Dhaka,Naogaon,Rajshahi,Patnitala,130.00,true
+Outside Dhaka,Naogaon,Rajshahi,Porsha,130.00,true
+Outside Dhaka,Naogaon,Rajshahi,Raninagar Sapahar,130.00,true
+Outside Dhaka,Narail,Khulna,Kalia,130.00,true
+Outside Dhaka,Narail,Khulna,Lohagara,130.00,true
+Outside Dhaka,Narail,Khulna,Naragati,130.00,true
+Outside Dhaka,Narail,Khulna,Narail Sadar,130.00,true
+Outside Dhaka,Naraynganj,Outside Dhaka,Araihajar,130.00,true
+Outside Dhaka,Naraynganj,Outside Dhaka,Bandar,130.00,true
+Outside Dhaka,Naraynganj,Outside Dhaka,Fatullah,130.00,true
+Outside Dhaka,Naraynganj,Outside Dhaka,Kanchpur Highway,130.00,true
+Outside Dhaka,Naraynganj,Outside Dhaka,Narayanganj Sadar,130.00,true
+Outside Dhaka,Naraynganj,Outside Dhaka,Rupganj,130.00,true
+Outside Dhaka,Naraynganj,Outside Dhaka,Shiddhirganj,130.00,true
+Outside Dhaka,Naraynganj,Outside Dhaka,Sonargaon,130.00,true
+Outside Dhaka,Narshindi,Outside Dhaka,Belabo,130.00,true
+Outside Dhaka,Narshindi,Outside Dhaka,Ghorashal,130.00,true
+Outside Dhaka,Narshindi,Outside Dhaka,Madhobdi,130.00,true
+Outside Dhaka,Narshindi,Outside Dhaka,Monohardi,130.00,true
+Outside Dhaka,Narshindi,Outside Dhaka,Narsingdi Sadar,130.00,true
+Outside Dhaka,Narshindi,Outside Dhaka,Null,130.00,true
+Outside Dhaka,Narshindi,Outside Dhaka,Palash,130.00,true
+Outside Dhaka,Narshindi,Outside Dhaka,Raipura,130.00,true
+Outside Dhaka,Narshindi,Outside Dhaka,Shibpur,130.00,true
+Outside Dhaka,Natore,Rajshahi,Bagatipara,130.00,true
+Outside Dhaka,Natore,Rajshahi,Baraigram,130.00,true
+Outside Dhaka,Natore,Rajshahi,Gopalpur Pourosova,130.00,true
+Outside Dhaka,Natore,Rajshahi,Gurudaspur,130.00,true
+Outside Dhaka,Natore,Rajshahi,Lalpur,130.00,true
+Outside Dhaka,Natore,Rajshahi,Naldanga,130.00,true
+Outside Dhaka,Natore,Rajshahi,Natore,130.00,true
+Outside Dhaka,Natore,Rajshahi,Natore Sadar,130.00,true
+Outside Dhaka,Natore,Rajshahi,Singra,130.00,true
+Outside Dhaka,Netrokona,Mymensingh,Atpara,130.00,true
+Outside Dhaka,Netrokona,Mymensingh,Barhatta,130.00,true
+Outside Dhaka,Netrokona,Mymensingh,Durgapur,130.00,true
+Outside Dhaka,Netrokona,Mymensingh,Kalmakanda,130.00,true
+Outside Dhaka,Netrokona,Mymensingh,Kendua,130.00,true
+Outside Dhaka,Netrokona,Mymensingh,Khaliajuri,130.00,true
+Outside Dhaka,Netrokona,Mymensingh,Madan,130.00,true
+Outside Dhaka,Netrokona,Mymensingh,Mohonganj,130.00,true
+Outside Dhaka,Netrokona,Mymensingh,Netrokona Sadar,130.00,true
+Outside Dhaka,Netrokona,Mymensingh,Parbadhala,130.00,true
+Outside Dhaka,Nilphamari,Rangpur,Dimla,130.00,true
+Outside Dhaka,Nilphamari,Rangpur,Domar,130.00,true
+Outside Dhaka,Nilphamari,Rangpur,jaldhaka,130.00,true
+Outside Dhaka,Nilphamari,Rangpur,kishoreganj,130.00,true
+Outside Dhaka,Nilphamari,Rangpur,Nilphamari Sadar,130.00,true
+Outside Dhaka,Nilphamari,Rangpur,Saidpur,130.00,true
+Outside Dhaka,Noakhali,Chattogram,Begamganj,130.00,true
+Outside Dhaka,Noakhali,Chattogram,Chatkhil,130.00,true
+Outside Dhaka,Noakhali,Chattogram,Companyganj,130.00,true
+Outside Dhaka,Noakhali,Chattogram,Hatiya,130.00,true
+Outside Dhaka,Noakhali,Chattogram,Kabir Hat,130.00,true
+Outside Dhaka,Noakhali,Chattogram,Noakhali Sadar,130.00,true
+Outside Dhaka,Noakhali,Chattogram,Senbagh,130.00,true
+Outside Dhaka,Noakhali,Chattogram,Sonaimuri,130.00,true
+Outside Dhaka,Noakhali,Chattogram,Subarnachar,130.00,true
+Outside Dhaka,Pabna,Rajshahi,Ataikula (Pabna),130.00,true
+Outside Dhaka,Pabna,Rajshahi,Atgharia,130.00,true
+Outside Dhaka,Pabna,Rajshahi,Bera,130.00,true
+Outside Dhaka,Pabna,Rajshahi,Bhangura,130.00,true
+Outside Dhaka,Pabna,Rajshahi,Chatmohar,130.00,true
+Outside Dhaka,Pabna,Rajshahi,Foridpur (Pabna),130.00,true
+Outside Dhaka,Pabna,Rajshahi,Ishwardi,130.00,true
+Outside Dhaka,Pabna,Rajshahi,Pabna Sadar,130.00,true
+Outside Dhaka,Pabna,Rajshahi,Santhia,130.00,true
+Outside Dhaka,Pabna,Rajshahi,Sujanagar,130.00,true
+Outside Dhaka,Panchgarh,Outside Dhaka,Atwari,130.00,true
+Outside Dhaka,Panchgarh,Outside Dhaka,Boda,130.00,true
+Outside Dhaka,Panchgarh,Outside Dhaka,Debiganj,130.00,true
+Outside Dhaka,Panchgarh,Outside Dhaka,Panchgarh sadar Thana,130.00,true
+Outside Dhaka,Panchgarh,Outside Dhaka,Tetulia,130.00,true
+Outside Dhaka,Patuakhali,Barishal,Bauphal,130.00,true
+Outside Dhaka,Patuakhali,Barishal,Dashmina,130.00,true
+Outside Dhaka,Patuakhali,Barishal,Dumki,130.00,true
+Outside Dhaka,Patuakhali,Barishal,Galachipa,130.00,true
+Outside Dhaka,Patuakhali,Barishal,Kalapara,130.00,true
+Outside Dhaka,Patuakhali,Barishal,Mirzaganj,130.00,true
+Outside Dhaka,Patuakhali,Barishal,Patuakhali Sadar,130.00,true
+Outside Dhaka,Patuakhali,Barishal,Rangabali,130.00,true
+Outside Dhaka,Pirojpur,Barishal,Bhandaria,130.00,true
+Outside Dhaka,Pirojpur,Barishal,Indurkani,130.00,true
+Outside Dhaka,Pirojpur,Barishal,Kawkhali,130.00,true
+Outside Dhaka,Pirojpur,Barishal,Mathbaria,130.00,true
+Outside Dhaka,Pirojpur,Barishal,Nazirpur,130.00,true
+Outside Dhaka,Pirojpur,Barishal,Nesarabad,130.00,true
+Outside Dhaka,Pirojpur,Barishal,Pirojpur Sadar,130.00,true
+Outside Dhaka,Pirojpur,Barishal,Swarupkati,130.00,true
+Outside Dhaka,Rajbari,Dhaka,Baliakandi,130.00,true
+Outside Dhaka,Rajbari,Dhaka,Goalananda,130.00,true
+Outside Dhaka,Rajbari,Dhaka,(Goalanda Mor) Rajbari Office,130.00,true
+Outside Dhaka,Rajbari,Dhaka,Kalukhali,130.00,true
+Outside Dhaka,Rajbari,Dhaka,pangsha,130.00,true
+Outside Dhaka,Rajbari,Dhaka,Rajbari Sadar,130.00,true
+Outside Dhaka,Rajshahi,Rajshahi,Airport (Rajshahi),130.00,true
+Outside Dhaka,Rajshahi,Rajshahi,Bagha,130.00,true
+Outside Dhaka,Rajshahi,Rajshahi,Bagmara,130.00,true
+Outside Dhaka,Rajshahi,Rajshahi,Belpukur,130.00,true
+Outside Dhaka,Rajshahi,Rajshahi,Boalia,130.00,true
+Outside Dhaka,Rajshahi,Rajshahi,Chandrima Thana,130.00,true
+Outside Dhaka,Rajshahi,Rajshahi,Charghat,130.00,true
+Outside Dhaka,Rajshahi,Rajshahi,Damkura,130.00,true
+Outside Dhaka,Rajshahi,Rajshahi,Durgapur,130.00,true
+Outside Dhaka,Rajshahi,Rajshahi,Godagari,130.00,true
+Outside Dhaka,Rajshahi,Rajshahi,Kashiadanga,130.00,true
+Outside Dhaka,Rajshahi,Rajshahi,Katakhali,130.00,true
+Outside Dhaka,Rajshahi,Rajshahi,Kornohar,130.00,true
+Outside Dhaka,Rajshahi,Rajshahi,Matihar Thana,130.00,true
+Outside Dhaka,Rajshahi,Rajshahi,Mohanpur,130.00,true
+Outside Dhaka,Rajshahi,Rajshahi,Paba,130.00,true
+Outside Dhaka,Rangamati,Chattogram,Bagaichhari,130.00,true
+Outside Dhaka,Rangamati,Chattogram,Barkal,130.00,true
+Outside Dhaka,Rangamati,Chattogram,Belaichhari,130.00,true
+Outside Dhaka,Rangamati,Chattogram,Juraichhari,130.00,true
+Outside Dhaka,Rangamati,Chattogram,Kaptai,130.00,true
+Outside Dhaka,Rangamati,Chattogram,Kawkhali upazila,130.00,true
+Outside Dhaka,Rangamati,Chattogram,Langadu,130.00,true
+Outside Dhaka,Rangamati,Chattogram,Naniarchar,130.00,true
+Outside Dhaka,Rangamati,Chattogram,Rajasthali,130.00,true
+Outside Dhaka,Rangamati,Chattogram,Rangamati Sadar,130.00,true
+Outside Dhaka,Rangpur,Rangpur,Badarganj,130.00,true
+Outside Dhaka,Rangpur,Rangpur,Gangachara,130.00,true
+Outside Dhaka,Rangpur,Rangpur,Kaunia,130.00,true
+Outside Dhaka,Rangpur,Rangpur,Mitapukur,130.00,true
+Outside Dhaka,Rangpur,Rangpur,Pirgacha,130.00,true
+Outside Dhaka,Rangpur,Rangpur,Pirganj,130.00,true
+Outside Dhaka,Rangpur,Rangpur,Rangpur Sadar,130.00,true
+Outside Dhaka,Rangpur,Rangpur,Shatibari,130.00,true
+Outside Dhaka,Rangpur,Rangpur,Taraganj,130.00,true
+Outside Dhaka,Shariatpur,Dhaka,Bhedarganj,130.00,true
+Outside Dhaka,Shariatpur,Dhaka,Damudya,130.00,true
+Outside Dhaka,Shariatpur,Dhaka,Gosairhat,130.00,true
+Outside Dhaka,Shariatpur,Dhaka,Naria,130.00,true
+Outside Dhaka,Shariatpur,Dhaka,Sakhipur upazila,130.00,true
+Outside Dhaka,Shariatpur,Dhaka,Shariatpur sadar,130.00,true
+Outside Dhaka,Shariatpur,Dhaka,Zajira,130.00,true
+Outside Dhaka,Shatkhira,Outside Dhaka,Assasuni,130.00,true
+Outside Dhaka,Shatkhira,Outside Dhaka,Debhata,130.00,true
+Outside Dhaka,Shatkhira,Outside Dhaka,Kalaroa,130.00,true
+Outside Dhaka,Shatkhira,Outside Dhaka,Kaliganj,130.00,true
+Outside Dhaka,Shatkhira,Outside Dhaka,Patkelghata,130.00,true
+Outside Dhaka,Shatkhira,Outside Dhaka,Shatkhira sadar,130.00,true
+Outside Dhaka,Shatkhira,Outside Dhaka,Shyamnagar,130.00,true
+Outside Dhaka,Shatkhira,Outside Dhaka,Tala,130.00,true
+Outside Dhaka,Sherpur,Mymensingh,Jhenaigati,130.00,true
+Outside Dhaka,Sherpur,Mymensingh,Nakla,130.00,true
+Outside Dhaka,Sherpur,Mymensingh,Nalitabari,130.00,true
+Outside Dhaka,Sherpur,Mymensingh,Sherpur sadar,130.00,true
+Outside Dhaka,Sherpur,Mymensingh,Sreebardi,130.00,true
+Outside Dhaka,Sirajganj,Rajshahi,Belkuchi,130.00,true
+Outside Dhaka,Sirajganj,Rajshahi,Chowhali,130.00,true
+Outside Dhaka,Sirajganj,Rajshahi,Kamarkhanda,130.00,true
+Outside Dhaka,Sirajganj,Rajshahi,Kazipur,130.00,true
+Outside Dhaka,Sirajganj,Rajshahi,Raiganj,130.00,true
+Outside Dhaka,Sirajganj,Rajshahi,Shahjadpur,130.00,true
+Outside Dhaka,Sirajganj,Rajshahi,Sirajganj Sadar,130.00,true
+Outside Dhaka,Sirajganj,Rajshahi,Tarash,130.00,true
+Outside Dhaka,Sirajganj,Rajshahi,Ullapara,130.00,true
+Outside Dhaka,Sunamganj,Sylhet,Bishwamvapur,130.00,true
+Outside Dhaka,Sunamganj,Sylhet,chhatak,130.00,true
+Outside Dhaka,Sunamganj,Sylhet,Derai,130.00,true
+Outside Dhaka,Sunamganj,Sylhet,Dharmapasha,130.00,true
+Outside Dhaka,Sunamganj,Sylhet,Dowarabazar,130.00,true
+Outside Dhaka,Sunamganj,Sylhet,Jagannathpur,130.00,true
+Outside Dhaka,Sunamganj,Sylhet,Jamalganj,130.00,true
+Outside Dhaka,Sunamganj,Sylhet,Moddonagar,130.00,true
+Outside Dhaka,Sunamganj,Sylhet,Norshingpur,130.00,true
+Outside Dhaka,Sunamganj,Sylhet,Raniganj,130.00,true
+Outside Dhaka,Sunamganj,Sylhet,Shantiganj,130.00,true
+Outside Dhaka,Sunamganj,Sylhet,Sullah,130.00,true
+Outside Dhaka,Sunamganj,Sylhet,Sunamganj Sadar,130.00,true
+Outside Dhaka,Sunamganj,Sylhet,Tahirpur,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Ambarkhana,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Balaganj,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Beanibazar,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Bishanath,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Companyganj upazila,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Dhakadakshin (Golapganj),130.00,true
+Outside Dhaka,Sylhet,Sylhet,Fenchuganj,130.00,true
+Outside Dhaka,Sylhet,Sylhet,gobindaganj,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Golapganj,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Gowainghat,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Jalalabad,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Jalalabad cantonment,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Jintiapur,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Kanaighat,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Modina Market,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Moglabazar,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Osmaninagar,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Shahporan,130.00,true
+Outside Dhaka,Sylhet,Sylhet,South Surma,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Sylhet sadar,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Uposhahar,130.00,true
+Outside Dhaka,Sylhet,Sylhet,Zakiganj,130.00,true
+Outside Dhaka,Tangail,Dhaka,Basail,130.00,true
+Outside Dhaka,Tangail,Dhaka,Bhuapur,130.00,true
+Outside Dhaka,Tangail,Dhaka,Delduar,130.00,true
+Outside Dhaka,Tangail,Dhaka,Dhanbari,130.00,true
+Outside Dhaka,Tangail,Dhaka,Ghatail,130.00,true
+Outside Dhaka,Tangail,Dhaka,Gopalpur,130.00,true
+Outside Dhaka,Tangail,Dhaka,Kalihati,130.00,true
+Outside Dhaka,Tangail,Dhaka,Madhupur,130.00,true
+Outside Dhaka,Tangail,Dhaka,Mirzapur,130.00,true
+Outside Dhaka,Tangail,Dhaka,Nagarpur,130.00,true
+Outside Dhaka,Tangail,Dhaka,Sakhipur,130.00,true
+Outside Dhaka,Tangail,Dhaka,Sokhipur,130.00,true
+Outside Dhaka,Tangail,Dhaka,Tangail Sadar,130.00,true
+Outside Dhaka,Thakurgaon,Rangpur,Baliadangi,130.00,true
+Outside Dhaka,Thakurgaon,Rangpur,Haripur,130.00,true
+Outside Dhaka,Thakurgaon,Rangpur,Pirganj upazila,130.00,true
+Outside Dhaka,Thakurgaon,Rangpur,Ranisankail,130.00,true
+Outside Dhaka,Thakurgaon,Rangpur,Thakurgaon Sadar,130.00,true

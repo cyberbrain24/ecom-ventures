@@ -383,12 +383,15 @@ func buildRouter(
 				if catalogHandler != nil || variantsHandler != nil {
 					r.Route("/catalog", func(r chi.Router) {
 						if catalogHandler != nil {
-							// Categories
+							// Categories & Universal Attribute Schemas (Fashion + IT Ryans-style filters)
+							r.Get("/attribute-presets", catalogHandler.ListAttributePresets)
 							r.Route("/categories", func(r chi.Router) {
 								r.Put("/reorder", catalogHandler.ReorderCategories)
 								r.Get("/", catalogHandler.ListCategories)
 								r.Post("/", catalogHandler.CreateCategory)
 								r.Put("/{id}", catalogHandler.UpdateCategory)
+								r.Get("/{id}/spec-schema", catalogHandler.GetCategorySpecSchema)
+								r.Put("/{id}/spec-schema", catalogHandler.UpdateCategorySpecSchema)
 								r.Delete("/{id}", catalogHandler.DeleteCategory)
 							})
 

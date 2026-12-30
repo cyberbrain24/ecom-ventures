@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { PublicProductDetail, PublicVariantDetail } from '../../types/catalog';
+import { ProductVideoGallery } from './ProductVideoGallery';
 import { useCart } from '../../context/CartContext';
 import {
   Check,
@@ -304,6 +305,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({ product, c
               ))}
             </div>
           )}
+
+          {/* Product Videos: 3-column thumbnail grid with blurred popup player */}
+          <ProductVideoGallery
+            videoUrls={product.video_urls}
+            legacyVideoUrl={product.video_url}
+            videoMuted={product.video_muted ?? true}
+          />
         </div>
 
         {/* Product Details & Purchasing Actions */}

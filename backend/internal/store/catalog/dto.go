@@ -65,6 +65,7 @@ type CreateProductRequest struct {
 	CareInstructionID *string         `json:"care_instruction_id,omitempty"`
 	CategoryIDs       []string        `json:"category_ids,omitempty"`
 	VideoURL          string          `json:"video_url,omitempty"`
+	VideoURLs         []string        `json:"video_urls,omitempty"`
 	VideoAutoplay     bool            `json:"video_autoplay"`
 	VideoMuted        bool            `json:"video_muted"`
 	OptionLayout      string          `json:"product_option_layout,omitempty"`
@@ -101,6 +102,7 @@ type UpdateProductRequest struct {
 	CareInstructionID *string         `json:"care_instruction_id,omitempty"`
 	CategoryIDs       []string        `json:"category_ids,omitempty"`
 	VideoURL          string          `json:"video_url,omitempty"`
+	VideoURLs         []string        `json:"video_urls,omitempty"`
 	VideoAutoplay     bool            `json:"video_autoplay"`
 	VideoMuted        bool            `json:"video_muted"`
 	OptionLayout      string          `json:"product_option_layout,omitempty"`

@@ -83,6 +83,10 @@ export interface PublicProductDetail {
   warranty_type?: WarrantyType;
   mpn?: string;
   billing_unit?: BillingUnit;
+  video_url?: string;
+  video_urls?: string[];
+  video_autoplay?: boolean;
+  video_muted?: boolean;
   specs?: Record<string, unknown>;
   fulfillment_config?: Record<string, unknown>;
   summary?: string;

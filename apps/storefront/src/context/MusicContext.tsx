@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import type { StorefrontMusicTrack, StorefrontMusicConfig } from '../types/music';
 
 interface MusicContextValue {
@@ -38,6 +38,39 @@ export const MusicProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [isReady, setIsReady] = useState<boolean>(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const isPlayingRef = useRef<boolean>(false);
+  const pausedByVideoRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
+
+  const pauseForVideo = useCallback(() => {
+    const audio = audioRef.current;
+    if (isPlayingRef.current || (audio && !audio.paused)) {
+      pausedByVideoRef.current = true;
+      audio?.pause();
+      setIsPlaying(false);
+    }
+  }, []);
+
+  const resumeAfterVideo = useCallback(() => {
+    if (!pausedByVideoRef.current) return;
+    pausedByVideoRef.current = false;
+    const audio = audioRef.current;
+    if (audio) {
+      audio.play().then(() => setIsPlaying(true)).catch(() => {});
+    }
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener('ecom-video-play', pauseForVideo);
+    window.addEventListener('ecom-video-close', resumeAfterVideo);
+    return () => {
+      window.removeEventListener('ecom-video-play', pauseForVideo);
+      window.removeEventListener('ecom-video-close', resumeAfterVideo);
+    };
+  }, [pauseForVideo, resumeAfterVideo]);
 
   // 7-Second Performance Guardrail:
   // Defers querying music API and downloading any audio metadata until after critical fonts, CSS, and hero images finish loading.
