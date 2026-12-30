@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Activity, AlertCircle, Database, RefreshCw, Settings, Server, Cloud } from 'lucide-react';
 import { ClusterOverviewResponse } from '../types/system';
 import { api, apiErrorMessage } from '../lib/api';
@@ -10,31 +11,25 @@ type SettingsTab = 'storage' | 'cluster' | 'platform' | 'workers';
 
 export const SettingsPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<SettingsTab>('storage');
-  const [clusterData, setClusterData] = useState<ClusterOverviewResponse | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
-  const fetchClusterOverview = useCallback(async () => {
-    setIsLoading(true);
-    setError(null);
-    try {
+  const overviewQuery = useQuery({
+    queryKey: ['platform', 'system', 'overview'],
+    queryFn: async () => {
       const response = await api.get<{ data: ClusterOverviewResponse }>('/platform/system/overview');
       const data = response.data.data;
       if (!data || !data.platform_db || !data.redis || !Array.isArray(data.tenant_pools)) {
         throw new Error('The system API returned an invalid infrastructure overview.');
       }
-      setClusterData(data);
-    } catch (loadError) {
-      setClusterData(null);
-      setError(apiErrorMessage(loadError, 'Could not load infrastructure status.'));
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+      return data;
+    },
+  });
 
-  useEffect(() => {
-    void fetchClusterOverview();
-  }, [fetchClusterOverview]);
+  const clusterData = overviewQuery.data ?? null;
+  const isLoading = overviewQuery.isLoading || overviewQuery.isFetching;
+  const error = overviewQuery.error
+    ? apiErrorMessage(overviewQuery.error, 'Could not load infrastructure status.')
+    : null;
+  const fetchClusterOverview = () => overviewQuery.refetch();
 
   const tabs: Array<{ id: SettingsTab; label: string; icon: typeof Settings }> = [
     { id: 'storage', label: 'Cloudflare R2 Storage', icon: Cloud },

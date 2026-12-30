@@ -1,35 +1,30 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { ShieldAlert, Search, Filter, Eye, RefreshCw, X, Code, Activity, Database, Globe, ShieldCheck, UserCheck } from 'lucide-react';
 import { MetricCard } from '../components/ui/MetricCard';
 import { AuditLogItem } from '../types/system';
 import { api, apiErrorMessage } from '../lib/api';
 
 export const AuditLogsPage: React.FC = () => {
-  const [logs, setLogs] = useState<AuditLogItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [actionFilter, setActionFilter] = useState('ALL');
   const [search, setSearch] = useState('');
   const [inspectedLog, setInspectedLog] = useState<AuditLogItem | null>(null);
 
-  const fetchLogs = async () => {
-    setIsLoading(true);
-    setErrorMessage(null);
-    try {
+  const logsQuery = useQuery({
+    queryKey: ['platform', 'audit-logs', actionFilter],
+    queryFn: async () => {
       const param = actionFilter !== 'ALL' ? `?action=${actionFilter}` : '';
       const res = await api.get<{ data: AuditLogItem[] }>(`/platform/audit-logs${param}`);
-      setLogs(res.data.data || []);
-    } catch (err) {
-      setLogs([]);
-      setErrorMessage(apiErrorMessage(err, 'Could not load audit logs.'));
-    } finally {
-      setIsLoading(false);
-    }
-  };
+      return res.data.data || [];
+    },
+  });
 
-  useEffect(() => {
-    fetchLogs();
-  }, [actionFilter]);
+  const logs = logsQuery.data ?? [];
+  const isLoading = logsQuery.isLoading || logsQuery.isFetching;
+  const errorMessage = logsQuery.error
+    ? apiErrorMessage(logsQuery.error, 'Could not load audit logs.')
+    : null;
+  const fetchLogs = () => void logsQuery.refetch();
 
   const filteredLogs = logs.filter((l) => {
     const matchesSearch =

@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { useQuery } from '@tanstack/react-query';
 import {
   ShieldCheck,
   ShieldAlert,
@@ -12,30 +13,21 @@ import { SecurityAuditReportResponse } from '../types/system';
 import { api, apiErrorMessage } from '../lib/api';
 
 export const SecurityAuditPage: React.FC = () => {
-  const [report, setReport] = useState<SecurityAuditReportResponse | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [lastAuditedAt, setLastAuditedAt] = useState<string | null>(null);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  const runAudit = async () => {
-    setIsLoading(true);
-    setErrorMessage(null);
-    try {
+  const auditQuery = useQuery({
+    queryKey: ['platform', 'security-audit'],
+    queryFn: async () => {
       const res = await api.get<{ data: SecurityAuditReportResponse }>('/platform/security/audit');
-      setReport(res.data.data);
-      setLastAuditedAt(res.data.data.timestamp);
-    } catch (err) {
-      setReport(null);
-      setLastAuditedAt(null);
-      setErrorMessage(apiErrorMessage(err, 'Could not run the security audit.'));
-    } finally {
-      setIsLoading(false);
-    }
-  };
+      return res.data.data;
+    },
+  });
 
-  useEffect(() => {
-    runAudit();
-  }, []);
+  const report = auditQuery.data ?? null;
+  const isLoading = auditQuery.isLoading || auditQuery.isFetching;
+  const lastAuditedAt = report?.timestamp ?? null;
+  const errorMessage = auditQuery.error
+    ? apiErrorMessage(auditQuery.error, 'Could not run the security audit.')
+    : null;
+  const runAudit = () => void auditQuery.refetch();
 
   return (
     <div className="space-y-3.5">
