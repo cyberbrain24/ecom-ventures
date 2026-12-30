@@ -34,7 +34,8 @@ export type StoreTab =
   | 'marketing'
   | 'music'
   | 'theme'
-  | 'settings';
+  | 'settings'
+  | 'audit-logs';
 
 export interface StoreBlogCategory {
   id: string;

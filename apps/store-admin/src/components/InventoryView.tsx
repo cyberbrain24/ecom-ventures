@@ -9,6 +9,7 @@ import {
   fetchInventoryMovements,
 } from '../lib/inventory-api';
 import { RecordModal } from './RecordModal';
+import { InventoryLocationsPanel } from './InventoryLocationsPanel';
 
 interface InventoryViewProps {
   currentStore: StoreBrand;
@@ -17,7 +18,7 @@ interface InventoryViewProps {
 }
 
 export const InventoryView: React.FC<InventoryViewProps> = ({ currentStore }) => {
-  const [activeTab, setActiveTab] = useState<'stock' | 'history'>('stock');
+  const [activeTab, setActiveTab] = useState<'stock' | 'locations' | 'history'>('stock');
   const [items, setItems] = useState<InventoryItem[]>([]);
   const [movements, setMovements] = useState<InventoryMovementItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -37,9 +38,12 @@ export const InventoryView: React.FC<InventoryViewProps> = ({ currentStore }) =>
       if (activeTab === 'stock') {
         const res = await fetchInventoryItems();
         setItems(res.items || []);
-      } else {
+      } else if (activeTab === 'history') {
         const res = await fetchInventoryMovements();
         setMovements(res.movements || []);
+      } else {
+        const res = await fetchInventoryItems();
+        setItems(res.items || []);
       }
     } catch (err: any) {
       setError(err?.message || 'Failed to load inventory data');
@@ -83,6 +87,12 @@ export const InventoryView: React.FC<InventoryViewProps> = ({ currentStore }) =>
           Stock balances ({items.length})
         </button>
         <button
+          onClick={() => setActiveTab('locations')}
+          className={`btn btn-sm ${activeTab === 'locations' ? 'btn-primary' : 'btn-secondary'}`}
+        >
+          Locations &amp; Transfers
+        </button>
+        <button
           onClick={() => setActiveTab('history')}
           className={`btn btn-sm ${activeTab === 'history' ? 'btn-primary' : 'btn-secondary'}`}
         >
@@ -94,6 +104,10 @@ export const InventoryView: React.FC<InventoryViewProps> = ({ currentStore }) =>
         <div className="notice notice-error" style={{ marginBottom: '12px' }}>
           {error}
         </div>
+      )}
+
+      {activeTab === 'locations' && (
+        <InventoryLocationsPanel variants={items} onSynced={() => void loadData()} />
       )}
 
       {activeTab === 'stock' && (

@@ -25,6 +25,7 @@ import {
   FileBarChart2,
   Briefcase,
   Wrench,
+  ShieldAlert,
 } from 'lucide-react';
 
 import { StoreTab } from './types/store';
@@ -47,6 +48,7 @@ const InventoryView = lazy(() => import('./components/InventoryView').then((m) =
 const OrdersView = lazy(() => import('./components/OrdersView').then((m) => ({ default: m.OrdersView })));
 const ProjectsView = lazy(() => import('./components/ProjectsView').then((m) => ({ default: m.ProjectsView })));
 const ServicesView = lazy(() => import('./components/ServicesView').then((m) => ({ default: m.ServicesView })));
+const AuditLogsView = lazy(() => import('./components/AuditLogsView').then((m) => ({ default: m.AuditLogsView })));
 const TasksWorkstation = lazy(() => import('./components/TasksWorkstation').then((m) => ({ default: m.TasksWorkstation })));
 const BusinessAnalyticsView = lazy(() => import('./components/BusinessAnalyticsView').then((m) => ({ default: m.BusinessAnalyticsView })));
 const SalesReportsView = lazy(() => import('./components/SalesReportsView').then((m) => ({ default: m.SalesReportsView })));
@@ -523,6 +525,13 @@ const StoreWorkspace: React.FC<StoreWorkspaceProps> = ({
               <span>Store Settings & Staff</span>
             </div>
           </button>
+
+          <button onClick={() => handleTabSelect('audit-logs')} className={`nav-item ${activeTab === 'audit-logs' ? 'active' : ''}`}>
+            <div className="nav-item-inner">
+              <ShieldAlert size={14} />
+              <span>Deletion &amp; Audit Logs</span>
+            </div>
+          </button>
         </nav>
 
         {/* Signed-in staff member and store status (from the server session) */}
@@ -585,6 +594,8 @@ const StoreWorkspace: React.FC<StoreWorkspaceProps> = ({
             {activeTab === 'projects' && <ProjectsView currentStore={currentStore} />}
 
             {activeTab === 'services' && <ServicesView currentStore={currentStore} />}
+
+            {activeTab === 'audit-logs' && <AuditLogsView userRole={session.staff.role} />}
 
             {activeTab === 'tasks' && (
               <TasksWorkstation

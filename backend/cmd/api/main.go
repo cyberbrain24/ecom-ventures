@@ -28,6 +28,7 @@ import (
 	"ecom-ventures/backend/internal/platform/themes"
 	"ecom-ventures/backend/internal/security"
 	storeAccounts "ecom-ventures/backend/internal/store/accounts"
+	storeAudit "ecom-ventures/backend/internal/store/audit"
 	storeAuth "ecom-ventures/backend/internal/store/auth"
 	"ecom-ventures/backend/internal/store/blog"
 	"ecom-ventures/backend/internal/store/catalog"
@@ -354,6 +355,14 @@ func buildRouter(
 					r.Use(middleware.Authenticate(tm))
 				}
 				r.Use(middleware.RequireStoreRole("STORE_OWNER", "STORE_ADMIN", "STORE_STAFF"))
+				r.Use(storeAudit.Middleware)
+
+				storeAuditHandler := storeAudit.NewHandler()
+				r.Route("/audit-logs", func(audR chi.Router) {
+					audR.Get("/modules", storeAuditHandler.ListModules)
+					audR.Get("/export", storeAuditHandler.ExportLogs)
+					audR.Get("/", storeAuditHandler.ListLogs)
+				})
 
 				r.Get("/dashboard/overview", func(w http.ResponseWriter, r *http.Request) {
 					sc := storeCtx.MustGetStoreContext(r.Context())
@@ -461,6 +470,14 @@ func buildRouter(
 						r.Get("/movements", inventoryHandler.ListMovements)
 						r.Patch("/{variant_id}/threshold", inventoryHandler.UpdateThreshold)
 						r.Get("/alerts/low-stock", inventoryHandler.GetLowStockAlerts)
+						r.Get("/locations", inventoryHandler.ListLocations)
+						r.Post("/locations", inventoryHandler.CreateLocation)
+						r.Patch("/locations/{locationId}", inventoryHandler.UpdateLocation)
+						r.Delete("/locations/{locationId}", inventoryHandler.DeleteLocation)
+						r.Get("/locations/{locationId}/stock", inventoryHandler.ListLocationStock)
+						r.Post("/locations/{locationId}/adjust", inventoryHandler.AdjustLocationStock)
+						r.Get("/transfers", inventoryHandler.ListTransfers)
+						r.Post("/transfers", inventoryHandler.TransferStock)
 					})
 				}
 
@@ -480,6 +497,7 @@ func buildRouter(
 						ordR.Get("/fulfillment-queue", ordersHandler.GetFulfillmentQueue)
 						ordR.Get("/abandoned", ordersHandler.ListAbandoned)
 						ordR.Patch("/abandoned/{id}/status", ordersHandler.UpdateAbandonedStatus)
+						ordR.Patch("/abandoned/{id}/details", ordersHandler.UpdateAbandonedDetails)
 						ordR.Post("/abandoned/{id}/convert", ordersHandler.ConvertAbandonedToOrder)
 						ordR.Get("/{order_id}", ordersHandler.GetOrder)
 						ordR.Put("/{order_id}", ordersHandler.UpdateOrder)

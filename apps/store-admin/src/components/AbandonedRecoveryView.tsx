@@ -11,6 +11,7 @@ import {
   ExternalLink,
   Search,
   Calendar,
+  Pencil,
 } from 'lucide-react';
 import {
   AbandonedCheckoutRecord,
@@ -21,6 +22,7 @@ import {
 import {
   fetchAbandonedCheckouts,
   updateAbandonedStatus,
+  updateAbandonedDetails,
   convertAbandonedToOrder,
 } from '../lib/abandoned-api';
 import { formatMoney } from '../lib/format';
@@ -66,7 +68,21 @@ export const AbandonedRecoveryView: React.FC<AbandonedRecoveryViewProps> = ({
 
   // Conversion loading state
   const [convertingId, setConvertingId] = useState<string | null>(null);
+  const [confirmConvertDrop, setConfirmConvertDrop] = useState<AbandonedCheckoutRecord | null>(null);
   const [successToast, setSuccessToast] = useState<string | null>(null);
+
+  // Edit Customer Details Modal
+  const [editDrop, setEditDrop] = useState<AbandonedCheckoutRecord | null>(null);
+  const [editReason, setEditReason] = useState<string | null>(null);
+  const [editForm, setEditForm] = useState({
+    customer_name: '',
+    phone: '',
+    customer_email: '',
+    district: '',
+    thana: '',
+    address: '',
+  });
+  const [savingDetails, setSavingDetails] = useState<boolean>(false);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -111,22 +127,63 @@ export const AbandonedRecoveryView: React.FC<AbandonedRecoveryViewProps> = ({
       setSelectedDrop(null);
       await loadData();
     } catch (err: any) {
-      alert(err.detail || err.message || 'Failed to update outreach status.');
+      setErrorMsg(err.detail || err.message || 'Failed to update outreach status.');
     } finally {
       setSavingNote(false);
     }
   };
 
-  const handleConvert1Click = async (drop: AbandonedCheckoutRecord) => {
-    if (
-      !confirm(
-        `Are you sure you want to convert drop #${drop.id.slice(0, 8)} into an active COD order for ${drop.customer_name || 'Customer'} (${drop.phone})?`
-      )
-    ) {
+  const openEditDetailsModal = (drop: AbandonedCheckoutRecord, reason: string | null = null) => {
+    setEditDrop(drop);
+    setEditReason(reason);
+    setEditForm({
+      customer_name: drop.customer_name || '',
+      phone: drop.phone || '',
+      customer_email: drop.customer_email || '',
+      district: drop.district || '',
+      thana: drop.thana || '',
+      address: drop.address || '',
+    });
+  };
+
+  const handleSaveDetails = async () => {
+    if (!editDrop) return;
+    setSavingDetails(true);
+    setErrorMsg(null);
+    try {
+      await updateAbandonedDetails(editDrop.id, editForm);
+      setEditDrop(null);
+      setEditReason(null);
+      setSuccessToast('Customer contact & delivery details updated.');
+      setTimeout(() => setSuccessToast(null), 4000);
+      await loadData();
+    } catch (err: any) {
+      setErrorMsg(err.detail || err.message || 'Failed to update customer details.');
+    } finally {
+      setSavingDetails(false);
+    }
+  };
+
+  const handleConvert1Click = (drop: AbandonedCheckoutRecord) => {
+    const missing: string[] = [];
+    if (!drop.customer_name?.trim()) missing.push('Full Name');
+    if (!drop.phone?.trim()) missing.push('Phone');
+    if (!drop.district?.trim()) missing.push('District');
+    if (!drop.thana?.trim()) missing.push('Area / Thana');
+    if (!drop.address?.trim()) missing.push('Delivery Address');
+    if (missing.length > 0) {
+      openEditDetailsModal(drop, `Please complete required fields before placing COD order: ${missing.join(', ')}.`);
       return;
     }
+    setConfirmConvertDrop(drop);
+  };
 
+  const executeConvert = async () => {
+    const drop = confirmConvertDrop;
+    if (!drop) return;
+    setConfirmConvertDrop(null);
     setConvertingId(drop.id);
+    setErrorMsg(null);
     try {
       const res = await convertAbandonedToOrder(drop.id, {
         customer_name: drop.customer_name,
@@ -144,7 +201,7 @@ export const AbandonedRecoveryView: React.FC<AbandonedRecoveryViewProps> = ({
       await loadData();
       if (onOrderCreated) onOrderCreated();
     } catch (err: any) {
-      alert(err.detail || err.message || 'Failed to convert order.');
+      setErrorMsg(err.detail || err.message || 'Failed to convert order.');
     } finally {
       setConvertingId(null);
     }
@@ -512,6 +569,19 @@ export const AbandonedRecoveryView: React.FC<AbandonedRecoveryViewProps> = ({
                             <MessageCircle size={13} color="#25D366" />
                           </a>
 
+                          {/* Edit Customer Details */}
+                          {!isConverted && (
+                            <button
+                              type="button"
+                              onClick={() => openEditDetailsModal(drop)}
+                              className="btn btn-sm btn-secondary"
+                              style={{ padding: '4px 8px' }}
+                              title="Edit Customer Details"
+                            >
+                              <Pencil size={13} />
+                            </button>
+                          )}
+
                           {/* 1-Click COD Order Genesis */}
                           {!isConverted ? (
                             <button
@@ -640,6 +710,115 @@ export const AbandonedRecoveryView: React.FC<AbandonedRecoveryViewProps> = ({
                 style={{ background: '#0d9488' }}
               >
                 {savingNote ? 'Saving...' : 'Save Outreach'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Edit Customer Details Modal */}
+      {editDrop && (
+        <div className="modal-overlay" role="dialog" aria-modal="true" style={{ zIndex: 1000 }}>
+          <div className="modal-content" style={{ maxWidth: '480px', background: '#ffffff' }}>
+            <div className="modal-header">
+              <h3 style={{ margin: 0 }}>Edit Customer Details</h3>
+            </div>
+            {editReason && (
+              <div className="notice notice-error" style={{ marginBottom: '12px', fontSize: '0.78rem' }}>
+                {editReason}
+              </div>
+            )}
+            <div className="form-grid" style={{ marginBottom: '10px' }}>
+              <div className="form-group">
+                <label className="form-label">Full Name *</label>
+                <input
+                  className="form-input"
+                  value={editForm.customer_name}
+                  onChange={(e) => setEditForm((f) => ({ ...f, customer_name: e.target.value }))}
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label">BD Phone (01XXXXXXXXX) *</label>
+                <input
+                  className="form-input"
+                  value={editForm.phone}
+                  onChange={(e) => setEditForm((f) => ({ ...f, phone: e.target.value }))}
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label">District *</label>
+                <input
+                  className="form-input"
+                  value={editForm.district}
+                  onChange={(e) => setEditForm((f) => ({ ...f, district: e.target.value }))}
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Area / Thana *</label>
+                <input
+                  className="form-input"
+                  value={editForm.thana}
+                  onChange={(e) => setEditForm((f) => ({ ...f, thana: e.target.value }))}
+                />
+              </div>
+            </div>
+            <div className="form-group" style={{ marginBottom: '10px' }}>
+              <label className="form-label">Email (optional)</label>
+              <input
+                className="form-input"
+                type="email"
+                value={editForm.customer_email}
+                onChange={(e) => setEditForm((f) => ({ ...f, customer_email: e.target.value }))}
+              />
+            </div>
+            <div className="form-group" style={{ marginBottom: '14px' }}>
+              <label className="form-label">Delivery Address *</label>
+              <textarea
+                rows={2}
+                className="form-input"
+                value={editForm.address}
+                onChange={(e) => setEditForm((f) => ({ ...f, address: e.target.value }))}
+              />
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+              <button
+                type="button"
+                className="btn btn-sm btn-secondary"
+                disabled={savingDetails}
+                onClick={() => { setEditDrop(null); setEditReason(null); }}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-primary"
+                disabled={savingDetails}
+                onClick={() => void handleSaveDetails()}
+              >
+                {savingDetails ? 'Saving...' : 'Save Details'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Confirm 1-Click COD Conversion Modal */}
+      {confirmConvertDrop && (
+        <div className="modal-overlay" role="dialog" aria-modal="true" style={{ zIndex: 1000 }}>
+          <div className="modal-content" style={{ maxWidth: '420px', background: '#ffffff' }}>
+            <div className="modal-header">
+              <h3 style={{ margin: 0 }}>Confirm COD Order</h3>
+            </div>
+            <p style={{ fontSize: '0.84rem', marginTop: 0 }}>
+              Convert abandoned drop <strong>#{confirmConvertDrop.id.slice(0, 8)}</strong> into an active Cash on Delivery order for{' '}
+              <strong>{confirmConvertDrop.customer_name}</strong> ({confirmConvertDrop.phone})?
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+              <button type="button" className="btn btn-sm btn-secondary" onClick={() => setConfirmConvertDrop(null)}>
+                Cancel
+              </button>
+              <button type="button" className="btn btn-sm btn-primary" onClick={() => void executeConvert()}>
+                Place as COD
               </button>
             </div>
           </div>

@@ -47,6 +47,29 @@ export async function updateAbandonedStatus(
 }
 
 /**
+ * Updates customer contact and shipping details on a non-converted abandoned checkout.
+ */
+export async function updateAbandonedDetails(
+  dropId: string,
+  payload: {
+    customer_name: string;
+    phone: string;
+    customer_email?: string;
+    district: string;
+    thana: string;
+    address: string;
+  }
+): Promise<{ status: string; message: string; phone: string }> {
+  return authorizedRequest<{ status: string; message: string; phone: string }>(
+    `/orders/abandoned/${encodeURIComponent(dropId)}/details`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    }
+  );
+}
+
+/**
  * Executes 1-click order genesis from tele-sales.
  */
 export async function convertAbandonedToOrder(
