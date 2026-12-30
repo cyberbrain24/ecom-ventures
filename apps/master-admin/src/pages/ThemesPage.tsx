@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Palette, PlusCircle, CheckCircle2 } from 'lucide-react';
 import { MetricCard } from '../components/ui/MetricCard';
 import { ThemeItem } from '../types/theme';
@@ -18,10 +19,7 @@ import { api, apiErrorMessage } from '../lib/api';
  * @returns The theme registry page
  */
 export const ThemesPage: React.FC = () => {
-  const [themes, setThemes] = useState<ThemeItem[]>([]);
-  const [stores, setStores] = useState<StoreSummary[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [dataError, setDataError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
   const [notice, setNotice] = useState<string | null>(null);
 
   const [activeAssignTheme, setActiveAssignTheme] = useState<ThemeItem | null>(null);
@@ -33,28 +31,33 @@ export const ThemesPage: React.FC = () => {
   const [deactivatingTheme, setDeactivatingTheme] = useState<ThemeItem | null>(null);
   const [deactivateError, setDeactivateError] = useState<string | null>(null);
 
-  const fetchData = async () => {
-    setIsLoading(true);
-    setDataError(null);
-    try {
+  const themesQuery = useQuery({
+    queryKey: ['platform', 'themes'],
+    queryFn: async () => {
       const [themeRes, storeRes] = await Promise.all([
         api.get<{ data: ThemeItem[] }>('/platform/themes'),
         api.get<PaginatedStoresResponse>('/platform/stores?page=1&limit=100'),
       ]);
-      setThemes(themeRes.data.data || []);
-      setStores(storeRes.data.data || []);
-    } catch (error) {
-      setThemes([]);
-      setStores([]);
-      setDataError(apiErrorMessage(error, 'Could not load themes.'));
-    } finally {
-      setIsLoading(false);
-    }
-  };
+      return {
+        themes: themeRes.data.data || [],
+        stores: storeRes.data.data || [],
+      };
+    },
+  });
 
-  useEffect(() => {
-    fetchData();
-  }, []);
+  const themes = themesQuery.data?.themes ?? [];
+  const stores = themesQuery.data?.stores ?? [];
+  const isLoading = themesQuery.isLoading;
+  const dataError = themesQuery.error
+    ? apiErrorMessage(themesQuery.error, 'Could not load themes.')
+    : null;
+
+  const fetchData = async () => {
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['platform', 'themes'] }),
+      queryClient.invalidateQueries({ queryKey: ['platform', 'stores'] }),
+    ]);
+  };
 
   const handleUpdateTheme = async (updated: ThemeItem): Promise<void> => {
     await api.patch(`/platform/themes/${updated.id}`, {

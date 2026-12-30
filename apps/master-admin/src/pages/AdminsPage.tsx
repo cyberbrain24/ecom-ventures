@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Users, UserPlus, Shield, ShieldCheck, Search, CheckCircle2, AlertCircle, X, Key, Pencil, Trash2, UserCheck } from 'lucide-react';
 import { MetricCard } from '../components/ui/MetricCard';
 import { AdminStaffUser } from '../types/system';
@@ -12,9 +13,7 @@ import { api, apiErrorMessage } from '../lib/api';
  * @returns The platform staff page
  */
 export const AdminsPage: React.FC = () => {
-  const [admins, setAdmins] = useState<AdminStaffUser[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [dataError, setDataError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('');
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
@@ -33,34 +32,34 @@ export const AdminsPage: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const fetchAdmins = async () => {
-    setIsLoading(true);
-    setDataError(null);
-    try {
+  const adminsQuery = useQuery({
+    queryKey: ['platform', 'admins'],
+    queryFn: async () => {
       const res = await api.get<{ data: AdminStaffUser[] }>('/platform/admins');
       if (!Array.isArray(res.data?.data)) {
         throw new Error('The server returned the staff directory in an unexpected format.');
       }
-      setAdmins(res.data.data);
-    } catch (error) {
-      setAdmins([]);
-      setDataError(apiErrorMessage(error, 'Could not load administrators.'));
-    } finally {
-      setIsLoading(false);
-    }
-  };
+      return res.data.data;
+    },
+  });
 
-  useEffect(() => {
-    fetchAdmins();
-  }, []);
+  const admins = adminsQuery.data ?? [];
+  const isLoading = adminsQuery.isLoading;
+  const dataError = adminsQuery.error
+    ? apiErrorMessage(adminsQuery.error, 'Could not load administrators.')
+    : null;
+
+  const fetchAdmins = async () => {
+    await queryClient.invalidateQueries({ queryKey: ['platform', 'admins'] });
+  };
 
   const handleToggleStatus = async (user: AdminStaffUser) => {
     const nextStatus = user.status === 'ACTIVE' ? 'SUSPENDED' : 'ACTIVE';
     setStatusError(null);
     try {
       await api.patch(`/platform/admins/${user.id}`, { status: nextStatus });
-      setAdmins((prev) =>
-        prev.map((a) => (a.id === user.id ? { ...a, status: nextStatus } : a))
+      queryClient.setQueryData<AdminStaffUser[]>(['platform', 'admins'], (prev) =>
+        (prev ?? []).map((a) => (a.id === user.id ? { ...a, status: nextStatus } : a))
       );
     } catch (error) {
       setStatusError(`${user.email}: ${apiErrorMessage(error, 'Could not update administrator status.')}`);
