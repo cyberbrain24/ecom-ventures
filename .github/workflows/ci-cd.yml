@@ -115,8 +115,12 @@ jobs:
           key: ${{ secrets.SSH_KEY || secrets.VPS_SSH_KEY }}
           password: ${{ secrets.SSH_PASSWORD || secrets.VPS_PASSWORD }}
           port: ${{ secrets.SSH_PORT || secrets.VPS_PORT || 22 }}
+          script_stop: true
           script: |
+            set -e
+            git config --global --add safe.directory /home/ecom/ecom_ventures || true
+            chown -R ecom:ecom /home/ecom/ecom_ventures/infra/seeds 2>/dev/null || true
+            su - ecom -c "cd /home/ecom/ecom_ventures && git fetch origin main && git reset --hard origin/main && git log -1 --oneline"
             cd /home/ecom/ecom_ventures
-            git pull origin main
             docker compose -f docker-compose.ecom.yml up -d --build
 
