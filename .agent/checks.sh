@@ -41,6 +41,7 @@ if [ -d "${ROOT_DIR}/backend" ]; then
   if [ -n "${UNFORMATTED}" ]; then
     echo "ERROR: Unformatted Go files detected:"
     echo "${UNFORMATTED}"
+    gofmt -d . || true
     exit 1
   fi
 
