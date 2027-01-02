@@ -104,7 +104,9 @@ func findDuplicates(ctx context.Context, db *sql.DB, phoneNorm, email, company, 
 	return matches, rows.Err()
 }
 
-func scanLead(scanner interface{ Scan(dest ...interface{}) error }) (Lead, error) {
+func scanLead(scanner interface {
+	Scan(dest ...interface{}) error
+}) (Lead, error) {
 	var l Lead
 	var nextFollowup, lastMsgAt sql.NullTime
 	var convOrder, convProject sql.NullString
