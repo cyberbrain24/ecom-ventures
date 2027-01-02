@@ -26,6 +26,7 @@ import {
   Briefcase,
   Wrench,
   ShieldAlert,
+  Inbox,
 } from 'lucide-react';
 
 import { StoreTab } from './types/store';
@@ -48,6 +49,7 @@ const InventoryView = lazy(() => import('./components/InventoryView').then((m) =
 const OrdersView = lazy(() => import('./components/OrdersView').then((m) => ({ default: m.OrdersView })));
 const ProjectsView = lazy(() => import('./components/ProjectsView').then((m) => ({ default: m.ProjectsView })));
 const ServicesView = lazy(() => import('./components/ServicesView').then((m) => ({ default: m.ServicesView })));
+const LeadsInboxView = lazy(() => import('./components/LeadsInboxView').then((m) => ({ default: m.LeadsInboxView })));
 const AuditLogsView = lazy(() => import('./components/AuditLogsView').then((m) => ({ default: m.AuditLogsView })));
 const TasksWorkstation = lazy(() => import('./components/TasksWorkstation').then((m) => ({ default: m.TasksWorkstation })));
 const BusinessAnalyticsView = lazy(() => import('./components/BusinessAnalyticsView').then((m) => ({ default: m.BusinessAnalyticsView })));
@@ -404,6 +406,13 @@ const StoreWorkspace: React.FC<StoreWorkspaceProps> = ({
             </div>
           </button>
 
+          <button onClick={() => handleTabSelect('leads')} className={`nav-item ${activeTab === 'leads' ? 'active' : ''}`}>
+            <div className="nav-item-inner">
+              <Inbox size={14} />
+              <span>Leads &amp; Inbox</span>
+            </div>
+          </button>
+
           <button onClick={() => handleTabSelect('projects')} className={`nav-item ${activeTab === 'projects' ? 'active' : ''}`}>
             <div className="nav-item-inner">
               <Briefcase size={14} />
@@ -590,6 +599,8 @@ const StoreWorkspace: React.FC<StoreWorkspaceProps> = ({
             {activeTab === 'inventory' && <InventoryView currentStore={currentStore} products={[]} movements={[]} />}
 
             {activeTab === 'orders' && <OrdersView currentStore={currentStore} orders={[]} />}
+
+            {activeTab === 'leads' && <LeadsInboxView currentStore={currentStore} userRole={session.staff.role} />}
 
             {activeTab === 'projects' && <ProjectsView currentStore={currentStore} />}
 

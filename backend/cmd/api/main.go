@@ -36,6 +36,7 @@ import (
 	"ecom-ventures/backend/internal/store/customers"
 	storeDB "ecom-ventures/backend/internal/store/database"
 	"ecom-ventures/backend/internal/store/inventory"
+	"ecom-ventures/backend/internal/store/leads"
 	"ecom-ventures/backend/internal/store/logistics"
 	"ecom-ventures/backend/internal/store/marketing"
 	"ecom-ventures/backend/internal/store/music"
@@ -362,6 +363,26 @@ func buildRouter(
 					audR.Get("/modules", storeAuditHandler.ListModules)
 					audR.Get("/export", storeAuditHandler.ExportLogs)
 					audR.Get("/", storeAuditHandler.ListLogs)
+				})
+
+				leadsHandler := leads.NewHandler()
+				r.Route("/leads", func(leadR chi.Router) {
+					leadR.Get("/kpis", leadsHandler.GetKPIs)
+					leadR.Post("/import-csv", leadsHandler.ImportCSV)
+					leadR.Get("/export-csv", leadsHandler.ExportCSV)
+					leadR.Get("/saved-replies", leadsHandler.ListSavedReplies)
+					leadR.Post("/saved-replies", leadsHandler.CreateSavedReply)
+					leadR.Delete("/saved-replies/{id}", leadsHandler.DeleteSavedReply)
+					leadR.Get("/settings", leadsHandler.GetSettings)
+					leadR.Put("/settings", leadsHandler.UpdateSettings)
+					leadR.Get("/", leadsHandler.ListLeads)
+					leadR.Post("/", leadsHandler.CreateLead)
+					leadR.Get("/{id}", leadsHandler.GetLead)
+					leadR.Patch("/{id}", leadsHandler.UpdateLead)
+					leadR.Delete("/{id}", leadsHandler.DeleteLead)
+					leadR.Post("/{id}/messages", leadsHandler.PostMessage)
+					leadR.Post("/{id}/ai-toggle", leadsHandler.ToggleAI)
+					leadR.Post("/{id}/read", leadsHandler.MarkRead)
 				})
 
 				r.Get("/dashboard/overview", func(w http.ResponseWriter, r *http.Request) {
@@ -1421,6 +1442,10 @@ Sitemap: %s/sitemap.xml
 					r.Post("/orders/abandoned/capture", ordersHandler.CaptureAbandoned)
 				}
 			}
+
+			// Public Storefront Contact / Lead Inquiry Form (spam-protected, persisted before 201)
+			publicLeadsHandler := leads.NewHandler()
+			r.Post("/leads/contact", publicLeadsHandler.SubmitContactForm)
 
 			// Public delivery zones used to show and check shipping availability
 			if shippingHandler != nil {
