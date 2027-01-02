@@ -250,6 +250,16 @@ const StoreWorkspace: React.FC<StoreWorkspaceProps> = ({
   const storefrontUrl = getStorefrontUrl(currentStore);
   const isEcomOrdersChildActive = activeTab === 'orders' || activeTab === 'analytics';
   const [ecomOrdersOpen, setEcomOrdersOpen] = useState<boolean>(true);
+  const isBrandingSystemChildActive =
+    activeTab === 'logistics' ||
+    activeTab === 'shipping' ||
+    activeTab === 'payments' ||
+    activeTab === 'marketing' ||
+    activeTab === 'music' ||
+    activeTab === 'theme' ||
+    activeTab === 'settings' ||
+    activeTab === 'audit-logs';
+  const [brandingSystemOpen, setBrandingSystemOpen] = useState<boolean>(true);
 
   const handleTabSelect = (tab: StoreTab) => {
     setActiveTab(tab);
@@ -506,63 +516,79 @@ const StoreWorkspace: React.FC<StoreWorkspaceProps> = ({
             </div>
           </button>
 
-          <div className="nav-section-title">API & Integrations</div>
-          <button onClick={() => handleTabSelect('logistics')} className={`nav-item ${activeTab === 'logistics' ? 'active' : ''}`}>
-            <div className="nav-item-inner">
-              <Truck size={14} />
-              <span>Courier Logistics</span>
-            </div>
-          </button>
-
-          <button onClick={() => handleTabSelect('shipping')} className={`nav-item ${activeTab === 'shipping' ? 'active' : ''}`}>
-            <div className="nav-item-inner">
-              <MapPin size={14} />
-              <span>Locations & Delivery Zones</span>
-            </div>
-          </button>
-
-          <button onClick={() => handleTabSelect('payments')} className={`nav-item ${activeTab === 'payments' ? 'active' : ''}`}>
-            <div className="nav-item-inner">
-              <CreditCard size={14} />
-              <span>Payment Gateways & Ledger</span>
-            </div>
-          </button>
-
-          <button onClick={() => handleTabSelect('marketing')} className={`nav-item ${activeTab === 'marketing' ? 'active' : ''}`}>
-            <div className="nav-item-inner">
-              <BarChart3 size={14} />
-              <span>Marketing Telemetry & Pixels</span>
-            </div>
-          </button>
-
-          <div className="nav-section-title">Branding & System</div>
-          <button onClick={() => handleTabSelect('music')} className={`nav-item ${activeTab === 'music' ? 'active' : ''}`}>
-            <div className="nav-item-inner">
-              <Headphones size={14} />
-              <span>Music & Soundscape</span>
-            </div>
-          </button>
-
-          <button onClick={() => handleTabSelect('theme')} className={`nav-item ${activeTab === 'theme' ? 'active' : ''}`}>
-            <div className="nav-item-inner">
-              <Palette size={14} />
-              <span>Theme Appearance</span>
-            </div>
-          </button>
-
-          <button onClick={() => handleTabSelect('settings')} className={`nav-item ${activeTab === 'settings' ? 'active' : ''}`}>
+          <button
+            type="button"
+            onClick={() => setBrandingSystemOpen((prev) => !prev)}
+            className={`nav-item ${isBrandingSystemChildActive && !brandingSystemOpen ? 'active' : ''}`}
+            aria-expanded={brandingSystemOpen}
+            style={{ justifyContent: 'space-between', marginTop: '6px' }}
+          >
             <div className="nav-item-inner">
               <Settings size={14} />
-              <span>Store Settings & Staff</span>
+              <span>Branding &amp; System</span>
             </div>
+            {brandingSystemOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
           </button>
 
-          <button onClick={() => handleTabSelect('audit-logs')} className={`nav-item ${activeTab === 'audit-logs' ? 'active' : ''}`}>
-            <div className="nav-item-inner">
-              <ShieldAlert size={14} />
-              <span>Deletion &amp; Audit Logs</span>
+          {brandingSystemOpen && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', paddingLeft: '14px', borderLeft: '1px solid rgba(148, 163, 184, 0.2)', marginLeft: '12px' }}>
+              <button onClick={() => handleTabSelect('logistics')} className={`nav-item ${activeTab === 'logistics' ? 'active' : ''}`}>
+                <div className="nav-item-inner">
+                  <Truck size={13} />
+                  <span>Courier Logistics</span>
+                </div>
+              </button>
+
+              <button onClick={() => handleTabSelect('shipping')} className={`nav-item ${activeTab === 'shipping' ? 'active' : ''}`}>
+                <div className="nav-item-inner">
+                  <MapPin size={13} />
+                  <span>Locations &amp; Delivery Zones</span>
+                </div>
+              </button>
+
+              <button onClick={() => handleTabSelect('payments')} className={`nav-item ${activeTab === 'payments' ? 'active' : ''}`}>
+                <div className="nav-item-inner">
+                  <CreditCard size={13} />
+                  <span>Payment Gateways &amp; Ledger</span>
+                </div>
+              </button>
+
+              <button onClick={() => handleTabSelect('marketing')} className={`nav-item ${activeTab === 'marketing' ? 'active' : ''}`}>
+                <div className="nav-item-inner">
+                  <BarChart3 size={13} />
+                  <span>Marketing Telemetry &amp; Pixels</span>
+                </div>
+              </button>
+
+              <button onClick={() => handleTabSelect('music')} className={`nav-item ${activeTab === 'music' ? 'active' : ''}`}>
+                <div className="nav-item-inner">
+                  <Headphones size={13} />
+                  <span>Music &amp; Soundscape</span>
+                </div>
+              </button>
+
+              <button onClick={() => handleTabSelect('theme')} className={`nav-item ${activeTab === 'theme' ? 'active' : ''}`}>
+                <div className="nav-item-inner">
+                  <Palette size={13} />
+                  <span>Theme Appearance</span>
+                </div>
+              </button>
+
+              <button onClick={() => handleTabSelect('settings')} className={`nav-item ${activeTab === 'settings' ? 'active' : ''}`}>
+                <div className="nav-item-inner">
+                  <Settings size={13} />
+                  <span>Store Settings &amp; Staff</span>
+                </div>
+              </button>
+
+              <button onClick={() => handleTabSelect('audit-logs')} className={`nav-item ${activeTab === 'audit-logs' ? 'active' : ''}`}>
+                <div className="nav-item-inner">
+                  <ShieldAlert size={13} />
+                  <span>Deletion &amp; Audit Logs</span>
+                </div>
+              </button>
             </div>
-          </button>
+          )}
         </nav>
 
         {/* Signed-in staff member and store status (from the server session) */}
