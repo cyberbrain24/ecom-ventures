@@ -151,9 +151,9 @@ const leadSelectCols = `
 // SubmitContactForm handles public POST /api/v1/storefront/leads/contact.
 // Includes honeypot spam protection, persists before returning success, deduplicates, and triggers AI handoff check.
 func (h *Handler) SubmitContactForm(w http.ResponseWriter, r *http.Request) {
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 
@@ -172,7 +172,7 @@ func (h *Handler) SubmitContactForm(w http.ResponseWriter, r *http.Request) {
 		WebsiteTrap   string `json:"website"` // Honeypot field: must remain empty
 	}
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
-		response.BadRequest(w, r, "invalid request body", nil)
+		response.BadRequest(w, r, "invalid request body")
 		return
 	}
 	// Honeypot check: silently reject automated bots without writing to DB.
@@ -185,15 +185,15 @@ func (h *Handler) SubmitContactForm(w http.ResponseWriter, r *http.Request) {
 	email := strings.TrimSpace(req.Email)
 	message := strings.TrimSpace(req.Message)
 	if contactName == "" {
-		response.BadRequest(w, r, "contact_name is required", nil)
+		response.BadRequest(w, r, "contact_name is required")
 		return
 	}
 	if phone == "" && email == "" {
-		response.BadRequest(w, r, "phone or email is required", nil)
+		response.BadRequest(w, r, "phone or email is required")
 		return
 	}
 	if message == "" {
-		response.BadRequest(w, r, "message is required", nil)
+		response.BadRequest(w, r, "message is required")
 		return
 	}
 
@@ -205,7 +205,7 @@ func (h *Handler) SubmitContactForm(w http.ResponseWriter, r *http.Request) {
 
 	tx, err := db.BeginTx(r.Context(), nil)
 	if err != nil {
-		response.InternalError(w, r, "failed to start transaction")
+		response.WriteInternalError(w, r, "failed to start transaction")
 		return
 	}
 	defer func() { _ = tx.Rollback() }()
@@ -242,11 +242,11 @@ func (h *Handler) SubmitContactForm(w http.ResponseWriter, r *http.Request) {
 			aiEnabled, handoffReason, preview,
 		).Scan(&leadID)
 		if err != nil {
-			response.InternalError(w, r, "failed to save inquiry")
+			response.WriteInternalError(w, r, "failed to save inquiry")
 			return
 		}
 	} else if lookupErr != nil {
-		response.InternalError(w, r, "failed to check existing inquiries")
+		response.WriteInternalError(w, r, "failed to check existing inquiries")
 		return
 	} else {
 		_, err = tx.ExecContext(r.Context(), `
@@ -260,7 +260,7 @@ func (h *Handler) SubmitContactForm(w http.ResponseWriter, r *http.Request) {
 			WHERE id = $4
 		`, preview, handoff, handoffReason, leadID)
 		if err != nil {
-			response.InternalError(w, r, "failed to update lead with new message")
+			response.WriteInternalError(w, r, "failed to update lead with new message")
 			return
 		}
 	}
@@ -270,12 +270,12 @@ func (h *Handler) SubmitContactForm(w http.ResponseWriter, r *http.Request) {
 		VALUES ($1, 'WEBSITE_FORM', 'INBOUND', 'CUSTOMER', $2, $3, FALSE)
 	`, leadID, contactName, message)
 	if err != nil {
-		response.InternalError(w, r, "failed to save inquiry message")
+		response.WriteInternalError(w, r, "failed to save inquiry message")
 		return
 	}
 
 	if err := tx.Commit(); err != nil {
-		response.InternalError(w, r, "failed to commit inquiry")
+		response.WriteInternalError(w, r, "failed to commit inquiry")
 		return
 	}
 
@@ -288,9 +288,9 @@ func (h *Handler) SubmitContactForm(w http.ResponseWriter, r *http.Request) {
 
 // GetKPIs serves GET /leads/kpis.
 func (h *Handler) GetKPIs(w http.ResponseWriter, r *http.Request) {
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 	var k LeadKPIs
@@ -311,7 +311,7 @@ func (h *Handler) GetKPIs(w http.ResponseWriter, r *http.Request) {
 		&k.QuotationsSent, &k.WonCount, &k.WonValue, &k.OverdueFollowups, &k.HumanTakeovers,
 	)
 	if err != nil {
-		response.InternalError(w, r, "failed to compute lead KPIs")
+		response.WriteInternalError(w, r, "failed to compute lead KPIs")
 		return
 	}
 	response.JSON(w, http.StatusOK, k)
@@ -319,9 +319,9 @@ func (h *Handler) GetKPIs(w http.ResponseWriter, r *http.Request) {
 
 // ListLeads serves GET /leads.
 func (h *Handler) ListLeads(w http.ResponseWriter, r *http.Request) {
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 	_, email, role := getClaims(r)
@@ -367,7 +367,7 @@ func (h *Handler) ListLeads(w http.ResponseWriter, r *http.Request) {
 	query := "SELECT " + leadSelectCols + " FROM leads" + whereSQL + " ORDER BY COALESCE(last_message_at, created_at) DESC LIMIT 200"
 	rows, err := db.QueryContext(r.Context(), query, args...)
 	if err != nil {
-		response.InternalError(w, r, "failed to list leads")
+		response.WriteInternalError(w, r, "failed to list leads")
 		return
 	}
 	defer rows.Close()
@@ -376,7 +376,7 @@ func (h *Handler) ListLeads(w http.ResponseWriter, r *http.Request) {
 	for rows.Next() {
 		l, scanErr := scanLead(rows)
 		if scanErr != nil {
-			response.InternalError(w, r, "failed to scan lead row")
+			response.WriteInternalError(w, r, "failed to scan lead row")
 			return
 		}
 		items = append(items, l)
@@ -386,9 +386,9 @@ func (h *Handler) ListLeads(w http.ResponseWriter, r *http.Request) {
 
 // CreateLead serves POST /leads.
 func (h *Handler) CreateLead(w http.ResponseWriter, r *http.Request) {
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 	var req struct {
@@ -412,12 +412,12 @@ func (h *Handler) CreateLead(w http.ResponseWriter, r *http.Request) {
 		ForceCreate     bool    `json:"force_create"`
 	}
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
-		response.BadRequest(w, r, "invalid request body", nil)
+		response.BadRequest(w, r, "invalid request body")
 		return
 	}
 	contactName := strings.TrimSpace(req.ContactName)
 	if contactName == "" {
-		response.BadRequest(w, r, "contact_name is required", nil)
+		response.BadRequest(w, r, "contact_name is required")
 		return
 	}
 	mode := strings.ToUpper(strings.TrimSpace(req.Mode))
@@ -474,7 +474,7 @@ func (h *Handler) CreateLead(w http.ResponseWriter, r *http.Request) {
 	)
 	created, err := scanLead(row)
 	if err != nil {
-		response.InternalError(w, r, "failed to create lead")
+		response.WriteInternalError(w, r, "failed to create lead")
 		return
 	}
 	response.JSON(w, http.StatusCreated, created)
@@ -482,9 +482,9 @@ func (h *Handler) CreateLead(w http.ResponseWriter, r *http.Request) {
 
 // GetLead serves GET /leads/{id} with full conversation history.
 func (h *Handler) GetLead(w http.ResponseWriter, r *http.Request) {
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 	id := chi.URLParam(r, "id")
@@ -494,7 +494,7 @@ func (h *Handler) GetLead(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		response.InternalError(w, r, "failed to fetch lead")
+		response.WriteInternalError(w, r, "failed to fetch lead")
 		return
 	}
 
@@ -506,7 +506,7 @@ func (h *Handler) GetLead(w http.ResponseWriter, r *http.Request) {
 		ORDER BY created_at ASC
 	`, id)
 	if err != nil {
-		response.InternalError(w, r, "failed to fetch messages")
+		response.WriteInternalError(w, r, "failed to fetch messages")
 		return
 	}
 	defer rows.Close()
@@ -519,7 +519,7 @@ func (h *Handler) GetLead(w http.ResponseWriter, r *http.Request) {
 			&m.SenderName, &m.Body, &m.Attachments, &m.ExternalMessageID,
 			&m.IsRead, &m.CreatedAt,
 		); err != nil {
-			response.InternalError(w, r, "failed to scan message")
+			response.WriteInternalError(w, r, "failed to scan message")
 			return
 		}
 		messages = append(messages, m)
@@ -532,9 +532,9 @@ func (h *Handler) GetLead(w http.ResponseWriter, r *http.Request) {
 
 // UpdateLead serves PATCH /leads/{id}.
 func (h *Handler) UpdateLead(w http.ResponseWriter, r *http.Request) {
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 	id := chi.URLParam(r, "id")
@@ -557,7 +557,7 @@ func (h *Handler) UpdateLead(w http.ResponseWriter, r *http.Request) {
 		NextFollowupAt  *string  `json:"next_followup_at"`
 	}
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
-		response.BadRequest(w, r, "invalid request body", nil)
+		response.BadRequest(w, r, "invalid request body")
 		return
 	}
 
@@ -567,7 +567,7 @@ func (h *Handler) UpdateLead(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		response.InternalError(w, r, "failed to load lead")
+		response.WriteInternalError(w, r, "failed to load lead")
 		return
 	}
 
@@ -608,7 +608,7 @@ func (h *Handler) UpdateLead(w http.ResponseWriter, r *http.Request) {
 	if req.Status != nil {
 		st := strings.ToUpper(strings.TrimSpace(*req.Status))
 		if !IsValidStatus(st) {
-			response.BadRequest(w, r, "invalid status value", nil)
+			response.BadRequest(w, r, "invalid status value")
 			return
 		}
 		existing.Status = st
@@ -653,7 +653,7 @@ func (h *Handler) UpdateLead(w http.ResponseWriter, r *http.Request) {
 	)
 	updated, err := scanLead(row)
 	if err != nil {
-		response.InternalError(w, r, "failed to update lead")
+		response.WriteInternalError(w, r, "failed to update lead")
 		return
 	}
 	response.JSON(w, http.StatusOK, updated)
@@ -666,15 +666,15 @@ func (h *Handler) DeleteLead(w http.ResponseWriter, r *http.Request) {
 		response.Forbidden(w, r, "only store owner or admin can delete leads")
 		return
 	}
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 	id := chi.URLParam(r, "id")
 	res, err := db.ExecContext(r.Context(), "DELETE FROM leads WHERE id = $1", id)
 	if err != nil {
-		response.InternalError(w, r, "failed to delete lead")
+		response.WriteInternalError(w, r, "failed to delete lead")
 		return
 	}
 	n, _ := res.RowsAffected()
@@ -687,9 +687,9 @@ func (h *Handler) DeleteLead(w http.ResponseWriter, r *http.Request) {
 
 // PostMessage serves POST /leads/{id}/messages (outbound reply, manual LinkedIn log, or internal note).
 func (h *Handler) PostMessage(w http.ResponseWriter, r *http.Request) {
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 	id := chi.URLParam(r, "id")
@@ -701,12 +701,12 @@ func (h *Handler) PostMessage(w http.ResponseWriter, r *http.Request) {
 		Attachments json.RawMessage `json:"attachments"`
 	}
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
-		response.BadRequest(w, r, "invalid request body", nil)
+		response.BadRequest(w, r, "invalid request body")
 		return
 	}
 	body := strings.TrimSpace(req.Body)
 	if body == "" {
-		response.BadRequest(w, r, "message body is required", nil)
+		response.BadRequest(w, r, "message body is required")
 		return
 	}
 	channel := strings.ToUpper(strings.TrimSpace(req.Channel))
@@ -739,7 +739,7 @@ func (h *Handler) PostMessage(w http.ResponseWriter, r *http.Request) {
 		&msg.IsRead, &msg.CreatedAt,
 	)
 	if err != nil {
-		response.InternalError(w, r, "failed to save message")
+		response.WriteInternalError(w, r, "failed to save message")
 		return
 	}
 
@@ -759,9 +759,9 @@ func (h *Handler) PostMessage(w http.ResponseWriter, r *http.Request) {
 
 // ToggleAI serves POST /leads/{id}/ai-toggle ("Take Over" / "Return to AI").
 func (h *Handler) ToggleAI(w http.ResponseWriter, r *http.Request) {
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 	id := chi.URLParam(r, "id")
@@ -771,7 +771,7 @@ func (h *Handler) ToggleAI(w http.ResponseWriter, r *http.Request) {
 		Reason    string `json:"reason"`
 	}
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<16)).Decode(&req); err != nil {
-		response.BadRequest(w, r, "invalid request body", nil)
+		response.BadRequest(w, r, "invalid request body")
 		return
 	}
 	reason := strings.TrimSpace(req.Reason)
@@ -792,7 +792,7 @@ func (h *Handler) ToggleAI(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		response.InternalError(w, r, "failed to toggle AI mode")
+		response.WriteInternalError(w, r, "failed to toggle AI mode")
 		return
 	}
 	response.JSON(w, http.StatusOK, updated)
@@ -800,9 +800,9 @@ func (h *Handler) ToggleAI(w http.ResponseWriter, r *http.Request) {
 
 // MarkRead serves POST /leads/{id}/read.
 func (h *Handler) MarkRead(w http.ResponseWriter, r *http.Request) {
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 	id := chi.URLParam(r, "id")
@@ -813,9 +813,9 @@ func (h *Handler) MarkRead(w http.ResponseWriter, r *http.Request) {
 
 // ImportCSV serves POST /leads/import-csv (multipart file or raw CSV text in JSON).
 func (h *Handler) ImportCSV(w http.ResponseWriter, r *http.Request) {
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 	var reader *csv.Reader
@@ -824,18 +824,18 @@ func (h *Handler) ImportCSV(w http.ResponseWriter, r *http.Request) {
 			CSV string `json:"csv"`
 		}
 		if err := json.NewDecoder(io.LimitReader(r.Body, 5<<20)).Decode(&req); err != nil {
-			response.BadRequest(w, r, "invalid JSON body", nil)
+			response.BadRequest(w, r, "invalid JSON body")
 			return
 		}
 		reader = csv.NewReader(strings.NewReader(req.CSV))
 	} else {
 		if err := r.ParseMultipartForm(5 << 20); err != nil {
-			response.BadRequest(w, r, "failed to parse upload", nil)
+			response.BadRequest(w, r, "failed to parse upload")
 			return
 		}
 		file, _, err := r.FormFile("file")
 		if err != nil {
-			response.BadRequest(w, r, "file field is required", nil)
+			response.BadRequest(w, r, "file field is required")
 			return
 		}
 		defer file.Close()
@@ -844,7 +844,7 @@ func (h *Handler) ImportCSV(w http.ResponseWriter, r *http.Request) {
 
 	records, err := reader.ReadAll()
 	if err != nil || len(records) < 2 {
-		response.BadRequest(w, r, "CSV must contain a header row and at least one data row", nil)
+		response.BadRequest(w, r, "CSV must contain a header row and at least one data row")
 		return
 	}
 	colIdx := make(map[string]int)
@@ -901,14 +901,14 @@ func (h *Handler) ImportCSV(w http.ResponseWriter, r *http.Request) {
 
 // ExportCSV serves GET /leads/export-csv.
 func (h *Handler) ExportCSV(w http.ResponseWriter, r *http.Request) {
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 	rows, err := db.QueryContext(r.Context(), "SELECT "+leadSelectCols+" FROM leads ORDER BY created_at DESC LIMIT 5000")
 	if err != nil {
-		response.InternalError(w, r, "failed to export leads")
+		response.WriteInternalError(w, r, "failed to export leads")
 		return
 	}
 	defer rows.Close()
@@ -937,9 +937,9 @@ func (h *Handler) ExportCSV(w http.ResponseWriter, r *http.Request) {
 
 // ListSavedReplies serves GET /leads/saved-replies.
 func (h *Handler) ListSavedReplies(w http.ResponseWriter, r *http.Request) {
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 	rows, err := db.QueryContext(r.Context(), `
@@ -947,7 +947,7 @@ func (h *Handler) ListSavedReplies(w http.ResponseWriter, r *http.Request) {
 		FROM lead_saved_replies ORDER BY title ASC
 	`)
 	if err != nil {
-		response.InternalError(w, r, "failed to list saved replies")
+		response.WriteInternalError(w, r, "failed to list saved replies")
 		return
 	}
 	defer rows.Close()
@@ -955,7 +955,7 @@ func (h *Handler) ListSavedReplies(w http.ResponseWriter, r *http.Request) {
 	for rows.Next() {
 		var sr SavedReply
 		if err := rows.Scan(&sr.ID, &sr.Title, &sr.Shortcut, &sr.Body, &sr.Language, &sr.Category, &sr.IsActive, &sr.CreatedAt, &sr.UpdatedAt); err != nil {
-			response.InternalError(w, r, "failed to scan saved reply")
+			response.WriteInternalError(w, r, "failed to scan saved reply")
 			return
 		}
 		list = append(list, sr)
@@ -965,9 +965,9 @@ func (h *Handler) ListSavedReplies(w http.ResponseWriter, r *http.Request) {
 
 // CreateSavedReply serves POST /leads/saved-replies.
 func (h *Handler) CreateSavedReply(w http.ResponseWriter, r *http.Request) {
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 	var req struct {
@@ -978,11 +978,11 @@ func (h *Handler) CreateSavedReply(w http.ResponseWriter, r *http.Request) {
 		Category string `json:"category"`
 	}
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<16)).Decode(&req); err != nil {
-		response.BadRequest(w, r, "invalid request body", nil)
+		response.BadRequest(w, r, "invalid request body")
 		return
 	}
 	if strings.TrimSpace(req.Title) == "" || strings.TrimSpace(req.Body) == "" {
-		response.BadRequest(w, r, "title and body are required", nil)
+		response.BadRequest(w, r, "title and body are required")
 		return
 	}
 	lang := strings.TrimSpace(req.Language)
@@ -1002,7 +1002,7 @@ func (h *Handler) CreateSavedReply(w http.ResponseWriter, r *http.Request) {
 		&sr.ID, &sr.Title, &sr.Shortcut, &sr.Body, &sr.Language, &sr.Category, &sr.IsActive, &sr.CreatedAt, &sr.UpdatedAt,
 	)
 	if err != nil {
-		response.InternalError(w, r, "failed to create saved reply")
+		response.WriteInternalError(w, r, "failed to create saved reply")
 		return
 	}
 	response.JSON(w, http.StatusCreated, sr)
@@ -1010,15 +1010,15 @@ func (h *Handler) CreateSavedReply(w http.ResponseWriter, r *http.Request) {
 
 // DeleteSavedReply serves DELETE /leads/saved-replies/{id}.
 func (h *Handler) DeleteSavedReply(w http.ResponseWriter, r *http.Request) {
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 	id := chi.URLParam(r, "id")
 	res, err := db.ExecContext(r.Context(), "DELETE FROM lead_saved_replies WHERE id = $1", id)
 	if err != nil {
-		response.InternalError(w, r, "failed to delete saved reply")
+		response.WriteInternalError(w, r, "failed to delete saved reply")
 		return
 	}
 	if n, _ := res.RowsAffected(); n == 0 {
@@ -1030,14 +1030,14 @@ func (h *Handler) DeleteSavedReply(w http.ResponseWriter, r *http.Request) {
 
 // GetSettings serves GET /leads/settings.
 func (h *Handler) GetSettings(w http.ResponseWriter, r *http.Request) {
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 	s, err := loadSettings(r.Context(), db)
 	if err != nil {
-		response.InternalError(w, r, "failed to load automation settings")
+		response.WriteInternalError(w, r, "failed to load automation settings")
 		return
 	}
 	response.JSON(w, http.StatusOK, s)
@@ -1050,14 +1050,14 @@ func (h *Handler) UpdateSettings(w http.ResponseWriter, r *http.Request) {
 		response.Forbidden(w, r, "only store owner or admin can update automation settings")
 		return
 	}
-	db, err := storeCtx.GetStoreDB(r.Context())
+	db, err := storeCtx.GetTenantDB(r.Context())
 	if err != nil || db == nil {
-		response.InternalError(w, r, "store database unavailable")
+		response.WriteInternalError(w, r, "store database unavailable")
 		return
 	}
 	var req AutomationSettings
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<16)).Decode(&req); err != nil {
-		response.BadRequest(w, r, "invalid request body", nil)
+		response.BadRequest(w, r, "invalid request body")
 		return
 	}
 	if !IsValidMode(req.StoreMode) {
@@ -1085,12 +1085,12 @@ func (h *Handler) UpdateSettings(w http.ResponseWriter, r *http.Request) {
 	`, req.StoreMode, req.AIEnabled, strings.TrimSpace(req.AIBrandVoice), strings.TrimSpace(req.AIServicesSummary),
 		kwJSON, daysJSON, strings.TrimSpace(req.AutoAssignDefaultEmail), req.DailyEmailLimit)
 	if err != nil {
-		response.InternalError(w, r, "failed to update automation settings")
+		response.WriteInternalError(w, r, "failed to update automation settings")
 		return
 	}
 	updated, err := loadSettings(r.Context(), db)
 	if err != nil {
-		response.InternalError(w, r, "failed to reload automation settings")
+		response.WriteInternalError(w, r, "failed to reload automation settings")
 		return
 	}
 	response.JSON(w, http.StatusOK, updated)
