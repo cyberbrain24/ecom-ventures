@@ -461,7 +461,7 @@ func (h *Handler) CreateLead(w http.ResponseWriter, r *http.Request) {
 			$1, $2, $3, $4, $5, $6,
 			$7, $8, $9, $10, $11, $12, $13,
 			$14, $15, $16, $17, $18, $19
-		) RETURNING `+leadSelectCols,
+		) RETURNING ` + leadSelectCols,
 		leadCode, mode, strings.TrimSpace(req.CompanyName), contactName, strings.TrimSpace(req.Phone), phoneNorm,
 		strings.TrimSpace(req.Email), strings.TrimSpace(req.Address), strings.TrimSpace(req.Area),
 		strings.TrimSpace(req.Industry), strings.TrimSpace(req.ServiceNeeded),
@@ -640,7 +640,7 @@ func (h *Handler) UpdateLead(w http.ResponseWriter, r *http.Request) {
 			assigned_to_email = $14, notes = $15, followup_paused = $16,
 			next_followup_at = $17, updated_at = NOW()
 		WHERE id = $18
-		RETURNING `+leadSelectCols,
+		RETURNING ` + leadSelectCols,
 		existing.CompanyName, existing.ContactName, existing.Phone, existing.PhoneNormalized,
 		existing.Email, existing.Address, existing.Area, existing.Industry, existing.ServiceNeeded,
 		existing.JobSize, existing.Timeline, existing.EstimatedValue, existing.Status,
@@ -780,7 +780,7 @@ func (h *Handler) ToggleAI(w http.ResponseWriter, r *http.Request) {
 	row := db.QueryRowContext(r.Context(), `
 		UPDATE leads SET ai_enabled = $1, ai_handoff_reason = $2, updated_at = NOW()
 		WHERE id = $3
-		RETURNING `+leadSelectCols, req.AIEnabled, reason, id)
+		RETURNING ` + leadSelectCols, req.AIEnabled, reason, id)
 	updated, err := scanLead(row)
 	if errors.Is(err, sql.ErrNoRows) {
 		response.NotFound(w, r, "lead not found")
