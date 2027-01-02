@@ -452,7 +452,7 @@ func (h *Handler) CreateLead(w http.ResponseWriter, r *http.Request) {
 	}
 
 	leadCode := GenerateLeadCode()
-	row := db.QueryRowContext(r.Context(), `
+	query := `
 		INSERT INTO leads (
 			lead_code, mode, company_name, contact_name, phone, phone_normalized,
 			email, address, area, industry, service_needed, job_size, timeline,
@@ -461,7 +461,8 @@ func (h *Handler) CreateLead(w http.ResponseWriter, r *http.Request) {
 			$1, $2, $3, $4, $5, $6,
 			$7, $8, $9, $10, $11, $12, $13,
 			$14, $15, $16, $17, $18, $19
-		) RETURNING ` + leadSelectCols,
+		) RETURNING ` + leadSelectCols
+	row := db.QueryRowContext(r.Context(), query,
 		leadCode, mode, strings.TrimSpace(req.CompanyName), contactName, strings.TrimSpace(req.Phone), phoneNorm,
 		strings.TrimSpace(req.Email), strings.TrimSpace(req.Address), strings.TrimSpace(req.Area),
 		strings.TrimSpace(req.Industry), strings.TrimSpace(req.ServiceNeeded),
@@ -632,7 +633,7 @@ func (h *Handler) UpdateLead(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	row := db.QueryRowContext(r.Context(), `
+	query := `
 		UPDATE leads SET
 			company_name = $1, contact_name = $2, phone = $3, phone_normalized = $4,
 			email = $5, address = $6, area = $7, industry = $8, service_needed = $9,
@@ -640,7 +641,8 @@ func (h *Handler) UpdateLead(w http.ResponseWriter, r *http.Request) {
 			assigned_to_email = $14, notes = $15, followup_paused = $16,
 			next_followup_at = $17, updated_at = NOW()
 		WHERE id = $18
-		RETURNING ` + leadSelectCols,
+		RETURNING ` + leadSelectCols
+	row := db.QueryRowContext(r.Context(), query,
 		existing.CompanyName, existing.ContactName, existing.Phone, existing.PhoneNormalized,
 		existing.Email, existing.Address, existing.Area, existing.Industry, existing.ServiceNeeded,
 		existing.JobSize, existing.Timeline, existing.EstimatedValue, existing.Status,
@@ -777,10 +779,11 @@ func (h *Handler) ToggleAI(w http.ResponseWriter, r *http.Request) {
 	if req.AIEnabled {
 		reason = ""
 	}
-	row := db.QueryRowContext(r.Context(), `
+	query := `
 		UPDATE leads SET ai_enabled = $1, ai_handoff_reason = $2, updated_at = NOW()
 		WHERE id = $3
-		RETURNING ` + leadSelectCols, req.AIEnabled, reason, id)
+		RETURNING ` + leadSelectCols
+	row := db.QueryRowContext(r.Context(), query, req.AIEnabled, reason, id)
 	updated, err := scanLead(row)
 	if errors.Is(err, sql.ErrNoRows) {
 		response.NotFound(w, r, "lead not found")
