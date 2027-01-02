@@ -60,7 +60,7 @@ services:
       context: .
       dockerfile: Dockerfile.api
     container_name: ecom_worker
-    command: ["/app/bin/worker"]
+    entrypoint: ["/app/bin/worker"]
     restart: always
     network_mode: "host"
     env_file:
