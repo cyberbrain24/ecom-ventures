@@ -27,6 +27,8 @@ import {
   Wrench,
   ShieldAlert,
   Inbox,
+  ChevronDown,
+  ChevronRight,
 } from 'lucide-react';
 
 import { StoreTab } from './types/store';
@@ -246,6 +248,8 @@ const StoreWorkspace: React.FC<StoreWorkspaceProps> = ({
 }) => {
   const currentStore = toStoreBrand(session.store);
   const storefrontUrl = getStorefrontUrl(currentStore);
+  const isEcomOrdersChildActive = activeTab === 'orders' || activeTab === 'analytics';
+  const [ecomOrdersOpen, setEcomOrdersOpen] = useState<boolean>(true);
 
   const handleTabSelect = (tab: StoreTab) => {
     setActiveTab(tab);
@@ -399,12 +403,37 @@ const StoreWorkspace: React.FC<StoreWorkspaceProps> = ({
           </button>
 
           <div className="nav-section-title">Sales & Orders</div>
-          <button onClick={() => handleTabSelect('orders')} className={`nav-item ${activeTab === 'orders' ? 'active' : ''}`}>
+          <button
+            type="button"
+            onClick={() => setEcomOrdersOpen((prev) => !prev)}
+            className={`nav-item ${isEcomOrdersChildActive && !ecomOrdersOpen ? 'active' : ''}`}
+            aria-expanded={ecomOrdersOpen}
+            style={{ justifyContent: 'space-between' }}
+          >
             <div className="nav-item-inner">
               <ShoppingBag size={14} />
-              <span>Orders & Pipeline</span>
+              <span>Ecom Orders</span>
             </div>
+            {ecomOrdersOpen ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
           </button>
+
+          {ecomOrdersOpen && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', paddingLeft: '14px', borderLeft: '1px solid rgba(148, 163, 184, 0.2)', marginLeft: '12px' }}>
+              <button onClick={() => handleTabSelect('orders')} className={`nav-item ${activeTab === 'orders' ? 'active' : ''}`}>
+                <div className="nav-item-inner">
+                  <ShoppingBag size={13} />
+                  <span>Orders &amp; Pipeline</span>
+                </div>
+              </button>
+
+              <button onClick={() => handleTabSelect('analytics')} className={`nav-item ${activeTab === 'analytics' ? 'active' : ''}`}>
+                <div className="nav-item-inner">
+                  <BarChart3 size={13} />
+                  <span>Business Analytics</span>
+                </div>
+              </button>
+            </div>
+          )}
 
           <button onClick={() => handleTabSelect('leads')} className={`nav-item ${activeTab === 'leads' ? 'active' : ''}`}>
             <div className="nav-item-inner">
@@ -438,13 +467,6 @@ const StoreWorkspace: React.FC<StoreWorkspaceProps> = ({
             <div className="nav-item-inner">
               <FileBarChart2 size={14} />
               <span>Sales Reports</span>
-            </div>
-          </button>
-
-          <button onClick={() => handleTabSelect('analytics')} className={`nav-item ${activeTab === 'analytics' ? 'active' : ''}`}>
-            <div className="nav-item-inner">
-              <BarChart3 size={14} />
-              <span>Business Analytics</span>
             </div>
           </button>
 
